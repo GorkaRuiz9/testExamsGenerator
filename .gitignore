@@ -1,0 +1,7 @@
+# Material de las asignaturas (pesado y con derechos de autor)
+materiales/
+# Conversiones a PDF y lotes temporales de generación
+.cache/
+__pycache__/
+*.pyc
+.claude/settings.local.json
