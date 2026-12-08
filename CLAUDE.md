@@ -19,6 +19,8 @@ Generador de exámenes tipo test: Claude Code genera preguntas a partir del mate
 - El progreso se guarda solo en `localStorage`, sin sincronización.
 - `server.py` es opcional: llama al MCP de Moodle directamente por stdio para listar y descargar, y usa `claude -p` (stream-json) solo para generar, con una lista cerrada de herramientas permitidas.
 
+- `android/` envuelve `web/` en un WebView que sirve web/ y preguntas/ desde los assets bajo `https://testgen.local/` (origen fijo para que `localStorage` sobreviva a las reinstalaciones). Se compila sin Gradle con `android/instalar.sh`, que excluye `generar.js`.
+
 ## Pruebas
 
 ```bash

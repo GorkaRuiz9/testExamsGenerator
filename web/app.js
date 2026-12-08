@@ -342,10 +342,10 @@ function vistaExamen() {
         </div>
       </div>
       ${practica ? `
-        <div class="fila entre" style="margin-top:1rem"><span class="suave peq">Teclas: 1-${q.opciones.length} para responder · Enter para seguir</span>
+        <div class="fila entre" style="margin-top:1rem"><span class="suave peq"><span class="teclas">Teclas: 1-${q.opciones.length} para responder · Enter para seguir</span></span>
         <button class="chico" id="terminar">Terminar ahora</button></div>` : `
         <div class="tarjeta" style="margin-top:1rem">
-          <div class="fila entre"><span class="suave peq">${respondidas}/${s.preguntas.length} respondidas · teclas 1-${q.opciones.length}, ← →</span>
+          <div class="fila entre"><span class="suave peq">${respondidas}/${s.preguntas.length} respondidas<span class="teclas"> · teclas 1-${q.opciones.length}, ← →</span></span>
           <button class="primario" id="entregar">Entregar</button></div>
           <div class="navegador">${s.preguntas.map((_, k) => `
             <button class="${s.respuestas[k] !== null ? 'respondida' : ''} ${k === i ? 'actual' : ''}" data-ir="${k}">${k + 1}</button>`).join('')}

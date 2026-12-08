@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="icono_fondo">#3B5BDB</color>
+  <color name="barra">#FFFFFF</color>
+  <color name="fondo">#F6F7F9</color>
+  <color name="barra_noche">#1B1F29</color>
+  <color name="fondo_noche">#12151C</color>
+</resources>
