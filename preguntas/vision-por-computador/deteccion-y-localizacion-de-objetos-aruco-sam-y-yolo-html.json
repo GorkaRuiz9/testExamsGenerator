@@ -1,0 +1,348 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+  "preguntas": [
+    {
+      "id": "bec57079693d",
+      "enunciado": "¿Qué mide el IoU (Intersection over Union) en detección de objetos?",
+      "correcta": "Cuánto se solapan dos cajas, como área común entre área total que ocupan",
+      "distractores": [
+        "La nota media del detector promediada sobre todas las clases",
+        "La proporción de detecciones que corresponden a piezas reales",
+        "La proporción de piezas reales que el detector consigue encontrar",
+        "La confianza media que asigna el detector a sus cajas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El IoU es lo que comparten las dos cajas dividido entre lo que ocupan entre las dos, un valor de 0 a 1. Es la base de las métricas de detección como el mAP.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9bf748057014",
+      "enunciado": "¿Para qué sirve el NMS (Non-Maximum Suppression) en un detector de objetos?",
+      "correcta": "Para borrar las cajas repetidas sobre un mismo objeto",
+      "distractores": [
+        "Para descartar las clases con menos fotos de entrenamiento",
+        "Para normalizar las coordenadas de las cajas entre 0 y 1",
+        "Para combinar los mapas de características de tres tamaños",
+        "Para corregir la distorsión de la lente antes de detectar"
+      ],
+      "dificultad": "facil",
+      "explicacion": "NMS es el paso clásico que elimina las cajas duplicadas sobre la misma pieza. YOLO26 es end-to-end y ya no lo necesita.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "739802a9dbff",
+      "enunciado": "¿Con qué dataset viene preentrenado YOLO antes de afinarlo con piezas propias?",
+      "correcta": "COCO, con 80 clases de objetos cotidianos",
+      "distractores": [
+        "SA-1B, con 1.100 millones de máscaras",
+        "ImageNet, con 1.000 clases de objetos",
+        "MNIST, con 10 clases de dígitos",
+        "CIFAR-10, con 10 clases de objetos"
+      ],
+      "dificultad": "facil",
+      "explicacion": "YOLO viene entrenado con COCO (Common Objects in Context), unas 118.000 imágenes y 80 clases. SA-1B es el dataset con el que se entrenó SAM.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b5b1e90e7b3e",
+      "enunciado": "En el formato de etiquetas de detección de Ultralytics, ¿qué contiene cada línea del fichero .txt de una imagen?",
+      "correcta": "Clase, centro x, centro y, ancho y alto normalizados entre 0 y 1",
+      "distractores": [
+        "Clase y las coordenadas de las dos esquinas en píxeles",
+        "Clase, centro x, centro y, ancho y alto en píxeles",
+        "Clase y el contorno de la máscara normalizado entre 0 y 1",
+        "Clase, esquina superior izquierda, ancho y alto en píxeles"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Cada objeto es una línea con cinco números: clase, centro x, centro y, ancho y alto, todos divididos por el tamaño de la foto, por lo que salen entre 0 y 1.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "91a020cc021a",
+      "enunciado": "¿Qué parte de un marcador ArUco permite a la cámara encontrarlo en la imagen?",
+      "correcta": "El marco negro que rodea el patrón",
+      "distractores": [
+        "Las casillas binarias del interior",
+        "El número impreso junto al marcador",
+        "La esquina blanca de referencia",
+        "El círculo central del patrón"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El marco negro sirve para encontrar el marcador y las casillas de dentro codifican cuál es (su ID).",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "8f46a407ca0f",
+      "enunciado": "¿Cómo se le indica a SAM que una zona NO forma parte del objeto que se quiere recortar?",
+      "correcta": "Con un punto negativo colocado sobre esa zona",
+      "distractores": [
+        "Con un punto positivo colocado sobre esa zona",
+        "Con una caja dibujada alrededor de esa zona",
+        "Con el nombre de la clase que se quiere excluir",
+        "Con un umbral de color más estricto en esa zona"
+      ],
+      "dificultad": "facil",
+      "explicacion": "A SAM se le dan pistas con puntos dentro («quiero esto»), puntos fuera («esto no») y cajas. Un punto fuera sirve para quitar lo que se ha llevado de más, como una sombra.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "89fc21243c00",
+      "enunciado": "¿Por qué los diccionarios ArUco evitan los patrones simétricos?",
+      "correcta": "Porque al girarlos no se sabría cuál es la primera esquina del marcador",
+      "distractores": [
+        "Porque los patrones simétricos codifican menos bits de información",
+        "Porque el marco negro no se detecta bien con patrones simétricos",
+        "Porque los patrones simétricos se confunden con códigos QR",
+        "Porque la homografía no se puede calcular con patrones simétricos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Si el dibujo se ve igual al girarlo, la cámara no sabe cuál es la esquina de arriba a la izquierda. OpenCV compara el patrón con el diccionario en las cuatro rotaciones y devuelve las esquinas ordenadas.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2a7af8a03c53",
+      "enunciado": "¿Por qué SAM puede responder casi al instante a cada clic nuevo sobre una misma foto?",
+      "correcta": "Porque, si se guarda el embedding, cada clic solo pasa por el decodificador ligero",
+      "distractores": [
+        "Porque el codificador de imagen es más ligero que el decodificador",
+        "Porque cada clic solo procesa los píxeles cercanos al punto marcado",
+        "Porque SAM rellena por colores parecidos alrededor del clic",
+        "Porque SAM reutiliza la máscara anterior y solo la corrige"
+      ],
+      "dificultad": "media",
+      "explicacion": "SAM usa un codificador de imagen pesado (un vision transformer) una vez por foto y un decodificador ligero en cada clic. Guardando el embedding, los clics siguientes son casi instantáneos.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a1e2574bcec5",
+      "enunciado": "Al hacer un único clic sobre el mango de un destornillador, ¿por qué SAM devuelve varias máscaras?",
+      "correcta": "Porque un punto es ambiguo entre la parte, el objeto entero o algo mayor",
+      "distractores": [
+        "Porque no conoce la clase del objeto y prueba varias",
+        "Porque prueba varios umbrales de color alrededor del punto",
+        "Porque genera una máscara por cada escala del codificador",
+        "Porque descarta las máscaras repetidas solo al final"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un punto no dice a qué nivel se quiere recortar: una parte, el objeto o un grupo. SAM propone varias opciones con su nota de calidad; con un segundo punto o una caja la duda desaparece.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a1947b2aed65",
+      "enunciado": "¿Por qué SAM puede segmentar objetos que no ha visto nunca, aunque no sepa qué son?",
+      "correcta": "Porque aprendió bordes, formas y qué hace que algo sea un objeto, sin clases",
+      "distractores": [
+        "Porque se entrenó con COCO y conoce 80 clases de objetos",
+        "Porque rellena las regiones de color parecido alrededor del clic",
+        "Porque se reentrena con cada foto nueva que se le pasa",
+        "Porque compara el objeto con un diccionario de patrones conocidos"
+      ],
+      "dificultad": "media",
+      "explicacion": "SAM se entrenó con 1.100 millones de máscaras (SA-1B) sin nombres de clase. Aprende bordes y formas, por eso recorta cualquier cosa, pero no sabe que una taza es una taza.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6890faf5c3d2",
+      "enunciado": "En la arquitectura de YOLO, ¿qué función cumple el neck?",
+      "correcta": "Combinar mapas de características de varios tamaños",
+      "distractores": [
+        "Extraer bordes, formas y partes con capas convolucionales",
+        "Predecir la clase y la caja en cada posición del mapa",
+        "Eliminar las cajas duplicadas sobre un mismo objeto",
+        "Partir la foto en casillas de igual tamaño"
+      ],
+      "dificultad": "media",
+      "explicacion": "El backbone extrae mapas cada vez más abstractos, el neck combina tres tamaños de mapa (fino para piezas pequeñas, grueso para grandes) y la head predice clase y caja en cada posición.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "35debcf871e3",
+      "enunciado": "¿Por qué basta con unos cientos de fotos para enseñar a YOLO a reconocer piezas nuevas?",
+      "correcta": "Porque se afina un modelo que ya sabe ver en lugar de entrenarlo desde cero",
+      "distractores": [
+        "Porque SAM genera automáticamente miles de fotos sintéticas",
+        "Porque YOLO solo mira cada foto una vez durante el entrenamiento",
+        "Porque las piezas nuevas ya estaban entre las clases de COCO",
+        "Porque los aumentos de datos multiplican las clases disponibles"
+      ],
+      "dificultad": "media",
+      "explicacion": "YOLO viene preentrenado con COCO y ya reconoce bordes, texturas y formas. Con fine-tuning (transfer learning) solo se adapta a las nuevas piezas, por eso basta con pocos datos.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b378dec74af0",
+      "enunciado": "Si se extraen fotogramas de un vídeo y se reparten al azar entre entrenamiento y validación, ¿qué problema aparece?",
+      "correcta": "Fuga de datos: la validación tiene fotos casi gemelas de las de entrenamiento",
+      "distractores": [
+        "Sobreajuste: el modelo entrena demasiadas épocas con las mismas fotos",
+        "Desequilibrio: unas clases quedan con muchas más fotos que otras",
+        "Subajuste: el modelo no ve suficientes fotos para aprender",
+        "Deriva: las etiquetas cambian de un fotograma al siguiente"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los fotogramas seguidos se parecen muchísimo, así que validar con ellos es como un examen con las preguntas de los deberes. La solución es separar por tramos de vídeo o por sesión de grabación.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "47e3b6607b6a",
+      "enunciado": "¿Qué representa la homografía que se calcula con los cuatro marcadores ArUco de la mesa?",
+      "correcta": "La transformación que lleva los píxeles del plano de la mesa a centímetros",
+      "distractores": [
+        "La curvatura de la lente que dobla las líneas rectas",
+        "La distancia focal de la cámara expresada en píxeles",
+        "La rotación de cada marcador respecto al de referencia",
+        "La posición tridimensional de la cámara sobre la mesa"
+      ],
+      "dificultad": "media",
+      "explicacion": "La homografía estira la foto como un mantel de goma hasta que la mesa queda cuadrada: convierte cualquier píxel del plano en centímetros. En OpenCV se usan cv2.findHomography y cv2.perspectiveTransform.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f883324419b2",
+      "enunciado": "¿Cuándo hay que repetir la calibración de la lente de la cámara?",
+      "correcta": "Al cambiar de cámara, de zoom, de enfoque o de iluminación",
+      "distractores": [
+        "Cada vez que la cámara recibe un golpe y se desplaza",
+        "Cada vez que se mueve la hoja de marcadores sobre la mesa",
+        "Cada vez que se entrena un modelo YOLO nuevo",
+        "Cada vez que se añade una pieza nueva a la mesa"
+      ],
+      "dificultad": "media",
+      "explicacion": "La calibración mide cuánto dobla la lente y se repite si cambian la cámara, el zoom, el enfoque o la iluminación. Un golpe solo obliga a recalcular la homografía, que se rehace en cada foto.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ec31fb214c25",
+      "enunciado": "Un detector obtiene 0,98 de mAP en entrenamiento y 0,61 en validación. ¿Qué remedio es el adecuado?",
+      "correcta": "Añadir más fotos y más variadas al entrenamiento",
+      "distractores": [
+        "Entrenar durante muchas más épocas",
+        "Bajar el umbral de confianza al predecir",
+        "Subir el umbral de confianza al predecir",
+        "Validar con fotos del mismo vídeo de entrenamiento"
+      ],
+      "dificultad": "media",
+      "explicacion": "Esa diferencia es sobreajuste: el modelo memoriza. Los remedios son más fotos y más variadas, más aumentos o menos épocas. El umbral no cambia el mAP, porque el mAP ya recorre todos los umbrales.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "dfa6b5f1cee9",
+      "enunciado": "Un marcador de 5 cm ocupa 200 píxeles en una foto tomada con una focal de 800 píxeles. ¿A qué distancia de la cámara está?",
+      "correcta": "20 cm",
+      "distractores": [
+        "32 cm",
+        "40 cm",
+        "10 cm",
+        "16 cm"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Según el modelo estenopeico, distancia = focal × tamaño real ÷ tamaño en la imagen = 800 × 5 ÷ 200 = 20 cm. Si ocupara el doble de píxeles, estaría a la mitad de distancia.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "4af354b7fd1e",
+      "enunciado": "En una foto de 1000 × 500 px, una caja de clase 2 va de la esquina (100, 100) a la (300, 200). ¿Cuál es su línea de etiqueta YOLO?",
+      "correcta": "2 0.2 0.3 0.2 0.2",
+      "distractores": [
+        "2 0.1 0.2 0.3 0.4",
+        "2 0.3 0.4 0.2 0.2",
+        "2 0.2 0.3 0.3 0.4",
+        "2 0.2 0.6 0.2 0.1"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El centro es (200, 150): 200/1000 = 0,2 y 150/500 = 0,3. El ancho es 200/1000 = 0,2 y el alto 100/500 = 0,2. Todo se divide por el tamaño de la foto.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a41445af83c9",
+      "enunciado": "La caja predicha por YOLO contiene entera a la caja real, pero tiene el doble de área. ¿Cuánto vale su IoU?",
+      "correcta": "0,5",
+      "distractores": [
+        "1",
+        "0,25",
+        "0,75",
+        "2"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La intersección es el área de la caja real (A) y la unión es la caja grande (2A): A ÷ 2A = 0,5, justo en el límite del mAP50.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "74dd17795694",
+      "enunciado": "Un sistema con YOLO y homografía sitúa una taza alta en (12, 30) cm cuando su base está en (12, 34) cm, sin que la cámara se haya movido. ¿Cuál es la causa más probable?",
+      "correcta": "La homografía solo vale para puntos sobre la mesa y el centro de la caja no es el apoyo",
+      "distractores": [
+        "La calibración de la lente se pierde con los objetos altos",
+        "El IoU de la caja es inferior a 0,5 y la detección no cuenta",
+        "El umbral de confianza es demasiado alto para la taza",
+        "La homografía necesita conocer la focal para medir en la mesa"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La homografía solo es válida para lo apoyado en el plano de la mesa. La parte alta de la taza «flota» y se ve desplazada, así que el centro de la caja no es el punto de apoyo; se arregla usando la base de la caja o la máscara.",
+      "fuente": {
+        "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "67c75a2f64523b83d58c4a61eda8b52352e4eafcbd26aaf4430d678d0a963515",
+  "actualizado": "2026-12-07T20:28:26+00:00"
+}

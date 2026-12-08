@@ -1,0 +1,1334 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+  "preguntas": [
+    {
+      "id": "593387a17770",
+      "enunciado": "En una imagen en escala de grises de 8 bits, ¿qué valor corresponde al blanco?",
+      "correcta": "255",
+      "distractores": [
+        "0",
+        "1",
+        "128",
+        "100"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En escala de grises cada píxel tiene un valor entre 0 (negro) y 255 (blanco).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "62839011b48b",
+      "enunciado": "¿Qué tripleta representa el rojo puro en el modelo BGR?",
+      "correcta": "[0, 0, 255]",
+      "distractores": [
+        "[255, 0, 0]",
+        "[0, 255, 0]",
+        "[255, 0, 255]",
+        "[255, 255, 0]"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En BGR el orden es azul, verde, rojo: el azul es [255, 0, 0], el verde [0, 255, 0] y el rojo [0, 0, 255].",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "645502efd89e",
+      "enunciado": "¿Qué representan los tres componentes del modelo de color HSV?",
+      "correcta": "Tono, saturación y brillo",
+      "distractores": [
+        "Tono, sombra y volumen",
+        "Brillo, sombra y valor de gris",
+        "Intensidad, saturación y verde",
+        "Matiz, sombra y vibración"
+      ],
+      "dificultad": "facil",
+      "explicacion": "HSV significa Hue (tono), Saturation (saturación o intensidad del color) y Value (brillo).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "f60afcc5667f",
+      "enunciado": "¿Por qué el modelo BGR con el que trabaja OpenCV está preparado para trabajar con pantallas?",
+      "correcta": "Porque las pantallas emiten luz y usan un modelo de color aditivo",
+      "distractores": [
+        "Porque las pantallas usan tinta y un modelo de color sustractivo",
+        "Porque las pantallas solo representan niveles de gris",
+        "Porque las pantallas codifican el color por tono y saturación",
+        "Porque las pantallas representan el color mediante frecuencias"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las pantallas funcionan con luminosidad: generan el color sumando luz roja, verde y azul, que es un modelo aditivo como BGR.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "9bc0294a32a5",
+      "enunciado": "¿En qué idea se basa la transformada de Fourier aplicada al tratamiento de imágenes?",
+      "correcta": "Una imagen puede representarse como una suma de sinusoides de distintas frecuencias",
+      "distractores": [
+        "Una imagen puede representarse como un grafo de regiones conectadas",
+        "Una imagen puede representarse como una suma de polinomios de distinto grado",
+        "Una imagen puede representarse como una mezcla de tres colores primarios",
+        "Una imagen puede representarse como un conjunto de contornos cerrados"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las imágenes se pueden ver como funciones con forma de onda, compuestas a su vez por sumas de sinusoides de diferentes frecuencias.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "4e2251e74c7a",
+      "enunciado": "¿Para qué es útil la transformada de Fourier en visión por computador?",
+      "correcta": "Para identificar regiones donde se producen cambios significativos de frecuencia",
+      "distractores": [
+        "Para convertir imágenes del modelo BGR al modelo HSV",
+        "Para comprimir vídeo con un códec MPEG-4",
+        "Para dibujar figuras geométricas sobre la imagen",
+        "Para leer imágenes conservando su profundidad de bits"
+      ],
+      "dificultad": "media",
+      "explicacion": "La representación en frecuencias permite localizar regiones con cambios significativos y decidir después si son de interés, fondo o primer plano.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "98adcd0b4ec5",
+      "enunciado": "¿Qué función de NumPy calcula la transformada discreta de Fourier de una imagen 2D?",
+      "correcta": "np.fft.fft2",
+      "distractores": [
+        "np.fft.fftshift",
+        "np.fft.ifft2",
+        "np.fft.dft2",
+        "np.linalg.fft"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El paquete FFT de NumPy ofrece fft2, que calcula la DFT 2D. fftshift solo reordena el resultado e ifft2 calcula la inversa.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "4cc567713f48",
+      "enunciado": "¿Para qué se aplica np.fft.fftshift al resultado de la DFT de una imagen?",
+      "correcta": "Para llevar la componente de frecuencia cero al centro del espectro",
+      "distractores": [
+        "Para invertir la transformada y recuperar la imagen",
+        "Para calcular la magnitud del espectro en decibelios",
+        "Para convertir la imagen a escala de grises",
+        "Para eliminar las frecuencias altas del espectro"
+      ],
+      "dificultad": "media",
+      "explicacion": "fftshift reordena el espectro para que las frecuencias bajas queden en el centro; por eso luego se filtra una ventana alrededor de (crow, ccol).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "c5049e987a59",
+      "enunciado": "Tras centrar el espectro de una imagen con fftshift, se ponen a cero los valores de una ventana de 60×60 alrededor del centro y se aplica la transformada inversa. ¿Qué tipo de filtro se ha aplicado?",
+      "correcta": "Un filtro paso alto, que conserva bordes y detalles",
+      "distractores": [
+        "Un filtro paso bajo, que difumina la imagen",
+        "Un filtro de mediana, que elimina el ruido",
+        "Un filtro de color, que elimina un canal",
+        "Un filtro de umbral, que binariza la imagen"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En el centro del espectro centrado están las frecuencias bajas. Anularlas deja pasar solo las altas (bordes y detalles): es un HPF, como indica el título «Image after HPF».",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "ffdc4faa7542",
+      "enunciado": "El espectro centrado de una imagen se multiplica por una máscara que vale 1 solo en una ventana de 60×60 alrededor del centro y 0 en el resto. ¿Qué efecto tiene en la imagen recuperada?",
+      "correcta": "Queda suavizada, porque solo conserva las frecuencias bajas",
+      "distractores": [
+        "Quedan resaltados los bordes, porque solo conserva las altas",
+        "Queda con el brillo invertido en todos sus píxeles",
+        "Queda recortada a una ventana de 60×60 píxeles",
+        "Queda coloreada con el mapa de color JET"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La máscara conserva solo el centro del espectro, donde están las frecuencias bajas, y elimina las altas: es un filtro paso bajo (LPF) que difumina la imagen.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "cef6bddffe98",
+      "enunciado": "¿Qué funciones de NumPy deshacen el centrado del espectro y calculan la transformada inversa para recuperar la imagen?",
+      "correcta": "np.fft.ifftshift y np.fft.ifft2",
+      "distractores": [
+        "np.fft.fftshift y np.fft.fft2",
+        "np.fft.ifftshift y np.fft.fft2",
+        "np.fft.fftshift y np.fft.ifft2",
+        "np.fft.unshift y np.fft.inverse2"
+      ],
+      "dificultad": "media",
+      "explicacion": "ifftshift deshace lo que hizo fftshift e ifft2 calcula la DFT inversa; después se toma el valor absoluto para obtener la imagen.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "69cffe1a93be",
+      "enunciado": "¿Qué conversión se hace sobre la imagen en gris antes de pasarla a cv2.dft en el ejemplo de OpenCV?",
+      "correcta": "Convertirla a np.float32",
+      "distractores": [
+        "Convertirla a np.uint8",
+        "Convertirla a formato BGR",
+        "Aplicarle np.fft.fftshift",
+        "Convertirla a np.complex64"
+      ],
+      "dificultad": "media",
+      "explicacion": "El ejemplo llama a cv2.dft(np.float32(img), flags=cv2.DFT_COMPLEX_OUTPUT): la imagen se pasa como coma flotante de 32 bits.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "848d39d39970",
+      "enunciado": "Tras cv2.dft con DFT_COMPLEX_OUTPUT, la magnitud se calcula con cv2.magnitude(dft_shift[:,:,0], dft_shift[:,:,1]). ¿Por qué se usan dos canales?",
+      "correcta": "Porque la salida compleja guarda la parte real y la imaginaria en dos canales",
+      "distractores": [
+        "Porque la imagen original tenía dos canales de color",
+        "Porque el canal 0 son las frecuencias altas y el 1 las bajas",
+        "Porque cv2.dft devuelve la imagen y su máscara juntas",
+        "Porque el canal 1 contiene la fase ya normalizada"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con DFT_COMPLEX_OUTPUT, cv2.dft devuelve un array con dos canales: parte real e imaginaria. cv2.magnitude combina ambos para obtener el módulo.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "c1dea21e98a4",
+      "enunciado": "¿Qué hace un filtro paso alto (HPF) sobre una imagen?",
+      "correcta": "Aumenta la intensidad de ciertos píxeles según su diferencia con los vecinos",
+      "distractores": [
+        "Promedia cada píxel con sus vecinos para suavizar la imagen",
+        "Sustituye cada píxel por la mediana de sus vecinos",
+        "Convierte la imagen de color a escala de grises",
+        "Reduce la resolución de la imagen a la mitad"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un HPF examina una región de la imagen y aumenta la intensidad de determinados píxeles en función de la diferencia de intensidad con los píxeles circundantes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "8daa2ba122ba",
+      "enunciado": "¿Qué es un kernel en el filtrado de imágenes?",
+      "correcta": "Un conjunto de pesos que se aplica a una región de origen para generar un píxel de destino",
+      "distractores": [
+        "Una máscara binaria que recorta la región de interés de la imagen",
+        "Una paleta de colores que se usa para cambiar de modelo de color",
+        "Un bloque de fotogramas que se procesa de una sola vez",
+        "Una tabla que asigna un nuevo valor a cada nivel de gris"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un kernel es un conjunto de pesos que se aplican a una región de la imagen de origen para generar un único píxel en la de destino, como un vidrio esmerilado que se mueve por la imagen.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "b314f4b27da0",
+      "enunciado": "Si una función de filtrado de OpenCV recibe ksize = 5, ¿cuántos píxeles de origen se consideran para generar cada píxel de destino?",
+      "correcta": "25",
+      "distractores": [
+        "5",
+        "10",
+        "20",
+        "125"
+      ],
+      "dificultad": "media",
+      "explicacion": "ksize indica el lado del kernel cuadrado: con ksize = 7 se consideran 7 × 7 = 49 píxeles; con ksize = 5, 5 × 5 = 25.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "7329e86ab90a",
+      "enunciado": "¿Qué tipo de filtro representa el kernel [[0, -0.25, 0], [-0.25, 1, -0.25], [0, -0.25, 0]]?",
+      "correcta": "Un filtro high-boost, un tipo de paso alto",
+      "distractores": [
+        "Un filtro de desenfoque, un tipo de paso bajo",
+        "Un filtro de mediana, un tipo no lineal",
+        "Un filtro gaussiano, un tipo de paso bajo",
+        "Un filtro de relieve, un tipo de emboss"
+      ],
+      "dificultad": "media",
+      "explicacion": "El kernel da la diferencia media entre el píxel central y sus vecinos: es un filtro high-boost, un tipo de HPF especialmente eficaz para detectar bordes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "ed840dabbb6a",
+      "enunciado": "Se aplica el kernel [[0, -0.25, 0], [-0.25, 1, -0.25], [0, -0.25, 0]] a un píxel de valor 200 cuyos cuatro vecinos (arriba, abajo, izquierda y derecha) valen 100. ¿Qué valor resulta?",
+      "correcta": "100",
+      "distractores": [
+        "0",
+        "200",
+        "150",
+        "50"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "1·200 − 0.25·(100 + 100 + 100 + 100) = 200 − 100 = 100. El píxel destaca sobre sus vecinos, así que el resultado es alto.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "45e68c2ee1e4",
+      "enunciado": "¿Qué resultado da el kernel [[0, -0.25, 0], [-0.25, 1, -0.25], [0, -0.25, 0]] en una zona de intensidad completamente uniforme?",
+      "correcta": "Cero, porque los pesos del kernel suman 0",
+      "distractores": [
+        "El mismo valor, porque el peso central es 1",
+        "El doble del valor, porque refuerza el centro",
+        "Un cuarto del valor, por los pesos de -0.25",
+        "El valor máximo, porque no hay ningún borde"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Si todos los píxeles valen v, el resultado es v·(1 − 4·0.25) = 0. Por eso los kernels de bordes, que suman 0, anulan las zonas planas.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "8c838e70e61f",
+      "enunciado": "¿Cuánto suelen sumar los valores de un kernel de detección de bordes?",
+      "correcta": "0",
+      "distractores": [
+        "1",
+        "2",
+        "9",
+        "255"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los valores de un núcleo de detección de bordes suelen sumar 0, de modo que las zonas uniformes dan una respuesta nula.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "602fe08fd900",
+      "enunciado": "¿Cómo se obtiene el HPF diferencial (g_hpf) en el ejemplo de la estatua?",
+      "correcta": "Restando a la imagen original su versión con desenfoque gaussiano",
+      "distractores": [
+        "Sumando a la imagen original su versión con desenfoque gaussiano",
+        "Convolucionando la imagen original con un kernel HPF de 5×5",
+        "Multiplicando la imagen original por su versión desenfocada",
+        "Aplicando el filtro Canny a la versión desenfocada"
+      ],
+      "dificultad": "media",
+      "explicacion": "g_hpf = img − blurred: al quitar a la imagen su parte de baja frecuencia (el desenfoque gaussiano) solo quedan las altas frecuencias, es decir, los bordes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "c359f307ff2e",
+      "enunciado": "En el ejemplo de la estatua se comparan varios filtros. ¿Cuál produce el mejor resultado de búsqueda de bordes?",
+      "correcta": "El HPF diferencial, original menos desenfocada",
+      "distractores": [
+        "El kernel HPF de 3×3 aplicado con convolve",
+        "El kernel HPF de 5×5 aplicado con convolve",
+        "El desenfoque gaussiano con kernel 17×17",
+        "La suma de los resultados de los kernels 3×3 y 5×5"
+      ],
+      "dificultad": "media",
+      "explicacion": "El HPF diferencial (imagen inferior derecha) da el mejor resultado de bordes; los kernels 3×3 y 5×5 aplicados directamente producen mucho ruido.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "7f1229e94193",
+      "enunciado": "¿Qué hace un filtro paso bajo (LPF) sobre un píxel?",
+      "correcta": "Lo suaviza si su diferencia con los vecinos es inferior a un umbral",
+      "distractores": [
+        "Aumenta su intensidad si difiere mucho de sus vecinos",
+        "Lo elimina si su intensidad supera un cierto umbral",
+        "Calcula la diferencia media entre él y sus vecinos",
+        "Lo convierte en blanco o negro según un umbral"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Si un HPF aumenta la intensidad de un píxel por su diferencia con los vecinos, un LPF suaviza el píxel si esa diferencia es inferior a un umbral.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "404abe50fe0f",
+      "enunciado": "¿Para qué se utilizan habitualmente los filtros paso bajo?",
+      "correcta": "Para eliminar ruido y desenfocar",
+      "distractores": [
+        "Para detectar bordes y contornos",
+        "Para convertir entre modelos de color",
+        "Para realzar los detalles finos",
+        "Para detectar esquinas y puntos clave"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los LPF se usan en la eliminación de ruido y el desenfoque; el desenfoque gaussiano es uno de los más populares.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "8f782dd91103",
+      "enunciado": "¿Qué tipo de señales atenúa el desenfoque gaussiano?",
+      "correcta": "Las de alta frecuencia",
+      "distractores": [
+        "Las de baja frecuencia",
+        "Las de frecuencia nula",
+        "Las del canal azul",
+        "Las de intensidad media"
+      ],
+      "dificultad": "media",
+      "explicacion": "El desenfoque gaussiano es un filtro paso bajo: atenúa la intensidad de las señales de alta frecuencia y deja pasar las bajas.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "61e25d144fc7",
+      "enunciado": "¿Cuál es uno de los principales problemas de los filtros de detección de bordes?",
+      "correcta": "Son sensibles al ruido de la imagen",
+      "distractores": [
+        "Solo funcionan con imágenes en color",
+        "Eliminan los detalles de alta frecuencia",
+        "Necesitan la imagen en el dominio de Fourier",
+        "Solo detectan los bordes horizontales"
+      ],
+      "dificultad": "media",
+      "explicacion": "Estos filtros se quedan con los píxeles que más difieren de su entorno, lo que los hace sensibles al ruido.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "001b2f86879e",
+      "enunciado": "¿Por qué los filtros de detección de bordes son sensibles al ruido?",
+      "correcta": "Porque se quedan con los píxeles que más difieren de su entorno, y el ruido también difiere",
+      "distractores": [
+        "Porque suavizan la imagen antes de buscar los bordes",
+        "Porque trabajan con la imagen a una resolución menor",
+        "Porque descartan los píxeles de alta frecuencia",
+        "Porque los pesos de su kernel suman siempre 1"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Un píxel de ruido destaca sobre sus vecinos igual que un borde, así que el filtro lo resalta también. Por eso conviene suavizar antes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "954b75bc0738",
+      "enunciado": "¿Cómo se puede mitigar el ruido al detectar bordes?",
+      "correcta": "Aplicando un filtro de suavizado antes del detector de bordes",
+      "distractores": [
+        "Aplicando un filtro paso alto antes del detector de bordes",
+        "Aumentando el contraste antes del detector de bordes",
+        "Aplicando el detector de bordes dos veces seguidas",
+        "Convirtiendo la imagen a BGR antes del detector"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Se puede mitigar el ruido aplicando un filtro de suavizado (paso bajo) antes del filtro de detección de bordes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "6099e9e751ba",
+      "enunciado": "¿Cuál es el primer paso del filtro Canny?",
+      "correcta": "Aplicar un filtro gaussiano para eliminar ruido",
+      "distractores": [
+        "Calcular los gradientes de la imagen",
+        "Aplicar un doble umbral a los bordes",
+        "Seleccionar los bordes que se solapan",
+        "Analizar cómo se conectan los píxeles"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Canny empieza suavizando con un filtro gaussiano; después calcula gradientes, selecciona bordes solapados, aplica doble umbral y analiza la conectividad.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "2ddff20d4556",
+      "enunciado": "¿Para qué aplica el filtro Canny un doble umbral?",
+      "correcta": "Para eliminar los falsos positivos",
+      "distractores": [
+        "Para eliminar el ruido de la imagen",
+        "Para calcular los gradientes",
+        "Para convertir la imagen a gris",
+        "Para unir los bordes que se solapan"
+      ],
+      "dificultad": "media",
+      "explicacion": "El cuarto paso de Canny aplica un doble umbral para eliminar falsos positivos. El ruido se trata antes con el filtro gaussiano.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "16930adfd8ee",
+      "enunciado": "Ordena estos pasos del filtro Canny: (a) doble umbral, (b) cálculo de gradientes, (c) filtro gaussiano, (d) análisis de la conectividad de los bordes.",
+      "correcta": "c, b, a, d",
+      "distractores": [
+        "b, c, a, d",
+        "c, a, b, d",
+        "a, c, b, d",
+        "c, b, d, a"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Primero se suaviza (gaussiano), luego se calculan gradientes, se seleccionan bordes solapados, se aplica el doble umbral y por último se analiza la conectividad descartando los bordes débiles.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "b73dc2ec93d8",
+      "enunciado": "¿Qué tipo de filtro aplica Canny al calcular los gradientes de la imagen?",
+      "correcta": "Un filtro paso alto",
+      "distractores": [
+        "Un filtro paso bajo",
+        "Un filtro gaussiano",
+        "Un filtro de mediana",
+        "Un filtro de umbral"
+      ],
+      "dificultad": "media",
+      "explicacion": "El segundo paso de Canny calcula los gradientes, lo que equivale a aplicar un filtro paso alto que resalta los cambios de intensidad.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "a6820af16996",
+      "enunciado": "En la llamada cv2.Canny(img, 200, 300), ¿qué representan los valores 200 y 300?",
+      "correcta": "Los dos valores del doble umbral",
+      "distractores": [
+        "El tamaño del kernel gaussiano",
+        "El ancho y el alto de la imagen",
+        "Los ángulos límite del gradiente",
+        "El rango de grises que se conserva"
+      ],
+      "dificultad": "media",
+      "explicacion": "Canny recibe los dos umbrales que usa en su paso de doble umbral para decidir qué bordes son fuertes, débiles o descartables.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 25
+      }
+    },
+    {
+      "id": "fcf30e1683f2",
+      "enunciado": "¿Cuál es uno de los usos más habituales de la detección de contornos?",
+      "correcta": "Extraer regiones de interés (ROI)",
+      "distractores": [
+        "Convertir la imagen a otro modelo de color",
+        "Comprimir la imagen para almacenarla",
+        "Eliminar el ruido gaussiano de la imagen",
+        "Calcular el espectro de frecuencias"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La detección de contornos permite detectar las formas de objetos o personas, y uno de sus usos más habituales es extraer áreas de interés (ROI).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 26
+      }
+    },
+    {
+      "id": "8a41508c158d",
+      "enunciado": "En el ejemplo del cuadrado blanco, ¿qué operación se aplica a la imagen justo antes de llamar a cv2.findContours?",
+      "correcta": "Un umbral para binarizarla",
+      "distractores": [
+        "Un desenfoque gaussiano",
+        "La transformada de Fourier",
+        "Una conversión a HSV",
+        "Un filtro high-boost"
+      ],
+      "dificultad": "media",
+      "explicacion": "Se llama a cv2.threshold(img, 127, 255, 0) y la imagen umbralizada (binaria) es la que se pasa a findContours.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "81265f8f7130",
+      "enunciado": "¿Qué indica el tercer argumento -1 en cv2.drawContours(color, contours, -1, (0, 255, 0), 2)?",
+      "correcta": "Que se dibujan todos los contornos de la lista",
+      "distractores": [
+        "Que los contornos se dibujan rellenos",
+        "Que solo se dibuja el último contorno",
+        "Que el grosor de línea es automático",
+        "Que no se dibuja ningún contorno"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El tercer argumento es el índice del contorno que se dibuja; -1 significa todos. El relleno lo controlaría el grosor (último argumento), que aquí es 2.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "06157f648991",
+      "enunciado": "En el ejemplo de contornos, ¿por qué se convierte la imagen en gris a BGR antes de llamar a drawContours?",
+      "correcta": "Para que el contorno verde (0, 255, 0) se vea en color",
+      "distractores": [
+        "Porque findContours devuelve coordenadas en BGR",
+        "Porque drawContours solo acepta imágenes binarias",
+        "Para eliminar el ruido de la imagen en gris",
+        "Porque threshold devuelve una imagen en HSV"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En una imagen de un solo canal no se puede pintar en verde. Al pasarla a BGR tiene tres canales y el color (0, 255, 0) se dibuja como verde.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "766208cce8c7",
+      "enunciado": "¿Qué contiene la imagen creada con img = np.zeros((200, 200), dtype=np.uint8) seguido de img[50:150, 50:150] = 255?",
+      "correcta": "Un cuadrado blanco de 100×100 sobre fondo negro",
+      "distractores": [
+        "Un cuadrado negro de 100×100 sobre fondo blanco",
+        "Un cuadrado blanco de 150×150 sobre fondo negro",
+        "Un cuadrado blanco de 50×50 sobre fondo negro",
+        "Un rectángulo blanco de 50×150 sobre fondo negro"
+      ],
+      "dificultad": "media",
+      "explicacion": "La imagen empieza a 0 (negro) y la región de filas y columnas 50 a 149 (100 píxeles por lado) se pone a 255 (blanco).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "984d33982b18",
+      "enunciado": "En una aplicación real, ¿qué tres elementos interesa determinar a partir del contorno de un sujeto?",
+      "correcta": "Cuadro delimitador, rectángulo de área mínima y círculo mínimo",
+      "distractores": [
+        "Centroide, perímetro y área del contorno",
+        "Histograma, espectro y gradiente del contorno",
+        "Bordes, esquinas y líneas del contorno",
+        "Máscara, umbral y jerarquía del contorno"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Lo que más interesa es el cuadro delimitador del sujeto, su rectángulo de contención mínimo y su círculo de contención.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 30
+      }
+    },
+    {
+      "id": "1011e904930e",
+      "enunciado": "¿Qué devuelve cv2.boundingRect(c) para un contorno c?",
+      "correcta": "Las coordenadas x, y, w, h del rectángulo delimitador",
+      "distractores": [
+        "Los cuatro vértices de un rectángulo rotado",
+        "El centro y el radio del círculo mínimo",
+        "El área y el perímetro del contorno",
+        "El centro, el tamaño y el ángulo del rectángulo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "x, y, w, h = cv2.boundingRect(c) da la esquina, el ancho y el alto del rectángulo, que luego se dibuja con cv2.rectangle de (x, y) a (x+w, y+h).",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 33
+      }
+    },
+    {
+      "id": "23be041bf42f",
+      "enunciado": "¿Qué diferencia al rectángulo de cv2.minAreaRect del de cv2.boundingRect?",
+      "correcta": "Puede estar rotado para ajustarse con el área mínima",
+      "distractores": [
+        "Siempre es un cuadrado de lados iguales",
+        "Siempre está alineado con los ejes de la imagen",
+        "Incluye un margen fijo alrededor del contorno",
+        "Se calcula sobre la imagen sin umbralizar"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "boundingRect da un rectángulo alineado con los ejes; minAreaRect busca el rectángulo de área mínima, que puede estar girado, y por eso hay que obtener sus vértices con boxPoints.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 33
+      }
+    },
+    {
+      "id": "1212245f77ab",
+      "enunciado": "¿Para qué se usa cv2.boxPoints en el ejemplo de contornos?",
+      "correcta": "Para calcular los vértices del rectángulo de área mínima",
+      "distractores": [
+        "Para dibujar el rectángulo delimitador del contorno",
+        "Para calcular el centro del círculo mínimo",
+        "Para convertir las coordenadas a números enteros",
+        "Para encontrar los contornos externos de la imagen"
+      ],
+      "dificultad": "media",
+      "explicacion": "rect = cv2.minAreaRect(c) describe el rectángulo y box = cv2.boxPoints(rect) calcula las coordenadas de sus cuatro esquinas para poder dibujarlo.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 33
+      }
+    },
+    {
+      "id": "510f15973de5",
+      "enunciado": "¿Qué función calcula el centro y el radio del círculo mínimo que contiene un contorno?",
+      "correcta": "cv2.minEnclosingCircle",
+      "distractores": [
+        "cv2.circle",
+        "cv2.minAreaRect",
+        "cv2.boundingRect",
+        "cv2.fitEllipse"
+      ],
+      "dificultad": "facil",
+      "explicacion": "(x, y), radius = cv2.minEnclosingCircle(c) devuelve el centro y el radio; cv2.circle solo sirve para dibujarlo.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 33
+      }
+    },
+    {
+      "id": "f75b1a59a7a4",
+      "enunciado": "En el ejemplo del martillo, ¿sobre qué imagen se detectan los contornos y sobre cuál se dibujan?",
+      "correcta": "Se detectan en la umbralizada y se dibujan en la original en color",
+      "distractores": [
+        "Se detectan y se dibujan en la imagen umbralizada",
+        "Se detectan en la original y se dibujan en la umbralizada",
+        "Se detectan en la imagen HSV y se dibujan en la gris",
+        "Se detectan y se dibujan en la original en color"
+      ],
+      "dificultad": "media",
+      "explicacion": "La detección se realiza sobre la imagen umbralizada, donde ya no hay color, pero los resultados se dibujan sobre la imagen original en color.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 38
+      }
+    },
+    {
+      "id": "1bb6801ca269",
+      "enunciado": "¿Por qué la detección de contornos no aprovecha la información de color de la imagen?",
+      "correcta": "Porque se realiza sobre una imagen umbralizada",
+      "distractores": [
+        "Porque findContours convierte la imagen a HSV",
+        "Porque drawContours solo dibuja en escala de grises",
+        "Porque pyrDown elimina los canales de color",
+        "Porque boundingRect ignora los canales BGR"
+      ],
+      "dificultad": "media",
+      "explicacion": "La detección de contornos trabaja sobre la imagen umbralizada (binaria), así que la información de color se pierde en esa etapa.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 38
+      }
+    },
+    {
+      "id": "a9d9551fd0cd",
+      "enunciado": "¿Cómo se dibujan los contornos con cv2.drawContours(img, contours, -1, (255, 0, 0), 1) sobre una imagen BGR?",
+      "correcta": "Todos, en azul y con 1 px de grosor",
+      "distractores": [
+        "Todos, en rojo y con 1 px de grosor",
+        "Todos, en azul y rellenos",
+        "Solo el último, en azul y con 1 px de grosor",
+        "Solo el primero, en rojo y relleno"
+      ],
+      "dificultad": "media",
+      "explicacion": "-1 indica todos los contornos, (255, 0, 0) es azul en BGR y el último argumento, 1, es el grosor de línea.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 37
+      }
+    },
+    {
+      "id": "739d9f8b688f",
+      "enunciado": "¿Qué es una forma convexa?",
+      "correcta": "Aquella en la que la línea entre dos puntos interiores nunca sale de la forma",
+      "distractores": [
+        "Aquella cuyo contorno tiene al menos un entrante hacia dentro",
+        "Aquella cuyo perímetro está formado solo por líneas curvas",
+        "Aquella que tiene todos sus lados de la misma longitud",
+        "Aquella cuyo contorno se cruza consigo mismo en algún punto"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una forma convexa es aquella en la que no hay dos puntos dentro de ella cuya línea de unión salga del perímetro de la propia forma.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 40
+      }
+    },
+    {
+      "id": "2dd9204b7ea2",
+      "enunciado": "¿Qué función de OpenCV calcula el polígono delimitador aproximado de un contorno?",
+      "correcta": "cv2.approxPolyDP",
+      "distractores": [
+        "cv2.convexHull",
+        "cv2.arcLength",
+        "cv2.minAreaRect",
+        "cv2.findContours"
+      ],
+      "dificultad": "facil",
+      "explicacion": "cv2.approxPolyDP implementa el algoritmo de Douglas-Peucker para aproximar un contorno por un polígono.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 41
+      }
+    },
+    {
+      "id": "51f2b58b71c9",
+      "enunciado": "¿Qué tres parámetros recibe cv2.approxPolyDP?",
+      "correcta": "Un contorno, un valor épsilon y un booleano de polígono cerrado",
+      "distractores": [
+        "Un contorno, un umbral de intensidad y un color de dibujo",
+        "Una imagen, un kernel de convolución y un booleano",
+        "Un contorno, un radio máximo y un ángulo de giro",
+        "Una imagen, un valor épsilon y un modo de recuperación"
+      ],
+      "dificultad": "media",
+      "explicacion": "approxPolyDP(cnt, epsilon, True) recibe el contorno, el épsilon (máxima discrepancia) y un booleano que indica si el polígono es cerrado.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 41
+      }
+    },
+    {
+      "id": "33376e6563e4",
+      "enunciado": "¿Qué representa el valor épsilon en cv2.approxPolyDP?",
+      "correcta": "La máxima diferencia entre el polígono aproximado y el contorno original",
+      "distractores": [
+        "El número máximo de vértices que puede tener el polígono",
+        "El ángulo mínimo entre dos lados consecutivos del polígono",
+        "El área mínima que debe tener el contorno para aproximarse",
+        "El grosor con el que se dibuja el polígono aproximado"
+      ],
+      "dificultad": "media",
+      "explicacion": "Épsilon es la máxima discrepancia (diferencia de perímetro) entre el polígono aproximado y el contorno original.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 42
+      }
+    },
+    {
+      "id": "2d6bb1c9a1ac",
+      "enunciado": "¿Qué ocurre con el polígono de cv2.approxPolyDP si se reduce mucho el valor de épsilon?",
+      "correcta": "Se ajusta más al contorno original y tiene más vértices",
+      "distractores": [
+        "Se simplifica más y tiene menos vértices",
+        "Pasa a coincidir con la envolvente convexa",
+        "Deja de ser un polígono cerrado",
+        "Se convierte en un rectángulo de área mínima"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Cuanto menor es épsilon, menos puede diferir el polígono del contorno, así que se parece más a él y necesita más vértices para seguirlo.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 41
+      }
+    },
+    {
+      "id": "dfffeb7953e4",
+      "enunciado": "¿Por qué interesa calcular un polígono aproximado si el contorno ya es una representación precisa?",
+      "correcta": "Porque sus lados rectos simplifican delimitar regiones para procesarlas",
+      "distractores": [
+        "Porque el contorno original no se puede dibujar con OpenCV",
+        "Porque el polígono conserva la información de color",
+        "Porque el polígono aproximado siempre es convexo",
+        "Porque el contorno original no admite el cálculo del área"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un polígono es un conjunto de líneas rectas, y muchas tareas de visión se simplifican si se delimitan regiones con polígonos para su posterior manipulación.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 42
+      }
+    },
+    {
+      "id": "7304b07f4133",
+      "enunciado": "¿Qué función de OpenCV calcula el perímetro de un contorno?",
+      "correcta": "cv2.arcLength",
+      "distractores": [
+        "cv2.contourArea",
+        "cv2.approxPolyDP",
+        "cv2.boundingRect",
+        "cv2.convexHull"
+      ],
+      "dificultad": "facil",
+      "explicacion": "cv2.arcLength(cnt, True) devuelve la longitud del contorno cerrado, que se usa como referencia para calcular épsilon.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 43
+      }
+    },
+    {
+      "id": "b4bebaadc30f",
+      "enunciado": "Un contorno cerrado tiene un perímetro de 500 px y se calcula epsilon = 0.01 * cv2.arcLength(cnt, True). ¿Cuánto vale épsilon?",
+      "correcta": "5 px",
+      "distractores": [
+        "50 px",
+        "0.5 px",
+        "500 px",
+        "1 px"
+      ],
+      "dificultad": "media",
+      "explicacion": "arcLength da 500 px y el 1 % de 500 es 5 px: el polígono podrá diferir del contorno como máximo esa cantidad.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 43
+      }
+    },
+    {
+      "id": "7ddeac7e6adf",
+      "enunciado": "Con epsilon = 0.01 * cv2.arcLength(cnt, True), ¿qué se le pide a cv2.approxPolyDP?",
+      "correcta": "Un polígono cuyo perímetro difiera como máximo un 1 % del original",
+      "distractores": [
+        "Un polígono cuyo perímetro difiera como máximo un 10 % del original",
+        "Un polígono que conserve el 1 % de los vértices del contorno",
+        "Un polígono cuya área sea el 1 % de la del contorno",
+        "Un polígono que se dibuje con un grosor de 1 px"
+      ],
+      "dificultad": "media",
+      "explicacion": "Se instruye a OpenCV para calcular un polígono cuyo perímetro solo puede diferir del contorno original en épsilon, es decir, el 1 % de la longitud de arco.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 43
+      }
+    },
+    {
+      "id": "8c6e6685f627",
+      "enunciado": "¿Qué función de OpenCV obtiene la envolvente convexa de un contorno?",
+      "correcta": "cv2.convexHull",
+      "distractores": [
+        "cv2.approxPolyDP",
+        "cv2.minEnclosingCircle",
+        "cv2.boundingRect",
+        "cv2.minAreaRect"
+      ],
+      "dificultad": "facil",
+      "explicacion": "hull = cv2.convexHull(cnt) obtiene la información de contorno procesada para formas convexas, es decir, la envolvente convexa.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 44
+      }
+    },
+    {
+      "id": "224e33404c0c",
+      "enunciado": "En el ejemplo del martillo se dibujan el contorno en (0, 255, 0), el polígono aproximado en (255, 255, 0) y la envolvente convexa en (0, 0, 255). ¿De qué color aparece la envolvente convexa?",
+      "correcta": "Rojo",
+      "distractores": [
+        "Verde",
+        "Azul",
+        "Amarillo",
+        "Cian"
+      ],
+      "dificultad": "media",
+      "explicacion": "En BGR, (0, 0, 255) es rojo. El contorno (0, 255, 0) es verde y el polígono (255, 255, 0) es cian.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 45
+      }
+    },
+    {
+      "id": "0f81e4eeac1e",
+      "enunciado": "Para una forma no convexa como un martillo, ¿qué relación hay entre su contorno y su envolvente convexa?",
+      "correcta": "La envolvente rodea el contorno y cierra sus entrantes",
+      "distractores": [
+        "La envolvente queda por dentro del contorno",
+        "La envolvente coincide exactamente con el contorno",
+        "La envolvente tiene siempre cuatro vértices",
+        "La envolvente es el polígono aproximado al 1 %"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La envolvente convexa es la menor forma convexa que contiene al contorno: lo rodea y «puentea» los entrantes, así que solo coincide con él si la forma ya es convexa.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 45
+      }
+    },
+    {
+      "id": "07dc03288587",
+      "enunciado": "¿Qué crea np.zeros_like(img) en el ejemplo de la envolvente convexa?",
+      "correcta": "Una imagen negra con la misma forma que img",
+      "distractores": [
+        "Una copia exacta de la imagen img",
+        "Una imagen blanca con la misma forma que img",
+        "Una máscara con los contornos de img",
+        "Una imagen negra de un solo canal"
+      ],
+      "dificultad": "media",
+      "explicacion": "zeros_like crea un array de ceros (negro) con la misma forma y tipo que img, que se usa como lienzo para dibujar contorno, polígono y envolvente.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 45
+      }
+    },
+    {
+      "id": "97c6aa792c58",
+      "enunciado": "¿En qué técnica se fundamenta la detección de líneas y formas en OpenCV?",
+      "correcta": "La transformada de Hough",
+      "distractores": [
+        "La transformada de Fourier",
+        "El algoritmo de Douglas-Peucker",
+        "El filtro de Canny",
+        "El desenfoque gaussiano"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La teoría detrás de la detección de líneas y formas es la transformación de Hough, generalizada por Duda y Hart a partir del trabajo de Paul Hough.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 46
+      }
+    },
+    {
+      "id": "de3000e053a4",
+      "enunciado": "¿Qué tareas forman la base de la detección de líneas y formas?",
+      "correcta": "La detección de bordes y la búsqueda de contornos",
+      "distractores": [
+        "La conversión de color y el umbralizado",
+        "El desenfoque y la reducción de resolución",
+        "La transformada de Fourier y su inversa",
+        "La captura de vídeo y la escritura de fotogramas"
+      ],
+      "dificultad": "media",
+      "explicacion": "La detección de bordes y de contornos son importantes por sí mismas y además forman la base de operaciones como la detección de líneas y formas.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 46
+      }
+    },
+    {
+      "id": "029906a3e00b",
+      "enunciado": "¿Qué significa la P del nombre de la función HoughLinesP?",
+      "correcta": "Probabilística",
+      "distractores": [
+        "Paralela",
+        "Polar",
+        "Precisa",
+        "Perimetral"
+      ],
+      "dificultad": "facil",
+      "explicacion": "HoughLinesP usa la transformada de Hough probabilística, mientras que HoughLines usa la estándar.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "311bd0462e2b",
+      "enunciado": "¿Por qué la transformada de Hough probabilística es más rápida que la estándar?",
+      "correcta": "Porque solo analiza un subconjunto de los puntos de la imagen",
+      "distractores": [
+        "Porque trabaja con la imagen en el dominio de Fourier",
+        "Porque reduce la imagen a la mitad antes de analizarla",
+        "Porque solo busca líneas horizontales y verticales",
+        "Porque descarta los puntos que no forman contornos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Analiza un subconjunto de puntos y estima la probabilidad de que pertenezcan a la misma línea, por lo que es menos intensiva computacionalmente.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "359be093d124",
+      "enunciado": "¿Qué devuelve HoughLinesP para cada línea detectada?",
+      "correcta": "Los dos puntos finales del segmento",
+      "distractores": [
+        "Un único punto y un ángulo",
+        "La pendiente y la ordenada en el origen",
+        "El punto medio y la longitud",
+        "La lista de todos sus píxeles"
+      ],
+      "dificultad": "media",
+      "explicacion": "HoughLinesP devuelve los dos extremos de cada segmento; HoughLines, en cambio, da un punto y un ángulo sin información de los extremos.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "e4931d5dce67",
+      "enunciado": "¿Cómo representa HoughLines cada línea detectada?",
+      "correcta": "Como un único punto y un ángulo, sin puntos finales",
+      "distractores": [
+        "Como los dos puntos finales del segmento",
+        "Como el punto medio y la longitud del segmento",
+        "Como la lista de todos los píxeles de la línea",
+        "Como la pendiente y la ordenada en el origen"
+      ],
+      "dificultad": "media",
+      "explicacion": "La transformada de Hough estándar describe cada línea con un punto y un ángulo, sin indicar dónde empieza ni dónde termina.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "2c39b615aa1d",
+      "enunciado": "Se quieren dibujar con cv2.line los segmentos exactos de las líneas de un campo de fútbol. ¿Qué función de Hough conviene usar y por qué?",
+      "correcta": "HoughLinesP, porque da los extremos de cada segmento",
+      "distractores": [
+        "HoughLines, porque da los extremos de cada segmento",
+        "HoughLines, porque es la versión más rápida",
+        "HoughLinesP, porque analiza todos los puntos",
+        "HoughLines, porque da el punto medio y la longitud"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "cv2.line necesita un punto inicial y uno final, y solo HoughLinesP los devuelve. Además es la versión optimizada, que analiza un subconjunto de puntos.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "c09ccb89f874",
+      "enunciado": "¿De qué paradigma de programación es propio el encapsulamiento?",
+      "correcta": "Programación orientada a objetos",
+      "distractores": [
+        "Programación lógica",
+        "Programación funcional",
+        "Programación concurrente",
+        "Programación reactiva"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El encapsulamiento es propio de la programación orientada a objetos: agrupa en clases el código que tiene una fuerte relación.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 48
+      }
+    },
+    {
+      "id": "70d154094174",
+      "enunciado": "¿En qué idea se basa el encapsulamiento aplicado a la implementación de filtros?",
+      "correcta": "Divide y vencerás, agrupando en clases el código muy relacionado",
+      "distractores": [
+        "Escribir todo el procesado en un único script monolítico",
+        "Repetir el código en cada función para evitar dependencias",
+        "Compartir el estado de los filtros mediante variables globales",
+        "Separar los datos de la imagen en distintos ficheros"
+      ],
+      "dificultad": "media",
+      "explicacion": "El encapsulamiento sigue el «divide y vencerás»: evita códigos monolíticos y crea agrupaciones de código relacionado en clases.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 48
+      }
+    },
+    {
+      "id": "a32605263948",
+      "enunciado": "¿Qué buena práctica se recomienda al implementar filtros en un proyecto de visión?",
+      "correcta": "Agrupar los filtros u operaciones en clases",
+      "distractores": [
+        "Escribir cada filtro en un script sin funciones",
+        "Aplicar todos los filtros dentro de un único bucle",
+        "Guardar todos los kernels en variables globales",
+        "Implementar cada filtro dentro del bucle de captura"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una buena práctica es agrupar los filtros u operaciones en clases, por ejemplo en un fichero filters.py con un filtro convolucional base.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 48
+      }
+    },
+    {
+      "id": "b473c47d50d6",
+      "enunciado": "¿Qué función de OpenCV usa la clase VConvolutionFilter para aplicar su kernel a una imagen?",
+      "correcta": "cv2.filter2D",
+      "distractores": [
+        "cv2.GaussianBlur",
+        "cv2.Canny",
+        "cv2.threshold",
+        "cv2.dft"
+      ],
+      "dificultad": "media",
+      "explicacion": "El método apply llama a cv2.filter2D(src, -1, self._kernel, dst), que aplica el kernel guardado en el constructor.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 49
+      }
+    },
+    {
+      "id": "acd68e64e61f",
+      "enunciado": "¿Cuánto suman los pesos del kernel de BlurFilter, una matriz 5×5 con todos sus valores a 0.04?",
+      "correcta": "1",
+      "distractores": [
+        "0",
+        "0.04",
+        "0.2",
+        "25"
+      ],
+      "dificultad": "media",
+      "explicacion": "Son 25 pesos de 0.04: 25 × 0.04 = 1. Al sumar 1, el filtro conserva el brillo medio de la imagen.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 50
+      }
+    },
+    {
+      "id": "f1b6cfe05e9f",
+      "enunciado": "¿Qué efecto produce sobre la imagen el kernel 5×5 de BlurFilter, con todos sus valores a 0.04?",
+      "correcta": "Sustituye cada píxel por la media de su vecindad de 25 píxeles y la desenfoca",
+      "distractores": [
+        "Resalta los bordes restando los vecinos al píxel central",
+        "Multiplica por 25 el brillo de cada píxel de la imagen",
+        "Reduce la resolución de la imagen a una quinta parte",
+        "Convierte la imagen de color a escala de grises"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Todos los pesos son iguales y suman 1, así que cada píxel pasa a ser el promedio de su vecindad 5×5: es un filtro paso bajo que desenfoca.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 50
+      }
+    },
+    {
+      "id": "d395ef7ce83f",
+      "enunciado": "¿Qué diferencia hay entre los kernels 3×3 de SharpenFilter y FindEdgesFilter?",
+      "correcta": "El peso central vale 9 en el de enfoque y 8 en el de bordes",
+      "distractores": [
+        "El peso central vale 8 en el de enfoque y 9 en el de bordes",
+        "El de enfoque es de 5×5 y el de bordes de 3×3",
+        "El de enfoque tiene los vecinos a 1 y el de bordes a -1",
+        "El de enfoque usa pesos de 0.04 y el de bordes de -1"
+      ],
+      "dificultad": "media",
+      "explicacion": "Ambos tienen los ocho vecinos a -1; SharpenFilter tiene 9 en el centro y FindEdgesFilter, 8.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 51
+      }
+    },
+    {
+      "id": "022407ab41a7",
+      "enunciado": "FindEdgesFilter (centro 8, vecinos -1) deja en negro una zona uniforme, mientras que SharpenFilter (centro 9, vecinos -1) la conserva. ¿Por qué?",
+      "correcta": "Los pesos del de bordes suman 0 y los del de enfoque suman 1",
+      "distractores": [
+        "El de enfoque es en realidad un filtro paso bajo",
+        "El de bordes promedia más píxeles que el de enfoque",
+        "El de enfoque se aplica dos veces sobre la imagen",
+        "El de bordes solo trabaja en escala de grises"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En una zona de valor v, el de bordes da v·(8 − 8) = 0 y el de enfoque v·(9 − 8) = v. El de enfoque equivale a la imagen original más sus bordes.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 52
+      }
+    },
+    {
+      "id": "a460064690cd",
+      "enunciado": "¿Qué se obtiene al aplicar SharpenFilter, con kernel [[-1,-1,-1],[-1,9,-1],[-1,-1,-1]], a una imagen?",
+      "correcta": "La imagen original con los bordes realzados",
+      "distractores": [
+        "Solo los bordes sobre un fondo negro",
+        "La imagen original desenfocada",
+        "La imagen original en negativo",
+        "La imagen original binarizada"
+      ],
+      "dificultad": "media",
+      "explicacion": "Como sus pesos suman 1, conserva la imagen y además refuerza las diferencias con los vecinos: enfoca. Solo bordes sobre negro sería el de FindEdges.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 51
+      }
+    },
+    {
+      "id": "a051e731084d",
+      "enunciado": "¿Cómo reutilizan BlurFilter, SharpenFilter y FindEdgesFilter el código de VConvolutionFilter?",
+      "correcta": "Heredan de ella y pasan su propio kernel a su constructor",
+      "distractores": [
+        "Copian el método apply dentro de cada clase",
+        "Llaman directamente a filter2D sin clase base",
+        "Modifican un kernel global definido en el módulo",
+        "Crean un VConvolutionFilter dentro de su apply"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada clase hereda de VConvolutionFilter y en su __init__ llama a VConvolutionFilter.__init__(self, kernel) con su kernel; el método apply se reutiliza.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 50
+      }
+    },
+    {
+      "id": "197e8ef1a9ef",
+      "enunciado": "Un kernel 5×5 tiene todo su borde exterior a -1 y su centro 3×3 vale [[1, 2, 1], [2, 4, 2], [1, 2, 1]]. ¿Qué tipo de filtro es?",
+      "correcta": "Un filtro paso alto, porque sus pesos suman 0",
+      "distractores": [
+        "Un filtro paso bajo, porque sus pesos suman 1",
+        "Un filtro paso bajo, porque el centro es positivo",
+        "Un filtro paso alto, porque sus pesos suman 16",
+        "Un filtro de mediana, porque es simétrico"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Los 16 valores del borde suman −16 y el centro suma 16: total 0. Como los kernels de detección de bordes, anula zonas uniformes y resalta cambios.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "a3a5161d67a9",
+      "enunciado": "¿Qué elementos de una imagen ayudan a la visión humana a reconocer objetos y su posición en el espacio?",
+      "correcta": "Los bordes o formas",
+      "distractores": [
+        "El color medio de la escena",
+        "La resolución de la imagen",
+        "El brillo global de la escena",
+        "La textura del fondo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En la visión humana los bordes o formas nos ayudan a reconocer objetos y su posición; la visión por computador también extrae regiones de interés a partir de ellos.",
+      "fuente": {
+        "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+        "pagina": 22
+      }
+    }
+  ],
+  "hash": "af5bbff6af480660f2d316f92f664f3c4630f59d1f6ef611e413689082a34aac",
+  "actualizado": "2026-12-07T17:51:49+00:00"
+}

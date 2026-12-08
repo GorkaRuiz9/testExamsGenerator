@@ -1,0 +1,76 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+  "preguntas": [
+    {
+      "id": "1d35720d3ac5",
+      "enunciado": "En el detector de caras de Viola y Jones, ¿qué es un rasgo Haar?",
+      "correcta": "Un patrón de rectángulos claros y oscuros que mide un contraste",
+      "distractores": [
+        "Un filtro de 3 × 3 cuyos pesos se aprenden con ejemplos",
+        "Un histograma de orientaciones de bordes por celdas",
+        "Un punto clave de la cara con coordenadas x e y",
+        "Un mapa de calor que indica dónde está cada ojo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una cara es un patrón de zonas claras y oscuras (ojos más oscuros que las mejillas, nariz más clara que los ojos). Un rasgo Haar da un número grande donde hay un contraste con esa forma.",
+      "fuente": {
+        "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9b9ec10f2497",
+      "enunciado": "¿Qué ventaja aporta la imagen integral al cálculo de los rasgos Haar?",
+      "correcta": "Que la suma de cualquier rectángulo cuesta 4 lecturas, sea cual sea su tamaño",
+      "distractores": [
+        "Que cada rasgo se calcula una sola vez para toda la foto",
+        "Que elimina las ventanas que claramente no son una cara",
+        "Que reduce el número de rasgos posibles en cada ventana",
+        "Que permite detectar caras giradas sin rotar la imagen"
+      ],
+      "dificultad": "media",
+      "explicacion": "La imagen integral guarda en cada casilla la suma de lo que hay arriba y a la izquierda. Con ella cualquier rectángulo se suma con 4 lecturas, así que el coste no depende del tamaño.",
+      "fuente": {
+        "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a11ac3c8a75b",
+      "enunciado": "¿Por qué las primeras etapas de una cascada de Haar usan muy pocos rasgos?",
+      "correcta": "Para descartar muy barato la mayoría de ventanas que claramente no son cara",
+      "distractores": [
+        "Para que AdaBoost pueda elegir los rasgos de las etapas siguientes",
+        "Porque los rasgos más grandes solo se pueden calcular al final",
+        "Porque la imagen integral aún no está calculada al principio",
+        "Para encontrar primero las caras grandes y luego las pequeñas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Si una etapa dice «no», la ventana se tira. Casi todas las ventanas mueren en las primeras etapas gastando muy poco, como un control de seguridad con un vistazo rápido para casi todos.",
+      "fuente": {
+        "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "38ae6bdf55b7",
+      "enunciado": "Un detector de caras con detectMultiScale de OpenCV marca como caras varias ruedas de un autobús. ¿Qué parámetro conviene ajustar y cómo?",
+      "correcta": "Subir minNeighbors para exigir más detecciones solapadas",
+      "distractores": [
+        "Bajar minNeighbors para aceptar detecciones aisladas",
+        "Bajar minSize para buscar caras más pequeñas",
+        "Bajar scaleFactor para probar más tamaños de ventana",
+        "Subir el número de etapas de la cascada a mano"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "minNeighbors indica cuántas detecciones solapadas hacen falta para creérsela. Subirlo elimina falsas alarmas como ruedas o carteles y deja solo las caras de verdad.",
+      "fuente": {
+        "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "186c98776fd21cd36a489265c3745ea0d01b3a6871f06336de91e74d2949f2c0",
+  "actualizado": "2026-12-07T20:30:27+00:00"
+}

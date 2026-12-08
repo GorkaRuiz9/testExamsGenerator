@@ -1,0 +1,569 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+  "preguntas": [
+    {
+      "id": "3305a32ddbd6",
+      "enunciado": "En una aplicación Spark, ¿qué función cumple el driver?",
+      "correcta": "Ejecuta el programa principal y reparte las operaciones en paralelo por el clúster",
+      "distractores": [
+        "Guarda las particiones de los RDD en su memoria local",
+        "Asigna memoria y CPU a las aplicaciones del clúster",
+        "Ejecuta las tareas que le envían los ejecutores",
+        "Almacena los bloques de datos de entrada en disco"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El driver (programa controlador) es la parte principal de la aplicación Spark: ejecuta el código del usuario y reparte las operaciones en paralelo por el clúster, enviando tareas a los ejecutores.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "70feebc05bf7",
+      "enunciado": "¿Qué significan las siglas RDD en Spark?",
+      "correcta": "Resilient Distributed Dataset",
+      "distractores": [
+        "Replicated Data Directory",
+        "Reduced Distributed DataFrame",
+        "Resource Distribution Daemon",
+        "Relational Data Definition"
+      ],
+      "dificultad": "facil",
+      "explicacion": "RDD significa Resilient Distributed Dataset: una colección de elementos partida en particiones repartidas por el clúster, que se procesan en paralelo y se pueden recalcular si se pierden.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "501b29713891",
+      "enunciado": "¿Qué método de SparkContext crea un RDD repartiendo una lista de Python entre los trabajadores?",
+      "correcta": "parallelize",
+      "distractores": [
+        "textFile",
+        "broadcast",
+        "collect",
+        "createDataFrame"
+      ],
+      "dificultad": "facil",
+      "explicacion": "sc.parallelize(datos) reparte una colección del driver entre los trabajadores; sc.textFile crea un RDD a partir de un fichero, con una línea por elemento.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7e0855f0117c",
+      "enunciado": "¿Cuál de estas operaciones de Spark es una acción y NO una transformación?",
+      "correcta": "count",
+      "distractores": [
+        "map",
+        "filter",
+        "reduceByKey",
+        "flatMap"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las transformaciones (map, flatMap, filter, reduceByKey, distinct, sortBy) crean un RDD nuevo; las acciones (reduce, collect, count, first, take, foreach, saveAsTextFile) calculan y devuelven un valor al driver o lo guardan.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d3c74feb99c4",
+      "enunciado": "Se aplica a [\"a b\", \"c\"] una función que separa por espacios. ¿Qué operación de Spark devuelve [\"a\", \"b\", \"c\"]?",
+      "correcta": "flatMap",
+      "distractores": [
+        "map",
+        "filter",
+        "reduceByKey",
+        "distinct"
+      ],
+      "dificultad": "media",
+      "explicacion": "map produce exactamente un resultado por elemento (daría [[\"a\",\"b\"],[\"c\"]]), mientras que flatMap permite que cada elemento dé 0, 1 o muchos resultados y los aplana: [\"a\",\"b\",\"c\"].",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a8a65c39f217",
+      "enunciado": "¿Qué operación de Spark equivale a la función map de MapReduce?",
+      "correcta": "flatMap, porque cada elemento puede producir varios resultados",
+      "distractores": [
+        "map, porque cada elemento produce exactamente un resultado",
+        "reduceByKey, porque trabaja con parejas clave-valor",
+        "filter, porque descarta los elementos que no interesan",
+        "collect, porque reúne los resultados en el driver"
+      ],
+      "dificultad": "media",
+      "explicacion": "En MapReduce, map recibe una pareja clave-valor y produce varias parejas. En Spark, map produce exactamente un resultado por elemento, así que el equivalente al map de MapReduce es flatMap. El reduce de MapReduce equivale a reduceByKey.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "025d32442d03",
+      "enunciado": "Un programa Spark encadena textFile, flatMap, map y reduceByKey sin llamar a ninguna acción. ¿Qué cálculo se ha realizado al terminar esas líneas?",
+      "correcta": "Ninguno: Spark solo ha apuntado el plan hasta que llegue una acción",
+      "distractores": [
+        "Todos, y los resultados quedan guardados en memoria",
+        "Solo la lectura del fichero, que se carga entero",
+        "Solo el flatMap y el map, que no necesitan shuffle",
+        "Todos, y los resultados se escriben en HDFS"
+      ],
+      "dificultad": "media",
+      "explicacion": "Por la evaluación perezosa, las transformaciones solo se apuntan: Spark recuerda qué hay que hacer y a partir de qué datos. El cálculo de verdad ocurre cuando llega una acción que necesita un resultado.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f42652a5fb0c",
+      "enunciado": "Tras una cadena de transformaciones sobre un fichero enorme, solo se pide take(5). ¿Qué ventaja aporta la evaluación perezosa?",
+      "correcta": "Spark calcula solo lo necesario para obtener esos 5 elementos",
+      "distractores": [
+        "Spark calcula todo el RDD pero solo devuelve 5 elementos",
+        "Spark guarda el RDD completo en disco para reutilizarlo",
+        "Spark reparte los 5 elementos entre todos los ejecutores",
+        "Spark ejecuta cada transformación en un trabajo independiente"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con la evaluación perezosa muchos RDD nunca se construyen enteros: si al final solo se pide take(5), Spark calcula solo lo necesario. Además, cada trozo listo se sigue procesando en la misma máquina sin pasar por disco ni red.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "bded7b68e747",
+      "enunciado": "¿Cómo recupera Spark una partición de un RDD que se ha perdido por el fallo de una máquina?",
+      "correcta": "La recalcula siguiendo su linaje desde los datos originales",
+      "distractores": [
+        "La copia desde una réplica guardada en otro ejecutor",
+        "La lee desde el disco local donde se guardó tras cada paso",
+        "La solicita al driver, que guarda copia de todas las particiones",
+        "Relanza la aplicación completa desde el principio"
+      ],
+      "dificultad": "media",
+      "explicacion": "Spark apunta el linaje de cada RDD, el DAG que lleva desde los datos originales hasta él. Si se pierde una partición, la vuelve a calcular siguiendo esa receta, solo para ese trozo.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "c20ec750c907",
+      "enunciado": "Un RDD se usa en varias acciones distintas dentro del mismo programa. ¿Qué conviene hacer para no recalcularlo cada vez?",
+      "correcta": "Llamar a cache() para que persista en memoria",
+      "distractores": [
+        "Convertirlo en una variable broadcast",
+        "Llamar a collect() después de cada acción",
+        "Convertirlo en un acumulador",
+        "Volver a crearlo con parallelize antes de cada acción"
+      ],
+      "dificultad": "media",
+      "explicacion": "Se puede pedir que un RDD persista en memoria con cache() para reutilizarlo en varias operaciones sin volver a leerlo ni recalcularlo.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "dcc992be59ab",
+      "enunciado": "Todas las tareas de un trabajo Spark necesitan consultar una lista grande de palabras a ignorar. ¿Qué mecanismo es más eficiente?",
+      "correcta": "Una variable broadcast, guardada una vez en cada máquina",
+      "distractores": [
+        "Un acumulador al que cada tarea suma sus palabras",
+        "Una variable normal enviada con cada tarea",
+        "Un RDD con cache() que cada tarea recorra",
+        "Una acción collect() al principio de cada tarea"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Normalmente Spark envía una copia de cada variable con cada tarea. Una variable broadcast es de solo lectura y se guarda una vez en cada máquina, lo que es útil para datos de consulta grandes. Los acumuladores sirven para contadores y sumas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "8ab851c1a4cf",
+      "enunciado": "¿Para qué sirve un acumulador en Spark?",
+      "correcta": "Para que las tareas sumen valores a un contador común, como líneas vacías encontradas",
+      "distractores": [
+        "Para distribuir una variable de solo lectura a todas las máquinas",
+        "Para guardar un RDD en memoria y reutilizarlo",
+        "Para reunir en el driver todos los elementos de un RDD",
+        "Para agrupar los valores de cada clave en parejas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un acumulador es una variable a la que las tareas solo pueden sumar (operación asociativa y conmutativa); sirve para contadores y sumas, y su valor se consulta al final en el driver.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "298056a75844",
+      "enunciado": "¿Por qué Spark puede optimizar mejor una consulta sobre un DataFrame que sobre un RDD?",
+      "correcta": "Porque conoce la estructura de los datos y de la operación, y elige cómo ejecutarla",
+      "distractores": [
+        "Porque los DataFrames se guardan siempre en disco y no en memoria",
+        "Porque los DataFrames solo pueden ejecutarse en una máquina",
+        "Porque los RDD no admiten operaciones de filtrado",
+        "Porque los DataFrames no usan evaluación perezosa"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con RDDs hay que decirle a Spark cómo hacer cada cosa y no sabe qué hay dentro de cada elemento. Con un DataFrame conoce nombres y tipos de columnas y la operación, y optimiza: lee solo las columnas necesarias, filtra lo antes posible, elige cómo juntar tablas…",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3d75e53d56b5",
+      "enunciado": "En Spark, ¿qué diferencia hay entre escribir una consulta en SQL o con la API de DataFrame?",
+      "correcta": "Ninguna en ejecución: ambas se convierten en el mismo plan y usan el mismo motor",
+      "distractores": [
+        "SQL se ejecuta en el driver y la API de DataFrame en los ejecutores",
+        "SQL no admite agrupaciones y la API de DataFrame sí",
+        "La API de DataFrame es perezosa y SQL se ejecuta al momento",
+        "SQL solo funciona con ficheros Parquet y la API con cualquiera"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una consulta como SELECT tienda, count(*) ... GROUP BY tienda y df.groupBy(\"tienda\").count() se convierten en el mismo plan y usan el mismo motor; se elige la forma más cómoda.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "992f5461fd13",
+      "enunciado": "¿Qué es un DataFrame en Spark?",
+      "correcta": "Un Dataset organizado en columnas con nombre, como una tabla repartida por el clúster",
+      "distractores": [
+        "Una colección sin estructura de elementos de cualquier tipo",
+        "Una variable de solo lectura guardada en cada máquina",
+        "Un fichero Parquet almacenado en HDFS",
+        "Una cola de mensajes que alimenta a Spark Streaming"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un DataFrame es un Dataset organizado en columnas con nombre; a todos los efectos es una tabla, como la de una base de datos o un DataFrame de pandas, pero repartida por el clúster.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "fd508ab99ddd",
+      "enunciado": "¿Qué objeto es la puerta de entrada a Spark SQL y en pyspark viene creado como spark?",
+      "correcta": "SparkSession",
+      "distractores": [
+        "SparkContext",
+        "SparkConf",
+        "StreamingContext",
+        "SQLDriver"
+      ],
+      "dificultad": "facil",
+      "explicacion": "SparkSession es la puerta de entrada a todo Spark SQL; en pyspark viene creada como spark. SparkContext (sc) es el objeto de conexión para trabajar con RDDs y SparkConf guarda la configuración de la aplicación.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2a272f523ee7",
+      "enunciado": "¿Qué permite pandas API on Spark?",
+      "correcta": "Escribir código casi igual que en pandas y que Spark lo reparta por el clúster",
+      "distractores": [
+        "Ejecutar pandas más rápido en una sola máquina sin Spark",
+        "Convertir automáticamente consultas SQL en código pandas",
+        "Leer DataFrames de Spark solo en modo streaming",
+        "Sustituir los RDD por listas de Python en el driver"
+      ],
+      "dificultad": "media",
+      "explicacion": "pandas trabaja en una sola máquina; pandas API on Spark permite escribir casi lo mismo que en pandas y que Spark lo reparta por el clúster, convirtiendo entre ambos con to_pandas y from_pandas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "015e584cb186",
+      "enunciado": "¿Qué caracteriza al procesamiento batch frente al streaming en cuanto a latencia?",
+      "correcta": "El batch tiene latencia alta (horas o días) y el streaming baja (segundos o menos)",
+      "distractores": [
+        "El batch tiene latencia baja y el streaming alta",
+        "Ambos tienen la misma latencia, solo cambia el volumen",
+        "El batch no tiene latencia porque procesa datos ya guardados",
+        "El streaming tiene latencia alta porque procesa dato a dato"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En batch hay un retraso alto entre que llega un dato y se procesa (horas, un día…); en streaming la latencia es baja, de segundos o menos desde que llega, para alertas o paneles en vivo.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b4a46b574631",
+      "enunciado": "¿Cómo modela Structured Streaming los datos que van llegando?",
+      "correcta": "Como filas nuevas que se añaden a una tabla que no deja de crecer",
+      "distractores": [
+        "Como mensajes independientes sin estructura de tabla",
+        "Como un RDD nuevo que sustituye al anterior en cada evento",
+        "Como ficheros que se procesan una única vez al final",
+        "Como un grafo de eventos conectados por su clave"
+      ],
+      "dificultad": "media",
+      "explicacion": "Structured Streaming se basa en DataFrames: los datos que llegan son filas nuevas añadidas a una tabla infinita. Se escribe la consulta como si la tabla estuviera completa y Spark va actualizando el resultado.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7b6259c20b6a",
+      "enunciado": "¿Por qué se dice que Spark Structured Streaming no es streaming «puro»?",
+      "correcta": "Porque procesa los datos en micro-lotes en lugar de evento a evento",
+      "distractores": [
+        "Porque necesita guardar los datos en HDFS antes de procesarlos",
+        "Porque solo puede leer de ficheros y no de Kafka",
+        "Porque su latencia es de horas como en batch",
+        "Porque no permite agregaciones sobre los datos que llegan"
+      ],
+      "dificultad": "media",
+      "explicacion": "Por dentro Spark junta lo que ha llegado en los últimos instantes y lo procesa como un lote pequeñito (micro-batch), aunque la latencia sea de segundos. Flink, en cambio, procesa evento a evento.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "35b0ce711ff5",
+      "enunciado": "¿Qué fuentes de Structured Streaming están pensadas solo para pruebas?",
+      "correcta": "Socket y rate",
+      "distractores": [
+        "Kafka y ficheros",
+        "Ficheros y Parquet",
+        "Kafka y Kinesis",
+        "JSON y ORC"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las fuentes reales son ficheros que van cayendo en una carpeta y Kafka; socket, rate y rate-per-micro-batch son solo para pruebas (texto por la red o filas inventadas a un ritmo fijo).",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e253be08a3d3",
+      "enunciado": "Una consulta de Structured Streaming cuenta pedidos por tienda con groupBy y count, y se quiere mostrar la tabla completa de resultados tras cada micro-lote. ¿Qué modo de salida se usa?",
+      "correcta": "Complete",
+      "distractores": [
+        "Append",
+        "Update",
+        "Overwrite",
+        "Ignore"
+      ],
+      "dificultad": "media",
+      "explicacion": "El modo complete envía toda la tabla de resultados en cada micro-lote y es el adecuado para agregaciones cuyas filas cambian. Append solo envía filas nuevas que no cambian nunca y update solo las filas que han cambiado.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "4a80062bbefb",
+      "enunciado": "¿Por qué el modo de salida append NO es adecuado para una consulta de streaming con groupBy y count?",
+      "correcta": "Porque append solo vale si las filas ya enviadas no cambian, y los conteos cambian",
+      "distractores": [
+        "Porque append solo funciona con la fuente Kafka",
+        "Porque append envía la tabla completa y sería muy lento",
+        "Porque append no está disponible en el sumidero de consola",
+        "Porque append obliga a usar ventanas de tiempo solapadas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Append envía solo las filas nuevas desde el último micro-lote y únicamente vale si las filas ya enviadas no cambian nunca (select, where, filter…). En una agregación los conteos de cada tienda se actualizan, así que hace falta complete o update.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a8378a6380d0",
+      "enunciado": "¿Qué envía al sumidero el modo de salida update de Structured Streaming?",
+      "correcta": "Solo las filas del resultado que han cambiado desde el último micro-lote",
+      "distractores": [
+        "Toda la tabla de resultados en cada micro-lote",
+        "Solo las filas nuevas que no cambiarán nunca",
+        "Solo las filas eliminadas desde el último micro-lote",
+        "Un resumen estadístico de la tabla de resultados"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El modo update envía solo las filas que han cambiado desde el último micro-lote, como el aviso del móvil que solo cuenta el cambio de marcador.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "45a9991f3c54",
+      "enunciado": "Se quieren calcular «las ventas de la última hora» actualizadas cada 15 minutos. ¿Cómo se configura la ventana?",
+      "correcta": "windowDuration de 1 hora y slideDuration de 15 minutos, con ventanas solapadas",
+      "distractores": [
+        "windowDuration de 15 minutos y slideDuration de 1 hora",
+        "windowDuration y slideDuration de 1 hora, sin solapamiento",
+        "windowDuration y slideDuration de 15 minutos, sin solapamiento",
+        "Una marca de agua de 1 hora sin ventana de tiempo"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "windowDuration es el ancho de la ventana y slideDuration cada cuánto empieza una nueva. Con ancho 1 hora y desplazamiento 15 minutos las ventanas se solapan (sliding): 9:00-10:00, 9:15-10:15… Si ambos son iguales, no se solapan (tumbling).",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ee0d4b1cd911",
+      "enunciado": "En una agregación por ventanas de tiempo, un pedido de las 9:58 llega a las 10:07 por un retraso de red. ¿Qué mecanismo indica cuánto debe esperar Spark datos rezagados antes de cerrar una ventana?",
+      "correcta": "La marca de agua (watermark)",
+      "distractores": [
+        "El slideDuration de la ventana",
+        "El modo de salida append",
+        "El linaje del DataFrame",
+        "El checkpoint del sumidero"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con withWatermark(\"timestamp\", \"10 minutes\") se indica cuánto tiempo esperar datos rezagados antes de dar una ventana por cerrada. Sin marca de agua, en modo complete Spark guarda todas las ventanas para siempre.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "89a68074e815",
+      "enunciado": "¿Cómo considera Apache Flink el procesamiento batch?",
+      "correcta": "Como un caso particular de streaming sobre un flujo acotado",
+      "distractores": [
+        "Como un modo incompatible que requiere otro motor",
+        "Como micro-lotes de duración fija configurable",
+        "Como la única forma de procesar flujos ilimitados",
+        "Como una capa separada que se ejecuta sobre MapReduce"
+      ],
+      "dificultad": "media",
+      "explicacion": "Flink calcula con estado sobre flujos ilimitados (unbounded, el streaming) y acotados (bounded, con principio y final), y ve el batch como un caso particular de streaming. Procesa evento a evento, a diferencia de los micro-lotes de Spark.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a19d1054ed25",
+      "enunciado": "En Apache Flink, ¿qué componentes ejecutan las tareas e intercambian los datos?",
+      "correcta": "Los TaskManagers",
+      "distractores": [
+        "El JobManager",
+        "El Dispatcher",
+        "El JobMaster",
+        "El ResourceManager"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El JobManager coordina la ejecución e incluye un ResourceManager, un Dispatcher (recibe trabajos por REST y sirve la web) y un JobMaster por trabajo; los TaskManagers son los trabajadores que ejecutan las tareas e intercambian los datos.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b82c31ef4873",
+      "enunciado": "En la arquitectura Lambda, ¿qué capa sacrifica precisión para ofrecer vistas de los datos más recientes casi al instante?",
+      "correcta": "La capa de velocidad (speed layer)",
+      "distractores": [
+        "La capa batch (batch layer)",
+        "La capa de servicio (serving layer)",
+        "La capa de ingesta (ingestion layer)",
+        "La capa de almacenamiento (storage layer)"
+      ],
+      "dificultad": "media",
+      "explicacion": "La capa batch recalcula con todos los datos buscando precisión perfecta; la capa de velocidad procesa en tiempo real sacrificando precisión, y sus vistas se sustituyen cuando la capa batch tiene las suyas; la capa de servicio responde las consultas combinando ambas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ce107037e921",
+      "enunciado": "Una app bancaria muestra el saldo recalculado cada noche más los pagos con tarjeta de hoy, descontados al instante de forma provisional. En arquitectura Lambda, ¿qué capa combina ambas vistas para responder al usuario?",
+      "correcta": "La capa de servicio",
+      "distractores": [
+        "La capa batch",
+        "La capa de velocidad",
+        "La capa de ingesta",
+        "La capa de particionado"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El recálculo nocturno exacto es la capa batch, los descuentos provisionales al instante son la capa de velocidad y la app que enseña el saldo de anoche más los movimientos de hoy es la capa de servicio, que guarda y combina las vistas para responder consultas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "26ece3ffdae1",
+      "enunciado": "En una aplicación Spark ejecutada en un clúster, ¿qué son los ejecutores (executors)?",
+      "correcta": "Procesos en los nodos que calculan y guardan datos de la aplicación",
+      "distractores": [
+        "Los procesos que deciden qué aplicación recibe recursos",
+        "El programa principal que reparte las tareas",
+        "Las máquinas que solo almacenan los bloques de HDFS",
+        "Los ficheros .py o .jar con el código de la aplicación"
+      ],
+      "dificultad": "media",
+      "explicacion": "El SparkContext del driver se conecta a un gestor de clúster (standalone, YARN, Kubernetes o Mesos), que le consigue ejecutores en los nodos: procesos que calculan y guardan datos. Spark les envía el código y el SparkContext les manda tareas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "4d13107e188d",
+      "enunciado": "Una empresa comparte su clúster entre trabajos Spark, MapReduce y Hive, y necesita seguridad y colas. ¿Qué gestor de clúster conviene para Spark?",
+      "correcta": "YARN",
+      "distractores": [
+        "Spark standalone",
+        "local[*]",
+        "El NameNode de HDFS",
+        "El JobManager de Flink"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Spark standalone es la forma más sencilla, cómoda si solo se lanzan trabajos Spark, pero no tiene seguridad ni colas. Spark sobre YARN es más complicado pero más flexible: el clúster se comparte con MapReduce, Hive… y YARN aporta seguridad y colas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e63e0197d877",
+      "enunciado": "Al lanzar una aplicación con spark-submit --deploy-mode cluster, ¿dónde se ejecuta el driver?",
+      "correcta": "Dentro del clúster, de modo que la máquina cliente puede desconectarse",
+      "distractores": [
+        "En la máquina que lanza spark-submit",
+        "En cada uno de los ejecutores a la vez",
+        "En el gestor de clúster, sustituyendo al maestro",
+        "En el NameNode de HDFS"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con --deploy-mode client el driver corre en la máquina que lanza spark-submit; con --deploy-mode cluster corre dentro del clúster y la máquina cliente se puede desconectar.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "6f90fa465d829f8ebc81ed621d2f583676c2738d9d2daa0ddcc77bea8a4d10f9",
+  "actualizado": "2026-12-08T14:42:35+00:00"
+}

@@ -1,4 +1,209 @@
 {
-  "generado": "2026-12-07T17:38:31+00:00",
-  "asignaturas": []
+  "generado": "2026-12-08T14:42:51+00:00",
+  "asignaturas": [
+    {
+      "id": "arquitectura-tecnologica-para-big-data",
+      "nombre": "Arquitectura tecnológica para Big Data",
+      "total": 227,
+      "ficheros": [
+        {
+          "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+          "archivo": "arquitectura-tecnologica-para-big-data/arquitectura-tecnologica-bigdata-intro-2026-v2-pptx.json",
+          "total": 35,
+          "por_dificultad": {
+            "facil": 10,
+            "media": 18,
+            "dificil": 7
+          }
+        },
+        {
+          "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-bdnosql-2025-pdf.json",
+          "total": 35,
+          "por_dificultad": {
+            "facil": 11,
+            "media": 17,
+            "dificil": 7
+          }
+        },
+        {
+          "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-catalogo-2025-pdf.json",
+          "total": 15,
+          "por_dificultad": {
+            "facil": 4,
+            "media": 8,
+            "dificil": 3
+          }
+        },
+        {
+          "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-datasets-2025-pdf.json",
+          "total": 15,
+          "por_dificultad": {
+            "facil": 5,
+            "media": 7,
+            "dificil": 3
+          }
+        },
+        {
+          "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+          "archivo": "arquitectura-tecnologica-para-big-data/sesion1-almacenamiento-y-formatos-aws-html.json",
+          "total": 22,
+          "por_dificultad": {
+            "facil": 7,
+            "media": 11,
+            "dificil": 4
+          }
+        },
+        {
+          "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+          "archivo": "arquitectura-tecnologica-para-big-data/sesion2-ingesta-e-indexacion-aws-html.json",
+          "total": 39,
+          "por_dificultad": {
+            "facil": 14,
+            "media": 18,
+            "dificil": 7
+          }
+        },
+        {
+          "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+          "archivo": "arquitectura-tecnologica-para-big-data/sesion3-mapreduce-yarn-spark-aws-html.json",
+          "total": 33,
+          "por_dificultad": {
+            "facil": 11,
+            "media": 16,
+            "dificil": 6
+          }
+        },
+        {
+          "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+          "archivo": "arquitectura-tecnologica-para-big-data/sesion4-spark-streaming-cluster-aws-html.json",
+          "total": 33,
+          "por_dificultad": {
+            "facil": 10,
+            "media": 16,
+            "dificil": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "vision-por-computador",
+      "nombre": "Visión por computador",
+      "total": 254,
+      "ficheros": [
+        {
+          "fichero": "1-Introducción a la visión por computador.pdf",
+          "archivo": "vision-por-computador/1-introduccion-a-la-vision-por-computador-pdf.json",
+          "total": 29,
+          "por_dificultad": {
+            "facil": 9,
+            "media": 14,
+            "dificil": 6
+          }
+        },
+        {
+          "fichero": "2-Configuración de OpenCV.pdf",
+          "archivo": "vision-por-computador/2-configuracion-de-opencv-pdf.json",
+          "total": 8,
+          "por_dificultad": {
+            "facil": 3,
+            "media": 3,
+            "dificil": 2
+          }
+        },
+        {
+          "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+          "archivo": "vision-por-computador/3-manejo-de-archivos-camaras-e-imagenes-pdf.json",
+          "total": 45,
+          "por_dificultad": {
+            "facil": 14,
+            "media": 21,
+            "dificil": 10
+          }
+        },
+        {
+          "fichero": "4-Procesado de imágenes con OpenCV.pdf",
+          "archivo": "vision-por-computador/4-procesado-de-imagenes-con-opencv-pdf.json",
+          "total": 78,
+          "por_dificultad": {
+            "facil": 23,
+            "media": 39,
+            "dificil": 16
+          }
+        },
+        {
+          "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+          "archivo": "vision-por-computador/5-profundidad-y-segmentacion-pptx-pdf.json",
+          "total": 35,
+          "por_dificultad": {
+            "facil": 10,
+            "media": 18,
+            "dificil": 7
+          }
+        },
+        {
+          "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+          "archivo": "vision-por-computador/cnn-sesion-1-ver-como-una-maquina-html.json",
+          "total": 4,
+          "por_dificultad": {
+            "facil": 1,
+            "media": 2,
+            "dificil": 1
+          }
+        },
+        {
+          "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+          "archivo": "vision-por-computador/cnn-sesion-2-de-los-bordes-al-gato-html.json",
+          "total": 14,
+          "por_dificultad": {
+            "facil": 4,
+            "media": 7,
+            "dificil": 3
+          }
+        },
+        {
+          "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+          "archivo": "vision-por-computador/cnn-sesion-3-entrena-tu-propio-clasificador-html.json",
+          "total": 9,
+          "por_dificultad": {
+            "facil": 3,
+            "media": 4,
+            "dificil": 2
+          }
+        },
+        {
+          "fichero": "Detección y localización de objetos · ArUco, SAM y YOLO.html",
+          "archivo": "vision-por-computador/deteccion-y-localizacion-de-objetos-aruco-sam-y-yolo-html.json",
+          "total": 20,
+          "por_dificultad": {
+            "facil": 6,
+            "media": 10,
+            "dificil": 4
+          }
+        },
+        {
+          "fichero": "Visión · Sesión 4 — Encontrar caras Haar cascades.html",
+          "archivo": "vision-por-computador/vision-sesion-4-encontrar-caras-haar-cascades-html.json",
+          "total": 4,
+          "por_dificultad": {
+            "facil": 1,
+            "media": 2,
+            "dificil": 1
+          }
+        },
+        {
+          "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+          "archivo": "vision-por-computador/vision-sesion-5-cuerpos-manos-y-caras-mediapipe-html.json",
+          "total": 8,
+          "por_dificultad": {
+            "facil": 2,
+            "media": 4,
+            "dificil": 2
+          }
+        }
+      ]
+    }
+  ]
 }

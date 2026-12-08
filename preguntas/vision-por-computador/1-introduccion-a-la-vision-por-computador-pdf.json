@@ -1,0 +1,501 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "1-Introducción a la visión por computador.pdf",
+  "preguntas": [
+    {
+      "id": "ad1ca8f9ec8c",
+      "enunciado": "¿Cómo se define la visión por computador?",
+      "correcta": "Ciencia que permite captar imágenes, procesarlas y generar información a partir de ellas",
+      "distractores": [
+        "Ciencia que estudia la fisiología del ojo humano y su conexión con el cerebro",
+        "Disciplina que se ocupa de comprimir y almacenar imágenes de forma eficiente",
+        "Técnica que permite generar imágenes sintéticas a partir de modelos 3D",
+        "Disciplina que diseña los sensores ópticos de las cámaras digitales"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La visión por computador es la ciencia que permite captar imágenes, procesarlas y generar información a través de ellas. Su objetivo es que el sistema interprete lo que ve.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "793caafdb19a",
+      "enunciado": "¿Cuál es el objetivo último que se persigue al construir un sistema de visión por computador?",
+      "correcta": "Que el sistema interprete las imágenes como lo haría un humano",
+      "distractores": [
+        "Que el sistema almacene las imágenes sin pérdida de calidad",
+        "Que el sistema capture imágenes con la máxima resolución",
+        "Que el sistema muestre las imágenes en pantalla más rápido",
+        "Que el sistema reduzca el tamaño de las imágenes capturadas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Se busca conseguir que el sistema sea «humano», es decir, que extraiga de las imágenes la información que extraería una persona. La captura o el almacenamiento son solo medios.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "3f0568124b52",
+      "enunciado": "¿Cuáles son los dos problemas fundamentales que plantea la visión por computador?",
+      "correcta": "Decidir qué información es relevante y cómo extraerla",
+      "distractores": [
+        "Decidir qué cámara usar y a qué resolución capturar",
+        "Elegir el formato de archivo y el nivel de compresión",
+        "Determinar el brillo y el contraste óptimos de la escena",
+        "Elegir el lenguaje y la librería de visión adecuados"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los problemas centrales son qué información de la imagen es relevante para la tarea y cómo se extrae. El resto son decisiones técnicas secundarias.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "9727c473a039",
+      "enunciado": "Un sistema analiza la retransmisión de un partido de fútbol para obtener la trayectoria del balón. ¿A qué nivel de procesamiento pertenece esta tarea?",
+      "correcta": "Procesamiento de alto nivel",
+      "distractores": [
+        "Procesamiento de nivel intermedio",
+        "Procesamiento de bajo nivel",
+        "Etapa de adquisición de la imagen",
+        "Etapa de preprocesamiento"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La trayectoria del balón es un dato resultante de interpretar la escena (localizar y seguir un objeto), no una imagen. Las operaciones cuya salida son datos de análisis, como objetos o posiciones, son de alto nivel.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "98189a5f7f1d",
+      "enunciado": "¿En qué se basan las suposiciones que hace el cerebro humano para interpretar el mundo tridimensional?",
+      "correcta": "En experiencias previas",
+      "distractores": [
+        "En la medición exacta de distancias",
+        "En el número de células de la retina",
+        "En la intensidad luminosa de la escena",
+        "En el color dominante de la escena"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Para interpretar el mundo tridimensional, el cerebro hace una serie de suposiciones basadas en experiencias previas. Así reduce el número de interpretaciones posibles.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "c8c7c5d94b42",
+      "enunciado": "¿Con qué finalidad hace el cerebro suposiciones basadas en experiencias previas al interpretar lo que ve?",
+      "correcta": "Reducir el número de interpretaciones posibles",
+      "distractores": [
+        "Aumentar la resolución de la imagen percibida",
+        "Eliminar el ruido de la señal de la retina",
+        "Corregir los colores bajo distinta iluminación",
+        "Acelerar la llegada de la señal al cerebro"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una misma imagen 2D admite muchas interpretaciones 3D. Las suposiciones aprendidas permiten descartar la mayoría y quedarse con la más probable.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "6739e9bee91e",
+      "enunciado": "¿Qué es una imagen para un ordenador?",
+      "correcta": "Una matriz de números",
+      "distractores": [
+        "Un conjunto de formas geométricas",
+        "Una lista de objetos etiquetados",
+        "Una descripción textual de la escena",
+        "Un grafo de regiones conectadas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Para un ordenador las imágenes son solo matrices de valores numéricos. Todo el significado (gato, perro...) hay que extraerlo a partir de esos números.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "aa81c42d9add",
+      "enunciado": "¿Qué devuelve típicamente un sistema de clasificación de imágenes?",
+      "correcta": "Una probabilidad para cada clase posible",
+      "distractores": [
+        "Una caja delimitadora por cada objeto",
+        "Una máscara de píxeles por cada objeto",
+        "Una imagen con el contraste mejorado",
+        "Un mapa con los bordes de la imagen"
+      ],
+      "dificultad": "media",
+      "explicacion": "En el ejemplo del gato, la clasificación devuelve una puntuación por clase (82 % gato, 15 % perro...). Las cajas y las máscaras corresponden a la detección y la segmentación.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "879e754e4034",
+      "enunciado": "¿Qué idea ilustran ilusiones ópticas como la de las dos flechas de igual longitud que parecen distintas?",
+      "correcta": "Que percibimos también lo que esperamos ver",
+      "distractores": [
+        "Que el ojo humano mide longitudes con exactitud",
+        "Que el ordenador interpreta peor la perspectiva",
+        "Que la percepción depende solo de la luz recibida",
+        "Que los colores alteran la percepción del tamaño"
+      ],
+      "dificultad": "media",
+      "explicacion": "Como dijo Pinillos, «percibimos no sólo lo que vemos, sino lo que esperamos ver». Las ilusiones muestran que el cerebro añade suposiciones a la información visual.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "36b2a7c071d5",
+      "enunciado": "En el dibujo de un pasillo en perspectiva aparecen tres cilindros del mismo tamaño en la imagen, pero el más lejano parece mayor. ¿Qué explica esta percepción?",
+      "correcta": "El cerebro aplica suposiciones sobre la perspectiva aprendidas con la experiencia",
+      "distractores": [
+        "El ojo capta más luz de los objetos que están más lejos",
+        "La imagen contiene más píxeles en la zona del fondo",
+        "El cerebro mide la longitud real de cada cilindro",
+        "La retina amplía los objetos situados en el centro"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El cerebro «sabe» que lo lejano se ve más pequeño, así que corrige el tamaño de lo que está al fondo y lo percibe mayor. Es un ejemplo de percibir lo que esperamos ver.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "aa668b7ec345",
+      "enunciado": "En el esquema clásico de un sistema de visión por computador, ¿qué etapa sigue inmediatamente a la adquisición de la imagen?",
+      "correcta": "Preprocesamiento",
+      "distractores": [
+        "Detección de bordes",
+        "Segmentación",
+        "Descripción de objetos",
+        "Reconocimiento de objetos"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El orden es: adquisición, preprocesamiento, detección de bordes, segmentación, descripción, reconocimiento e interpretación de la escena.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "1b40d0673f01",
+      "enunciado": "¿Qué etapas forman el nivel intermedio del procesamiento en visión por computador?",
+      "correcta": "Detección de bordes y segmentación",
+      "distractores": [
+        "Adquisición y preprocesamiento",
+        "Descripción y reconocimiento de objetos",
+        "Reconocimiento e interpretación de la escena",
+        "Preprocesamiento y detección de bordes"
+      ],
+      "dificultad": "media",
+      "explicacion": "El bajo nivel incluye adquisición y preprocesamiento; el intermedio, detección de bordes y segmentación; el alto, descripción, reconocimiento e interpretación.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "8ab9e4af2600",
+      "enunciado": "En el esquema de etapas de un sistema de visión, la interpretación de la escena realimenta a una etapa anterior. ¿A cuál?",
+      "correcta": "Segmentación",
+      "distractores": [
+        "Adquisición de la imagen",
+        "Preprocesamiento",
+        "Detección de bordes",
+        "Descripción de objetos"
+      ],
+      "dificultad": "media",
+      "explicacion": "El esquema muestra una flecha de vuelta desde la interpretación de la escena hasta la segmentación: lo que se interpreta puede ayudar a segmentar mejor.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "c4914074d3e8",
+      "enunciado": "¿A qué nivel de procesamiento pertenece la descripción de objetos?",
+      "correcta": "Alto nivel",
+      "distractores": [
+        "Nivel intermedio",
+        "Bajo nivel",
+        "Nivel de adquisición",
+        "Nivel de preprocesado"
+      ],
+      "dificultad": "media",
+      "explicacion": "La descripción de objetos, junto con el reconocimiento y la interpretación de la escena, forma el procesamiento de alto nivel.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "4744801e07d4",
+      "enunciado": "¿Cuál es la finalidad del procesamiento de bajo nivel?",
+      "correcta": "Mejorar alguna característica a nivel de imagen global",
+      "distractores": [
+        "Extraer rasgos relevantes dentro de la imagen",
+        "Analizar e interpretar el contenido de la escena",
+        "Reconocer y localizar los objetos de interés",
+        "Separar los objetos del fondo de la imagen"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El bajo nivel son operaciones sencillas para mejorar alguna característica global de la imagen. Extraer rasgos o separar objetos es del nivel intermedio, e interpretar, del alto.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "0f9030eaf3c7",
+      "enunciado": "¿Qué otro nombre reciben las etapas de procesamiento de bajo nivel?",
+      "correcta": "Preprocesado o manipulación de imágenes",
+      "distractores": [
+        "Segmentación o extracción de rasgos",
+        "Interpretación o análisis de escena",
+        "Reconocimiento o clasificación",
+        "Adquisición o captura de imágenes"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las técnicas de bajo nivel también se conocen como etapas de preprocesado o de manipulación (edición) de imágenes.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "8905ea5f4b13",
+      "enunciado": "¿Qué entrada y qué salida tiene el procesamiento de bajo nivel?",
+      "correcta": "Recibe una imagen y devuelve otra imagen",
+      "distractores": [
+        "Recibe una imagen y devuelve datos sobre objetos",
+        "Recibe datos numéricos y devuelve una imagen",
+        "Recibe una imagen y devuelve el tipo de escena",
+        "Recibe rasgos y devuelve una lista de objetos"
+      ],
+      "dificultad": "media",
+      "explicacion": "En el bajo nivel la entrada y la salida son imágenes: por ejemplo, una imagen con ruido y la misma imagen suavizada.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "c06b5210d94d",
+      "enunciado": "¿Cuál de estas operaciones es un ejemplo de procesamiento de bajo nivel?",
+      "correcta": "Ajuste de contraste",
+      "distractores": [
+        "Detección de bordes",
+        "Segmentación",
+        "Reconocimiento de objetos",
+        "Localización de objetos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Filtros de ruido, suavizado, ajuste de contraste, brillo, escalado o rotación son bajo nivel. Bordes y segmentación son nivel intermedio; reconocimiento y localización, alto nivel.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "e3e8ad3c447a",
+      "enunciado": "¿En qué se diferencia la salida del procesamiento de nivel intermedio de la del bajo nivel?",
+      "correcta": "Es una imagen simplificada que resalta lo que interesa reconocer",
+      "distractores": [
+        "Es un conjunto de datos sobre los objetos de la escena",
+        "Es una imagen con mejor brillo y contraste global",
+        "Es una etiqueta con el tipo de escena observada",
+        "Es una lista de probabilidades para cada clase"
+      ],
+      "dificultad": "media",
+      "explicacion": "Ambos niveles devuelven una imagen, pero en el intermedio es una imagen simplificada en la que se resalta lo que interesa reconocer (bordes, regiones), no solo una mejora global.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "e0dc5e1c446e",
+      "enunciado": "¿Qué es la segmentación de una imagen?",
+      "correcta": "Un procesamiento que intenta separar los objetos del fondo",
+      "distractores": [
+        "Un procesamiento que mejora el contraste global de la imagen",
+        "Un procesamiento que asigna una etiqueta de clase a la imagen",
+        "Un procesamiento que reduce el ruido de la imagen",
+        "Un procesamiento que interpreta qué sucede en la escena"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La segmentación intenta separar los objetos del fondo, como los vasos de una retina o los caracteres de una matrícula. Es una operación de nivel intermedio.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "716cd669ac0a",
+      "enunciado": "Un lector de matrículas primero ajusta el brillo, después aísla los caracteres del fondo y por último identifica cada letra. ¿A qué nivel corresponde aislar los caracteres?",
+      "correcta": "Procesamiento de nivel intermedio",
+      "distractores": [
+        "Procesamiento de bajo nivel",
+        "Procesamiento de alto nivel",
+        "Etapa de adquisición de la imagen",
+        "Etapa de preprocesamiento"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Aislar los caracteres del fondo es segmentación, que es nivel intermedio. Ajustar el brillo es bajo nivel e identificar cada letra (reconocimiento) es alto nivel.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "764b8a38a7b9",
+      "enunciado": "¿Qué produce como salida el procesamiento de alto nivel?",
+      "correcta": "Datos del análisis, como objetos o el tipo de escena",
+      "distractores": [
+        "Una imagen con el contraste y el brillo mejorados",
+        "Una imagen simplificada con los bordes resaltados",
+        "Una imagen con los objetos separados del fondo",
+        "Una imagen escalada o rotada respecto a la original"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En el alto nivel la entrada es una imagen y la salida son datos resultantes del análisis o la interpretación: objetos, tipo de escena, posiciones...",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "c319a89f3c2b",
+      "enunciado": "¿Cuál de estas tareas es un ejemplo de procesamiento de alto nivel?",
+      "correcta": "Reconocimiento de objetos",
+      "distractores": [
+        "Detección de bordes",
+        "Segmentación",
+        "Suavizado",
+        "Ajuste de brillo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Reconocimiento y localización son ejemplos de alto nivel. Bordes y segmentación son nivel intermedio; suavizado y brillo, bajo nivel.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "ae04b13f86bc",
+      "enunciado": "¿Qué implica el análisis de imágenes en el procesamiento de alto nivel?",
+      "correcta": "Encontrar objetos de interés y extraer características como posición, tamaño o área",
+      "distractores": [
+        "Mejorar el brillo y el contraste de toda la imagen para verla mejor",
+        "Reducir el ruido de la imagen mediante filtros de suavizado",
+        "Convertir la imagen a escala de grises para simplificarla",
+        "Comprimir la imagen para almacenarla con menos espacio"
+      ],
+      "dificultad": "media",
+      "explicacion": "El análisis de imágenes consiste en encontrar objetos de interés y extraer de ellos características como posiciones, tamaño o área.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "b052d6cdb97a",
+      "enunciado": "¿Qué diferencia la detección de objetos de la clasificación con localización?",
+      "correcta": "La detección localiza varios objetos y la otra solo uno",
+      "distractores": [
+        "La detección da máscaras de píxeles y la otra cajas",
+        "La detección no asigna una clase a cada objeto",
+        "La detección solo admite un objeto por imagen",
+        "La detección no indica la posición de los objetos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Clasificación y clasificación con localización trabajan con un único objeto; la detección y la segmentación de instancias, con múltiples objetos, cada uno con su caja y su clase.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "8b8c6731043b",
+      "enunciado": "Se quiere obtener, para cada perro y cada gato de una foto, el contorno exacto de los píxeles que ocupa. ¿Qué tarea es?",
+      "correcta": "Segmentación de instancias",
+      "distractores": [
+        "Detección de objetos",
+        "Clasificación de imágenes",
+        "Clasificación con localización",
+        "Ajuste de contraste"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La segmentación de instancias delimita con precisión de píxel cada objeto individual. La detección solo da un recuadro por objeto y la clasificación ni siquiera localiza.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "83509c4e4f20",
+      "enunciado": "Una aplicación recibe fotos que contienen siempre un único animal y debe decir qué animal es y dibujar un recuadro a su alrededor. ¿Qué tarea es?",
+      "correcta": "Clasificación con localización",
+      "distractores": [
+        "Clasificación de imágenes",
+        "Segmentación de instancias",
+        "Segmentación semántica",
+        "Detección de bordes"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con un único objeto, dar su clase y su recuadro es clasificación con localización. La clasificación sola no da el recuadro y la segmentación da contornos, no cajas.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "1a422d1d4d71",
+      "enunciado": "¿Qué abarca la visión por computador entendida como sistema completo que simula la visión humana?",
+      "correcta": "Todas las etapas, desde la adquisición hasta la interpretación",
+      "distractores": [
+        "Las etapas de alto nivel, desde la descripción hasta la interpretación",
+        "Las etapas de bajo nivel, desde la adquisición hasta el preprocesado",
+        "Las etapas intermedias de detección de bordes y segmentación",
+        "Las etapas de captura y almacenamiento de las imágenes"
+      ],
+      "dificultad": "media",
+      "explicacion": "La visión por computador se refiere a sistemas que intentan simular la visión humana con todas o algunas de las técnicas vistas, y cubriría todas las etapas mencionadas.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "7515bee5f925",
+      "enunciado": "Un estudiante afirma que la segmentación es procesamiento de bajo nivel porque su entrada y su salida son imágenes. ¿Cuál es el fallo del razonamiento?",
+      "correcta": "El nivel intermedio también recibe y devuelve imágenes",
+      "distractores": [
+        "La segmentación devuelve datos y no una imagen",
+        "El bajo nivel recibe datos y devuelve imágenes",
+        "La segmentación es una tarea de alto nivel",
+        "La segmentación no recibe una imagen de entrada"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Que la entrada y la salida sean imágenes no distingue bajo de intermedio: en ambos ocurre. La segmentación es intermedia porque simplifica la imagen para resaltar lo que interesa reconocer.",
+      "fuente": {
+        "fichero": "1-Introducción a la visión por computador.pdf",
+        "pagina": 15
+      }
+    }
+  ],
+  "hash": "3e6ff65bbfe54e0bb9b5b1d5615b0c232c3ac157987f92fdc2004fccd14dacf9",
+  "actualizado": "2026-12-07T17:44:10+00:00"
+}

@@ -1,0 +1,603 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+  "preguntas": [
+    {
+      "id": "1d2c7da75949",
+      "enunciado": "¿Qué afirmación describe mejor la definición operativa de Big Data?",
+      "correcta": "Datos grandes, complejos y crecientes difíciles de procesar con técnicas tradicionales",
+      "distractores": [
+        "Cualquier conjunto de datos que supere un petabyte de tamaño",
+        "Datos almacenados obligatoriamente en un clúster Hadoop",
+        "Datos no estructurados generados exclusivamente por redes sociales",
+        "Datos analizados mediante modelos de aprendizaje automático"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Big Data se define como volúmenes de datos grandes, complejos y crecientes que son difíciles de procesar con técnicas tradicionales. No existe un tamaño mínimo universal ni una tecnología concreta que lo defina.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "43df75d28e9d",
+      "enunciado": "¿Qué describe la palabra \"Big\" en Big Data?",
+      "correcta": "El reto que impone el dato sobre captura, gestión, procesamiento o análisis",
+      "distractores": [
+        "Un volumen mínimo concreto a partir del cual se usan herramientas distribuidas",
+        "El tamaño de la infraestructura de hardware necesaria para almacenar los datos",
+        "La tecnología concreta empleada para procesar los datos a gran escala",
+        "El número de usuarios que consultan los datos de forma simultánea"
+      ],
+      "dificultad": "media",
+      "explicacion": "Big Data no es un volumen concreto ni una tecnología concreta. La palabra \"Big\" describe el reto que impone el dato sobre su captura, gestión, procesamiento o análisis.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "f43032adf5e1",
+      "enunciado": "¿Qué V del Big Data se refiere a la calidad y precisión de los datos, con impacto directo en la confianza del análisis?",
+      "correcta": "Veracidad",
+      "distractores": [
+        "Valor",
+        "Variedad",
+        "Volumen",
+        "Velocidad"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La veracidad se relaciona con la calidad y precisión de los datos, clave para la confianza en su análisis. El valor, en cambio, es la capacidad de convertir datos en información útil para decidir.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "a45d26a08787",
+      "enunciado": "Una empresa acumula todos los logs, imágenes y eventos que genera \"por si acaso\", sin haber decidido cómo usarlos. ¿Qué consecuencia principal señala el concepto de \"diógenes de datos\"?",
+      "correcta": "Aumentan los costes de almacenamiento y la complejidad sin garantizar valor",
+      "distractores": [
+        "Mejora automáticamente la veracidad de los análisis posteriores",
+        "Se reduce la necesidad de distinguir captura y explotación",
+        "Se garantiza que todos los datos acaben aportando valor",
+        "Disminuye la latencia de las consultas analíticas futuras"
+      ],
+      "dificultad": "media",
+      "explicacion": "La cantidad de datos generados no garantiza que todos tengan valor. Acumular sin una decisión de uso conduce a costes de almacenamiento y complejidad; el reto es transformar abundancia en información accionable.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "9980517ac09c",
+      "enunciado": "¿Qué riesgo aparece al decidir primero la tecnología y después buscarle un problema que resolver?",
+      "correcta": "Sobreingeniería",
+      "distractores": [
+        "Pérdida de veracidad",
+        "Dark data",
+        "Acoplamiento temporal",
+        "Escalado vertical"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La arquitectura debe responder al caso de uso y a sus requisitos de latencia, calidad, volumen y disponibilidad. Decidir primero la tecnología y luego buscarle un problema suele producir sobreingeniería.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "edb177d76ad5",
+      "enunciado": "¿Qué diferencia principal hay entre Data Analytics y AI/ML?",
+      "correcta": "Analytics aplica lógica programada; AI/ML usa modelos que aprenden de ejemplos",
+      "distractores": [
+        "Analytics trabaja con datos no estructurados; AI/ML solo con tablas",
+        "Analytics usa modelos que aprenden; AI/ML aplica reglas programadas",
+        "Analytics solo funciona en tiempo real; AI/ML solo funciona en batch",
+        "Analytics necesita etiquetas; AI/ML no necesita ningún tipo de ejemplo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Analytics utiliza lógica de programación para responder preguntas a partir de datos y encaja con datos estructurados y variables acotadas. AI/ML emplea modelos matemáticos que aprenden de grandes cantidades de ejemplos y puede trabajar con datos no estructurados.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 22
+      }
+    },
+    {
+      "id": "9177da87289c",
+      "enunciado": "Un hospital quiere saber qué acciones tomar para reducir los reingresos de pacientes en el próximo trimestre. ¿Qué nivel de analítica corresponde a esta pregunta?",
+      "correcta": "Prescriptiva",
+      "distractores": [
+        "Descriptiva",
+        "Diagnóstica",
+        "Predictiva",
+        "Exploratoria"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La analítica prescriptiva responde a qué podemos hacer para provocar o evitar algo. La predictiva diría qué podría ocurrir, la diagnóstica por qué ocurrió y la descriptiva qué ha ocurrido.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 25
+      }
+    },
+    {
+      "id": "5528ef010dd1",
+      "enunciado": "¿Por qué el Big Data aumenta el riesgo de confundir correlación con causalidad?",
+      "correcta": "Con más volumen de datos es más fácil encontrar correlaciones por azar",
+      "distractores": [
+        "Con más volumen de datos las correlaciones se vuelven siempre causales",
+        "Los datos masivos eliminan la necesidad de seleccionar variables",
+        "Las arquitecturas distribuidas calculan mal los coeficientes de correlación",
+        "Los datos no estructurados no permiten calcular correlaciones"
+      ],
+      "dificultad": "media",
+      "explicacion": "Encontrar dos variables relacionadas no prueba que una cause la otra, y cuanto mayor es el volumen de datos, más fácil es encontrar correlaciones por azar. La interpretación sigue requiriendo criterio.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "bd27e7f321c0",
+      "enunciado": "¿Cómo se denominan los datos que una organización recopila, trata y almacena en su actividad habitual pero que no utiliza para otros fines?",
+      "correcta": "Dark Data",
+      "distractores": [
+        "Small Data",
+        "Open Data",
+        "Time-stamped Data",
+        "Linked Data"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Gartner define el Dark Data como los activos de información que las organizaciones recopilan, tratan y almacenan durante sus actividades habituales, pero que no suelen utilizar para otros fines como estadísticas o monetización.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 30
+      }
+    },
+    {
+      "id": "94898f53dbc2",
+      "enunciado": "¿Qué tipo de escalabilidad se asocia principalmente a Big Data, frente a Small Data?",
+      "correcta": "Escalabilidad horizontal mediante distribución",
+      "distractores": [
+        "Escalabilidad vertical mediante servidores más potentes",
+        "Escalabilidad diagonal mediante virtualización",
+        "Escalabilidad vertical mediante más memoria RAM",
+        "Escalabilidad local mediante discos más rápidos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Small Data tiene volúmenes más pequeños y escalabilidad principalmente vertical. Big Data maneja grandes volúmenes en tiempos cortos y requiere distribución y escalabilidad horizontal.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 29
+      }
+    },
+    {
+      "id": "9fa295063ace",
+      "enunciado": "¿Por qué una arquitectura data-céntrica debe pensar en la vida del dato y no solo en la del código?",
+      "correcta": "Porque los datos pueden sobrevivir años y seguir siendo necesarios para análisis o auditoría",
+      "distractores": [
+        "Porque el código se despliega con menos frecuencia que los datos",
+        "Porque los datos se regeneran automáticamente en cada despliegue",
+        "Porque el software no puede versionarse ni evolucionar con rapidez",
+        "Porque los datos siempre se eliminan al retirar la aplicación"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El software puede desplegarse y evolucionar con rapidez, pero los datos pueden sobrevivir durante años para análisis, auditoría o reentrenamiento. Esto introduce requisitos de persistencia, versionado, retención, calidad y gobierno.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 38
+      }
+    },
+    {
+      "id": "2aa1c8d80cde",
+      "enunciado": "¿Qué patrón de arquitectura software separa el núcleo de la aplicación de sus interfaces externas mediante puertos y adaptadores?",
+      "correcta": "Arquitectura hexagonal",
+      "distractores": [
+        "Arquitectura por capas",
+        "Arquitectura MVC",
+        "Arquitectura monolítica",
+        "Arquitectura de microservicios"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La arquitectura hexagonal, también llamada \"Ports and Adapters\", separa el núcleo de la aplicación de sus interfaces externas mediante puertos y adaptadores, lo que permite cambiar tecnologías sin afectar a la lógica central.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 41
+      }
+    },
+    {
+      "id": "33da42666f19",
+      "enunciado": "En un modelo IaaS, ¿qué capas siguen siendo responsabilidad del cliente?",
+      "correcta": "El sistema operativo, el software y su configuración",
+      "distractores": [
+        "Los servidores físicos, el almacenamiento y la red",
+        "Únicamente los datos y la aplicación final",
+        "La virtualización y los servidores físicos",
+        "Ninguna, porque el proveedor gestiona toda la pila"
+      ],
+      "dificultad": "media",
+      "explicacion": "En IaaS el proveedor gestiona la infraestructura física y la virtualización, mientras que el cliente es responsable del sistema operativo, el software y la configuración. En PaaS el proveedor asume más capas de plataforma.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 50
+      }
+    },
+    {
+      "id": "3950bf6175c2",
+      "enunciado": "¿Qué ocurre al subir en el modelo de servicios cloud desde IaaS hacia SaaS?",
+      "correcta": "El consumidor administra menos componentes y depende más del proveedor",
+      "distractores": [
+        "El consumidor administra más componentes y depende menos del proveedor",
+        "El consumidor gana control directo sobre la plataforma subyacente",
+        "Desaparecen los requisitos de seguridad y privacidad del sistema",
+        "El coste pasa a depender solo del hardware comprado"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cuanto más se sube de IaaS a SaaS, menos componentes administra el consumidor, pero aumenta la dependencia respecto del proveedor y disminuye el control directo. Seguridad, privacidad, disponibilidad y coste siguen siendo requisitos.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 53
+      }
+    },
+    {
+      "id": "79a541873ade",
+      "enunciado": "¿Cuál de estos servicios es un ejemplo de PaaS?",
+      "correcta": "Heroku Platform",
+      "distractores": [
+        "Amazon EC2",
+        "Google Drive",
+        "Salesforce",
+        "Dropbox"
+      ],
+      "dificultad": "facil",
+      "explicacion": "PaaS ofrece una plataforma de despliegue para desarrollar y ejecutar aplicaciones; ejemplos citados son Cloud Foundry, OpenShift, Heroku Platform y Deis. Amazon EC2 es IaaS, y Google Drive, Salesforce o Dropbox son SaaS.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 51
+      }
+    },
+    {
+      "id": "cc8d37060354",
+      "enunciado": "Una empresa compara on-premise y cloud mirando solo el precio de los servidores frente a la cuota de suscripción. ¿Qué error comete?",
+      "correcta": "Ignora costes ocultos como personal, mantenimiento, formación y renovación",
+      "distractores": [
+        "Ignora que el cloud no permite escalar según la demanda",
+        "Ignora que on-premise no tiene ningún coste de hardware",
+        "Ignora que el cloud elimina por completo los costes de implementación",
+        "Ignora que on-premise siempre es más barato a largo plazo"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "No hay que comparar solo precio de servidores o suscripción. On-premise incorpora hardware, personal, mantenimiento, formación y renovación, y cloud concentra parte del coste en consumo, implementación y servicio; el punto de equilibrio depende del patrón de uso y del horizonte temporal.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 46
+      }
+    },
+    {
+      "id": "435950237d8f",
+      "enunciado": "¿Qué efecto tiene la elasticidad del cloud sobre el problema de dimensionamiento?",
+      "correcta": "Lo desplaza hacia reglas de escalado y control de costes",
+      "distractores": [
+        "Lo elimina por completo al ajustar la capacidad automáticamente",
+        "Lo agrava porque obliga a aprovisionar siempre para el pico",
+        "Lo traslada al proveedor, que asume todos los costes extra",
+        "Lo resuelve comprando servidores para la demanda máxima"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un servidor aprovisionado para picos queda infrautilizado fuera de ellos, y el cloud aproxima mejor la capacidad a la demanda. Pero la elasticidad no elimina el problema de dimensionamiento: lo desplaza hacia reglas de escalado y control de costes.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 47
+      }
+    },
+    {
+      "id": "5fd4a9c84999",
+      "enunciado": "¿Cuál es el orden de las fases del ciclo de vida del dato?",
+      "correcta": "Recolección, integración, persistencia, análisis y visualización",
+      "distractores": [
+        "Integración, recolección, análisis, persistencia y visualización",
+        "Recolección, persistencia, integración, visualización y análisis",
+        "Persistencia, recolección, integración, análisis y visualización",
+        "Recolección, análisis, integración, persistencia y visualización"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El ciclo de vida del dato se compone de recolección, integración, persistencia, análisis y visualización de resultados. Es un flujo iterativo: nuevas preguntas generan nuevas necesidades de datos.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 56
+      }
+    },
+    {
+      "id": "1bcbdd7ad9a6",
+      "enunciado": "¿Por qué se desacoplan las capas de una arquitectura de datos (ingesta, almacenamiento, procesamiento, analítica)?",
+      "correcta": "Para poder cambiar una tecnología sin reescribir todo el sistema",
+      "distractores": [
+        "Para que todas las capas usen obligatoriamente la misma tecnología",
+        "Para eliminar la necesidad de monitorizar el pipeline",
+        "Para garantizar que los datos se procesen siempre en tiempo real",
+        "Para reducir el número de fuentes de datos que se integran"
+      ],
+      "dificultad": "media",
+      "explicacion": "La arquitectura se organiza en fuentes, ingesta, storage/processing, analítica/visualización y decisiones. Las capas se desacoplan para poder cambiar una tecnología sin reescribir todo el sistema.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 57
+      }
+    },
+    {
+      "id": "79c52a3bf1dc",
+      "enunciado": "¿Qué capa de una arquitectura Big Data es responsable de crear flujos de trabajo, automatizar ejecuciones y sincronizar dependencias entre tareas?",
+      "correcta": "Orquestación",
+      "distractores": [
+        "Monitorización",
+        "Explotación",
+        "Ingesta",
+        "Gobierno"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La orquestación crea flujos de trabajo, automatiza ejecuciones y sincroniza dependencias entre tareas. Ejemplos citados son Airflow, Azure Data Factory y Argo.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 74
+      }
+    },
+    {
+      "id": "4f9c9672bf28",
+      "enunciado": "¿Qué característica distingue a un Data Warehouse frente a un Data Lake?",
+      "correcta": "Aplica esquema en escritura y solo guarda datos con uso definido",
+      "distractores": [
+        "Aplica esquema en lectura y guarda datos en bruto",
+        "Guarda datos no procesados el mayor tiempo posible",
+        "Descentraliza la propiedad de los datos por dominios",
+        "Admite cualquier dato sin decidir antes su uso"
+      ],
+      "dificultad": "media",
+      "explicacion": "El Data Warehouse tiene datos muy estructurados, no contiene datos cuyo uso no haya sido definido previamente y usa esquema en escritura. El Data Lake guarda datos en bruto o ligeramente procesados y soporta esquema en lectura.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 80
+      }
+    },
+    {
+      "id": "e195c64efe48",
+      "enunciado": "Una organización vuelca datos de muchas fuentes en un Data Lake sin catálogo ni controles de calidad. ¿Qué riesgo corre?",
+      "correcta": "Convertir el lago en un \"data swamp\"",
+      "distractores": [
+        "Perder la capacidad de usar esquema en lectura",
+        "Acoplar el almacenamiento al cómputo analítico",
+        "Tener que definir el modelo completo antes de almacenar",
+        "Impedir que se incorporen nuevas fuentes de datos"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El Data Lake da flexibilidad para incorporar fuentes y reduce la presión de definir el modelo antes de almacenar, pero exige más catalogación, calidad y organización para evitar un \"data swamp\".",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 85
+      }
+    },
+    {
+      "id": "b107178daaae",
+      "enunciado": "¿Qué paradigma de almacenamiento descentraliza la gestión de los datos analíticos, asigna su propiedad a dominios y los trata como producto?",
+      "correcta": "Data Mesh",
+      "distractores": [
+        "Data Hub",
+        "Data Lake",
+        "Data Warehouse",
+        "Data Mart"
+      ],
+      "dificultad": "media",
+      "explicacion": "Data Mesh es un enfoque sociotécnico que descentraliza la gestión y el acceso a los datos analíticos, da protagonismo a los dominios y trata los datos como producto. Su valor está tanto en la organización como en la tecnología.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 86
+      }
+    },
+    {
+      "id": "b02520b3e503",
+      "enunciado": "¿Cuál es un inconveniente de la arquitectura Lambda?",
+      "correcta": "Sobrecarga de codificación al mantener caminos batch y streaming separados",
+      "distractores": [
+        "Ausencia de una capa batch para gestionar el histórico",
+        "Imposibilidad de combinar datos históricos y datos en vivo",
+        "Falta de tolerancia a fallos en el almacenamiento histórico",
+        "Necesidad de memoria fija para todo el procesamiento"
+      ],
+      "dificultad": "media",
+      "explicacion": "Lambda combina una capa batch y una de velocidad; sus contras son la sobrecarga de codificación, el reprocesamiento de cada ciclo de lote y la dificultad para migrar o reorganizar los datos. La ausencia de capa batch es propia de Kappa.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 94
+      }
+    },
+    {
+      "id": "614959edcd28",
+      "enunciado": "Un equipo procesa eventos de sensores que pueden tratarse de forma unificada como un flujo y, cuando cambia el algoritmo, quiere recalcular desde los datos originales sin mantener dos bases de código. ¿Qué arquitectura encaja mejor?",
+      "correcta": "Kappa",
+      "distractores": [
+        "Lambda",
+        "Batch puro con Hadoop",
+        "Data Warehouse con ETL",
+        "Monolítica por capas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Kappa modela todo como stream, mantiene un único flujo de procesamiento y permite relanzar el procesamiento desde los mismos datos de entrada cuando cambia el código. Lambda obliga a mantener dos caminos separados.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 95
+      }
+    },
+    {
+      "id": "ec69545b50da",
+      "enunciado": "¿Cómo se define la fiabilidad como atributo de calidad de una arquitectura?",
+      "correcta": "Seguir funcionando correctamente incluso en situaciones de adversidad",
+      "distractores": [
+        "Hacer frente a incrementos de carga añadiendo recursos",
+        "Facilitar que las personas implicadas trabajen sobre el sistema",
+        "Adaptarse a nuevos casos de uso y nuevas plataformas",
+        "Responder a cada petición en el menor tiempo posible"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La fiabilidad exige que el sistema siga funcionando correctamente, con funcionalidad y rendimiento correctos, incluso ante adversidades de software, hardware o errores humanos. Hacer frente a incrementos de carga es la escalabilidad.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 109
+      }
+    },
+    {
+      "id": "eea5272f8e5d",
+      "enunciado": "¿Qué parámetro de carga es el más adecuado para caracterizar una base de datos?",
+      "correcta": "Ratio de lecturas/escrituras",
+      "distractores": [
+        "Tasa de aciertos",
+        "Peticiones por segundo",
+        "Usuarios conectados simultáneamente",
+        "Tiempo total de procesamiento del dataset"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los parámetros de carga dependen de la arquitectura: para una memoria caché, la tasa de aciertos; para un servidor web, peticiones por segundo; para un chat, usuarios simultáneos; y para una base de datos, el ratio de lecturas/escrituras.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 114
+      }
+    },
+    {
+      "id": "c5a193a5131f",
+      "enunciado": "En el caso de Twitter, se pasa de calcular el timeline con joins al leerlo a mantener un timeline materializado por usuario. ¿Qué consecuencia tiene este cambio?",
+      "correcta": "Se abaratan las lecturas y se desplaza el coste hacia la escritura y el fan-out",
+      "distractores": [
+        "Se abaratan las escrituras y se desplaza el coste hacia las lecturas con joins",
+        "Se elimina el coste de escritura porque el timeline ya está precalculado",
+        "Se reduce el número de tablas necesarias sin afectar al coste de escritura",
+        "Se abaratan lecturas y escrituras por igual, sin ningún compromiso"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En el enfoque I la escritura es sencilla y la lectura del timeline requiere joins costosos. El enfoque II materializa un timeline por usuario, de modo que la lectura es barata pero el coste se desplaza a la escritura y al fan-out hacia los seguidores.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 117
+      }
+    },
+    {
+      "id": "89cbc6640026",
+      "enunciado": "¿Qué métrica de rendimiento es la más relevante en un sistema batch?",
+      "correcta": "El throughput o tiempo total para procesar un dataset",
+      "distractores": [
+        "El tiempo de respuesta desde la petición hasta la respuesta",
+        "La tasa de aciertos de la memoria caché del sistema",
+        "El número de usuarios conectados de forma simultánea",
+        "La latencia de cada evento individual del flujo"
+      ],
+      "dificultad": "media",
+      "explicacion": "En sistemas batch interesa el throughput o el tiempo total para procesar un dataset, mientras que en sistemas online o streaming importa el tiempo de respuesta desde la petición hasta la respuesta.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 119
+      }
+    },
+    {
+      "id": "0f88d73be374",
+      "enunciado": "¿Por qué se recomienda describir el tiempo de respuesta con percentiles en lugar de con la media?",
+      "correcta": "Porque reflejan mejor la experiencia real de los usuarios",
+      "distractores": [
+        "Porque son más fáciles de calcular que la media aritmética",
+        "Porque eliminan la necesidad de monitorizar el sistema",
+        "Porque solo se aplican a sistemas de procesamiento batch",
+        "Porque siempre dan valores menores que la media"
+      ],
+      "dificultad": "media",
+      "explicacion": "Para sistemas online o streaming se mide el tiempo de respuesta, y los percentiles describen mejor la experiencia de los usuarios que una simple media, que puede ocultar las respuestas lentas.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 119
+      }
+    },
+    {
+      "id": "71a4469e560f",
+      "enunciado": "¿Qué diferencia hay entre scale up y scale out?",
+      "correcta": "Scale up añade recursos a una instancia; scale out añade instancias al sistema",
+      "distractores": [
+        "Scale up añade instancias al sistema; scale out añade recursos a una instancia",
+        "Scale up reduce recursos en horas valle; scale out los aumenta en los picos",
+        "Scale up se aplica solo en cloud; scale out se aplica solo on-premise",
+        "Scale up mejora la latencia; scale out mejora únicamente el almacenamiento"
+      ],
+      "dificultad": "media",
+      "explicacion": "Scale up consiste en añadir recursos a una instancia (escalado vertical) y scale out en añadir instancias al sistema (escalado horizontal). La decisión depende de si el componente puede paralelizarse, del coste y de la variabilidad de la carga.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 120
+      }
+    },
+    {
+      "id": "1ebda0a2922e",
+      "enunciado": "¿En qué tres aspectos se apoya la mantenibilidad de una arquitectura?",
+      "correcta": "Operatividad, sencillez y capacidad de evolución",
+      "distractores": [
+        "Volumen, velocidad y variedad",
+        "Fiabilidad, escalabilidad y rendimiento",
+        "Ingesta, almacenamiento y procesamiento",
+        "Consistencia, disponibilidad y tolerancia a particiones"
+      ],
+      "dificultad": "media",
+      "explicacion": "La mantenibilidad es la facilidad para que las personas implicadas trabajen sobre el sistema: arreglar bugs, mantenerlo operativo, adaptarlo y añadir funcionalidades. Se apoya en operatividad, sencillez y capacidad de evolución.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 121
+      }
+    },
+    {
+      "id": "3e74425f4134",
+      "enunciado": "Un sistema funciona gracias a atajos que solo conoce un ingeniero y a muchas dependencias cruzadas entre módulos. ¿Qué aspecto de la mantenibilidad está fallando?",
+      "correcta": "La simplicidad",
+      "distractores": [
+        "La escalabilidad",
+        "La veracidad",
+        "La elasticidad",
+        "La disponibilidad"
+      ],
+      "dificultad": "media",
+      "explicacion": "La simplicidad pide evitar el acoplamiento estrecho, reducir dependencias cruzadas, usar terminología consistente, evitar trucos que solo conoce una persona y reducir implementaciones ad-hoc.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 124
+      }
+    },
+    {
+      "id": "2abae95cd730",
+      "enunciado": "Un equipo elige una arquitectura de streaming para generar un informe mensual de ventas porque \"es más moderno\". ¿Qué error de diseño comete?",
+      "correcta": "Elegir streaming sin una necesidad real de latencia",
+      "distractores": [
+        "Confundir el almacenamiento con la arquitectura completa",
+        "Acoplar el sistema a una única máquina física",
+        "No diseñar mecanismos de recuperación tras fallos",
+        "Elegir un Data Warehouse para datos no estructurados"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Entre los errores habituales de diseño está elegir streaming porque \"es más moderno\" sin necesidad de latencia. Un informe mensual admite procesamiento batch; el requisito temporal debe definir el paradigma.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 131
+      }
+    },
+    {
+      "id": "83b32c4b7773",
+      "enunciado": "Según el método de trabajo para pasar de requisito a arquitectura, ¿cuál es el primer paso?",
+      "correcta": "Definir el problema de negocio y el valor esperado",
+      "distractores": [
+        "Seleccionar el patrón de almacenamiento",
+        "Cuantificar carga, volumen y latencia",
+        "Elegir el proveedor cloud y sus servicios",
+        "Seleccionar el patrón de procesamiento"
+      ],
+      "dificultad": "media",
+      "explicacion": "El método empieza por definir el problema de negocio y el valor esperado; después se caracterizan las fuentes, se cuantifica la carga, se eligen los patrones de almacenamiento y procesamiento, y se valida fiabilidad, escalabilidad, mantenibilidad y coste.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 127
+      }
+    }
+  ],
+  "hash": "b87de1e284681b689eaf6b61257bbca7caa86e2fde2337d3063ce1fb37fb2405",
+  "actualizado": "2026-12-08T14:32:30+00:00"
+}

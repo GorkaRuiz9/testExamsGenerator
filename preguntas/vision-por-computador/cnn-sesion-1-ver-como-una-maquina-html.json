@@ -1,0 +1,76 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+  "preguntas": [
+    {
+      "id": "40238d428c72",
+      "enunciado": "En una convolución, ¿qué operación hace el filtro sobre cada ventana de la imagen?",
+      "correcta": "Multiplica casilla a casilla y suma todos los productos",
+      "distractores": [
+        "Se queda con el valor máximo de la ventana",
+        "Calcula la mediana de los valores de la ventana",
+        "Pone a cero los valores negativos de la ventana",
+        "Convierte los valores de la ventana en probabilidades"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La lupa se coloca sobre un trozo de la imagen, multiplica casilla a casilla, suma todo, apunta el resultado en el mapa de características y se mueve un paso.",
+      "fuente": {
+        "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "94a949b53918",
+      "enunciado": "¿Qué filtro conviene usar para limpiar una foto escaneada con ruido de tipo «sal y pimienta»?",
+      "correcta": "Mediana",
+      "distractores": [
+        "Media",
+        "Gaussiano",
+        "Sobel",
+        "Realce"
+      ],
+      "dificultad": "media",
+      "explicacion": "La mediana ignora los valores extremos, así que elimina los puntos blancos y negros sueltos y conserva bordes nítidos. La media reparte el ruido y deja la imagen borrosa y con manchas.",
+      "fuente": {
+        "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "708443622ec5",
+      "enunciado": "¿Cuál es un inconveniente de aplanar una imagen para usar una red neuronal «normal» en lugar de una CNN?",
+      "correcta": "Se pierde qué píxeles son vecinos entre sí",
+      "distractores": [
+        "Se pierden los canales de color de la imagen",
+        "La red no puede aprender sus pesos con ejemplos",
+        "La imagen pasa a tener menos números que antes",
+        "La red solo puede distinguir dos clases"
+      ],
+      "dificultad": "media",
+      "explicacion": "Al poner todos los píxeles en una fila se pierde quién es vecino de quién. Además hay muchísimos pesos y la red es frágil: si el objeto se mueve unos píxeles, parece otra cosa.",
+      "fuente": {
+        "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "941b21f9b105",
+      "enunciado": "Una imagen de 7 × 7 se convoluciona con un filtro de 3 × 3, relleno 1 y paso 2. ¿De qué tamaño sale el mapa de características?",
+      "correcta": "4 × 4",
+      "distractores": [
+        "3 × 3",
+        "5 × 5",
+        "7 × 7",
+        "2 × 2"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Tamaño = (imagen + 2·relleno − lupa) ÷ paso + 1 = (7 + 2 − 3) ÷ 2 + 1 = 4.",
+      "fuente": {
+        "fichero": "CNN · Sesión 1 — Ver como una máquina.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "408c7e8505e9c753bbd2294e734c914f5d35c2689106e8de9a9d05013e10c2d7",
+  "actualizado": "2026-12-07T20:30:27+00:00"
+}

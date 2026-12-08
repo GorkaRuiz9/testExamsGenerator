@@ -1,0 +1,246 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+  "preguntas": [
+    {
+      "id": "36107bfe4dae",
+      "enunciado": "¿Qué hace la función de activación ReLU con cada número de un mapa de características?",
+      "correcta": "Deja los positivos igual y convierte los negativos en 0",
+      "distractores": [
+        "Convierte todos los valores en probabilidades que suman 1",
+        "Resume cada zona de 2 × 2 en su valor máximo",
+        "Resta la media y divide entre la desviación típica",
+        "Deja los negativos igual y convierte los positivos en 0"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La ReLU aplica la regla max(0, x) a cada número de cada mapa: los negativos pasan a 0. No cambia el tamaño del mapa ni aprende nada.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "caa380d9761a",
+      "enunciado": "En una CNN, ¿qué es una época (epoch) de entrenamiento?",
+      "correcta": "Una vuelta completa a todas las fotos de entrenamiento",
+      "distractores": [
+        "Un grupo de fotos que la red ve juntas antes de corregir",
+        "Una corrección de los pesos tras procesar un lote",
+        "Una pasada de una foto hacia delante y hacia atrás",
+        "Un reparto de las fotos en entrenamiento, validación y test"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una época es una vuelta completa a todas las fotos de entrenamiento y se hacen varias. El lote (batch) es el grupo de fotos que se ven juntas antes de corregir una vez.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "97aedc685eb8",
+      "enunciado": "¿Qué hace la función softmax en la fase de decisión de una CNN?",
+      "correcta": "Convierte las puntuaciones de cada clase en porcentajes que suman 100 %",
+      "distractores": [
+        "Pone en una fila todos los números de los últimos mapas",
+        "Suma las pistas con un peso aprendido para cada clase",
+        "Pone a 0 los valores negativos de cada puntuación",
+        "Elimina las clases cuya puntuación es menor que la media"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La decisión tiene tres pasos: aplanar los mapas, una capa densa que da una puntuación por clase y softmax, que convierte esas puntuaciones en porcentajes que suman 100 %.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "cf61b37cb4f4",
+      "enunciado": "¿Qué es lo que aprende una capa de convolución durante el entrenamiento?",
+      "correcta": "Los números de sus filtros (las lupas)",
+      "distractores": [
+        "El tamaño de la zona que resume",
+        "El umbral por debajo del cual anula valores",
+        "El número de mapas que produce",
+        "La forma de aplanar los mapas en una fila"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Cada lupa recorre toda la foto y produce un mapa. Lo que la red aprende con los ejemplos son los números de las lupas; nadie los programa a mano.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6c7f23550442",
+      "enunciado": "¿Qué tipo de patrones detectan las capas profundas de una CNN, frente a las primeras?",
+      "correcta": "Objetos casi completos, como caras o coches",
+      "distractores": [
+        "Bordes, líneas y manchas de color",
+        "Texturas y partes sueltas, como ojos o ruedas",
+        "Píxeles individuales con su valor de gris",
+        "Cambios bruscos de brillo entre píxeles vecinos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Capa a capa la red ve cosas más complejas: las primeras capas detectan bordes y manchas, las intermedias texturas y partes, y las profundas objetos casi completos.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "dbf1914df6bd",
+      "enunciado": "¿Por qué una CNN sigue reconociendo un gato aunque se desplace un poco dentro de la foto?",
+      "correcta": "Porque las mismas lupas recorren toda la foto y el pooling resume por zonas",
+      "distractores": [
+        "Porque la capa densa conecta cada píxel con cada clase",
+        "Porque la ReLU elimina los valores que cambian al moverse",
+        "Porque softmax reparte la probabilidad entre posiciones vecinas",
+        "Porque el aplanado conserva la posición exacta de cada píxel"
+      ],
+      "dificultad": "media",
+      "explicacion": "Para una red normal casi todos los números cambian si el gato se mueve; en una CNN las mismas lupas encuentran los mismos ojos y bigotes en cualquier sitio, y el pooling solo pregunta en qué zona aparece el patrón.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9b4cdb2159a5",
+      "enunciado": "Durante el entrenamiento, ¿cómo se comporta la pérdida cuando la red da muy poca probabilidad a la clase correcta?",
+      "correcta": "Es muy grande: equivocarse con seguridad sale muy caro",
+      "distractores": [
+        "Es casi nula, porque la red no se ha comprometido",
+        "Es moderada, igual que cuando duda entre dos clases",
+        "Es negativa, y por eso los pesos se refuerzan",
+        "No cambia, porque solo cuenta si la predicción acierta"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cuanto menos confía la red en la respuesta correcta, más grande es la pérdida. Entrenar consiste en conseguir que la pérdida baje.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "cb9ed8a57d3a",
+      "enunciado": "¿Qué hace la retropropagación (perdida.backward()) en el ciclo de entrenamiento?",
+      "correcta": "Reparte el error hacia atrás y calcula el gradiente de cada peso",
+      "distractores": [
+        "Actualiza los pesos restando el paso por la pendiente",
+        "Borra las pendientes calculadas en el lote anterior",
+        "Pasa el lote por la red para obtener una predicción",
+        "Compara la predicción con la respuesta correcta"
+      ],
+      "dificultad": "media",
+      "explicacion": "Tras medir el error, perdida.backward() lo devuelve capa a capa y cada peso recibe su parte de culpa (el gradiente). Después optim.step() corrige los pesos.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "348f8dfc6922",
+      "enunciado": "¿Qué ocurre si la tasa de aprendizaje es demasiado grande?",
+      "correcta": "Salta de una ladera a otra y la pérdida puede acabar más arriba",
+      "distractores": [
+        "Baja bien pero tarda muchísimo en llegar al fondo",
+        "Se queda congelada y los pesos dejan de cambiar",
+        "Memoriza las fotos de entrenamiento con más rapidez",
+        "Necesita lotes más pequeños para poder calcular el gradiente"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con un paso muy grande el descenso del gradiente se pasa del valle y salta de una ladera a otra. Con un paso muy pequeño va bien pero tarda muchísimo.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b7d823e0833c",
+      "enunciado": "En transfer learning, ¿qué significa congelar las capas de una red preentrenada?",
+      "correcta": "Impedir que el entrenamiento modifique sus pesos (requires_grad = False)",
+      "distractores": [
+        "Sustituir su última capa por otra con las clases nuevas",
+        "Reiniciar sus pesos con valores al azar antes de entrenar",
+        "Reducir su tasa de aprendizaje a la décima parte",
+        "Apagar al azar algunas de sus neuronas en cada lote"
+      ],
+      "dificultad": "media",
+      "explicacion": "Congelar es decirle al optimizador que esos pesos no se tocan, con requires_grad = False, para que conserven lo aprendido con ImageNet. Solo se entrena la cabeza nueva.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e198ac88d900",
+      "enunciado": "¿Cómo aprendió CLIP a relacionar imágenes y textos?",
+      "correcta": "Emparejando fotos con sus pies de foto recogidos de internet",
+      "distractores": [
+        "Clasificando fotos de ImageNet en 1.000 clases fijas",
+        "Con máscaras dibujadas a mano por personas sobre cada foto",
+        "Reconstruyendo cada foto a partir de su descripción",
+        "Traduciendo las etiquetas de ImageNet a frases en inglés"
+      ],
+      "dificultad": "media",
+      "explicacion": "CLIP se entrenó sin etiquetas manuales con parejas de foto y texto de internet: debe acercar los códigos de cada foto y su texto y alejar las parejas equivocadas.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "94b08140d192",
+      "enunciado": "¿Qué resultado da un max pooling sobre una zona con los valores 1, 7, 3 y 2?",
+      "correcta": "7",
+      "distractores": [
+        "3,25",
+        "13",
+        "1",
+        "2,5"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El max pooling se queda con el mayor valor de la zona, 7. El average pooling daría la media (1 + 7 + 3 + 2) ÷ 4 = 3,25.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "205d313b3177",
+      "enunciado": "Una fundición tiene 300 fotos de piezas con y sin grietas, parecidas a fotos normales. ¿Cuál es la estrategia más adecuada?",
+      "correcta": "Partir de una red preentrenada, congelarla y entrenar solo una cabeza nueva",
+      "distractores": [
+        "Entrenar una CNN nueva desde cero con las 300 fotos",
+        "Entrenar toda la red preentrenada con una tasa de aprendizaje alta",
+        "Descongelar layer3 y layer4 y entrenarlos desde el principio",
+        "Usar CLIP zero-shot con la frase «una pieza con grieta»"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con tan pocas fotos una CNN desde cero memoriza. La regla es: cuantas menos fotos, más se congela. Para detalles finos como defectos, CLIP zero-shot funciona flojo.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "75be8b1f0538",
+      "enunciado": "Al hacer fine-tuning tras entrenar la cabeza nueva, ¿por qué se descongela el último bloque con un paso unas 10 veces más pequeño?",
+      "correcta": "Para retocar lo aprendido sin provocar un olvido catastrófico",
+      "distractores": [
+        "Para que la cabeza nueva, que empieza al azar, aprenda más deprisa",
+        "Para compensar que el último bloque tiene menos pesos que la cabeza",
+        "Para evitar que la validación se use como conjunto de entrenamiento",
+        "Para que la red pueda trabajar con fotos de otro tamaño"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En fine-tuning se quiere retocar, no reescribir: con pasos grandes la red olvida lo que sabía (olvido catastrófico). Por eso se pasa, por ejemplo, de 0,001 a 0,0001.",
+      "fuente": {
+        "fichero": "CNN · Sesión 2 — De los bordes al «gato».html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "edd3008fc9f3f931f6f11cd9b0057bc3e8d089cb850d620d4e272d81ebf5bea5",
+  "actualizado": "2026-12-07T20:29:07+00:00"
+}

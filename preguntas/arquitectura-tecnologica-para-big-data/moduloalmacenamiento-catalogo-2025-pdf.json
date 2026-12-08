@@ -1,0 +1,263 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+  "preguntas": [
+    {
+      "id": "9a4c1e181dc1",
+      "enunciado": "¿Qué es un catálogo de datos?",
+      "correcta": "Un inventario organizado de los activos de datos de la organización",
+      "distractores": [
+        "Un repositorio central que almacena copias de todos los datos de la organización",
+        "Un motor de consultas distribuido sobre ficheros de un Data Lake",
+        "Una herramienta de visualización para crear cuadros de mando",
+        "Un sistema de ficheros distribuido para guardar datasets"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un catálogo de datos es un inventario organizado de los activos de datos de la organización. Aprovecha los metadatos para que los datos sean más fáciles de encontrar, usar y en los que confiar.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "ea8721a9c5f2",
+      "enunciado": "¿De qué elemento obtienen sus beneficios los catálogos de datos?",
+      "correcta": "De los metadatos",
+      "distractores": [
+        "De la réplica de los datos",
+        "De la compresión de los datos",
+        "Del particionado de los datos",
+        "De la indexación full-text"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los catálogos de datos brindan sus beneficios al aprovechar metadatos, que son datos que describen los datos, para hacer los activos más fáciles de encontrar, usar y confiar.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "943e98cc5e2d",
+      "enunciado": "¿Qué tipo de metadatos responde a preguntas como \"¿qué trabajo ETL creó esta tabla?\" o \"¿cuántas veces se ha accedido a ella y por qué usuarios?\"?",
+      "correcta": "Metadatos operativos",
+      "distractores": [
+        "Metadatos técnicos",
+        "Metadatos empresariales",
+        "Metadatos descriptivos",
+        "Metadatos estructurales"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los metadatos operativos describen cuándo y cómo se crearon y accedieron los activos: cuándo se actualizó un objeto, qué trabajo ETL lo creó o cuántas veces y quién ha accedido a una tabla.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "7751a8d9e9ea",
+      "enunciado": "¿Qué información aportan los metadatos técnicos?",
+      "correcta": "El formato y la estructura de los datos, sus esquemas y sus API",
+      "distractores": [
+        "El contexto de negocio en un lenguaje sencillo",
+        "Cuándo se crearon los datos y quién accede a ellos",
+        "Las políticas de privacidad asociadas a cada dato",
+        "El valor económico estimado de cada conjunto de datos"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los metadatos técnicos proporcionan información sobre el formato y la estructura de los datos, los modelos de datos, los esquemas de almacenamiento, los diseños de archivos y las API.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "3df9ed05a67b",
+      "enunciado": "Un analista de marketing necesita saber qué significa en términos de negocio la columna \"churn_flag\" de una tabla. ¿Qué tipo de metadatos le resultará más útil?",
+      "correcta": "Metadatos empresariales",
+      "distractores": [
+        "Metadatos técnicos",
+        "Metadatos operativos",
+        "Metadatos de linaje",
+        "Metadatos de acceso"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los metadatos empresariales proporcionan conocimiento de negocio en un lenguaje sencillo para entender el contexto. Los técnicos describen formato y estructura, y los operativos cuándo y cómo se crearon y accedieron los datos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "054815a97839",
+      "enunciado": "¿Qué analogía se usa para explicar el papel de un catálogo de datos?",
+      "correcta": "La clasificación de libros en una biblioteca",
+      "distractores": [
+        "El índice alfabético de un diccionario",
+        "El inventario de un almacén logístico",
+        "La agenda de contactos de un teléfono",
+        "El plano de distribución de un edificio"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El catálogo de datos se compara con una biblioteca y su sistema de clasificación (como el Decimal Dewey), que ordena los libros según género, autor, edición, editor, edad recomendada y ubicación.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "42cc7b161a08",
+      "enunciado": "¿Cuál de estos es un beneficio de un catálogo de datos?",
+      "correcta": "Reducir esfuerzos redundantes al gestionar varias fuentes de la misma información",
+      "distractores": [
+        "Eliminar la necesidad de aplicar control de acceso a los datos",
+        "Sustituir al Data Lake como almacenamiento principal de los datos",
+        "Garantizar que todos los datos estén en un único formato común",
+        "Acelerar las consultas SQL mediante índices sobre las tablas"
+      ],
+      "dificultad": "media",
+      "explicacion": "El catálogo permite utilizar eficientemente los activos de datos al hacerlos detectables y reducir los esfuerzos redundantes en la gestión de múltiples fuentes de la misma información. También ayuda a la seguridad controlando quién accede a qué.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "d257f9dc9d5d",
+      "enunciado": "¿Qué herramienta se describe como un marco de metadatos y gobernanza de datos de código abierto que permite seguir linaje, etiquetas, políticas de acceso y taxonomías?",
+      "correcta": "Apache Atlas",
+      "distractores": [
+        "Lyft Amundsen",
+        "Netflix Metacat",
+        "LinkedIn Datahub",
+        "OpenMetadata"
+      ],
+      "dificultad": "media",
+      "explicacion": "Apache Atlas es un marco de metadatos y gobernanza de datos de código abierto con capacidades para administrar y auditar datos, y permite seguir conjuntos de datos, linaje, etiquetas, políticas de control de acceso y taxonomías.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "001e6606aa6f",
+      "enunciado": "¿Qué inconveniente presenta Apache Atlas?",
+      "correcta": "Requiere conocimientos de Apache Hadoop (HDFS) o HiveQL",
+      "distractores": [
+        "No ofrece funciones de registro de auditoría",
+        "Es una herramienta propietaria de pago",
+        "No permite el control de versiones de los activos",
+        "Solo se puede desplegar en Amazon Web Services"
+      ],
+      "dificultad": "media",
+      "explicacion": "Entre los puntos en contra de Apache Atlas están la necesidad de Java 8 o superior y recursos adicionales, y requerir conocimientos de Apache Hadoop (HDFS) o HiveQL. Es de código abierto y ofrece auditoría y control de versiones.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "4d46380dd0ce",
+      "enunciado": "¿Qué herramienta es un sistema de navegación basado en metadatos de código abierto, con paneles sobre el lago de datos y acceso a herramientas como Tableau y Superset?",
+      "correcta": "Lyft Amundsen",
+      "distractores": [
+        "Apache Atlas",
+        "Netflix Metacat",
+        "OpenMetadata",
+        "LinkedIn Datahub"
+      ],
+      "dificultad": "media",
+      "explicacion": "Lyft Amundsen es un sistema de navegación basado en metadatos de código abierto que ofrece paneles sobre el lago de datos de la organización y se usa para descubrir datos y dar acceso a herramientas como Tableau y Superset.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "be9c49776a67",
+      "enunciado": "¿Qué característica es fundamental en el funcionamiento de Netflix Metacat?",
+      "correcta": "Gestionar metadatos de diferentes fuentes como si fueran una sola entidad",
+      "distractores": [
+        "Ofrecer medidas avanzadas de encriptación para los metadatos",
+        "Requerir conocimientos de HiveQL para catalogar los datos",
+        "Basarse exclusivamente en esquemas JSON sin interfaz REST",
+        "Almacenar físicamente todos los datos en un único clúster"
+      ],
+      "dificultad": "media",
+      "explicacion": "Netflix Metacat es una herramienta de catalogación distribuida con interfaz REST que permite acceder y gestionar metadatos de diferentes fuentes como si fueran una sola entidad, ofreciendo una vista única y unificada. Su seguridad es limitada.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "1a6b496bacd8",
+      "enunciado": "Una empresa necesita un catálogo con fuertes medidas de seguridad propias, como encriptación integrada. ¿Qué herramienta encaja PEOR según sus puntos en contra?",
+      "correcta": "Netflix Metacat",
+      "distractores": [
+        "OpenMetadata",
+        "Apache Atlas",
+        "LinkedIn Datahub",
+        "Lyft Amundsen"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Uno de los puntos en contra de Netflix Metacat es su seguridad limitada: encriptación y otros protocolos los aportarían productos o servicios de terceros. OpenMetadata, en cambio, ofrece control de acceso basado en roles.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "4c0cb31df08c",
+      "enunciado": "¿En qué tecnologías se basa OpenMetadata para definir sus entidades y exponerlas?",
+      "correcta": "Esquemas JSON y una API REST",
+      "distractores": [
+        "Esquemas XML y una API SOAP",
+        "Esquemas Avro y una API gRPC",
+        "Tablas Hive y consultas HiveQL",
+        "Esquemas Protobuf y una API GraphQL"
+      ],
+      "dificultad": "media",
+      "explicacion": "OpenMetadata es una plataforma de gestión de metadatos de código abierto que se basa en esquemas JSON y ofrece una API REST, además de una interfaz web para usuarios sin conocimientos técnicos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "03947ec4d4d7",
+      "enunciado": "Tras un error en un dashboard, un equipo quiere saber de qué tablas y pipelines proceden los datos que muestra. ¿Qué capacidad del catálogo necesita?",
+      "correcta": "Data lineage",
+      "distractores": [
+        "Data quality",
+        "Data discovery",
+        "Control de acceso por roles",
+        "Perfilado de columnas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El data lineage es el seguimiento del origen y el movimiento de los datos a lo largo de su ciclo de vida, rastreando su ruta a través de tablas, pipelines y dashboards. En OpenMetadata puede generarse automáticamente, añadirse o editarse a mano.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 28
+      }
+    },
+    {
+      "id": "4491b2d4d8f4",
+      "enunciado": "Una organización quiere compartir los datos de su catálogo interno con iniciativas europeas de espacios de datos. ¿Qué paso se propone para lograrlo?",
+      "correcta": "Identificar los metadatos necesarios y sincronizar el catálogo con Gaia-X",
+      "distractores": [
+        "Migrar todos los datasets a un único Data Warehouse europeo",
+        "Sustituir el catálogo interno por Netflix Metacat",
+        "Eliminar los metadatos operativos antes de compartir",
+        "Convertir todos los datos a CSV para publicarlos"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Para promover la interoperabilidad con iniciativas europeas como IDS y Gaia-X se propone analizar qué metadatos son necesarios para exportar los datos del catálogo y sincronizar el catálogo dentro del ecosistema Gaia-X.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 24
+      }
+    }
+  ],
+  "hash": "707abbf904f50da440a37208d690760f051211d5b5a11ef68e89436eac0f67d3",
+  "actualizado": "2026-12-08T14:33:11+00:00"
+}

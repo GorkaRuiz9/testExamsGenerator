@@ -1,0 +1,144 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+  "preguntas": [
+    {
+      "id": "7fa28bc41641",
+      "enunciado": "¿Cuántos puntos del cuerpo devuelve el Pose Landmarker de MediaPipe (BlazePose) por persona?",
+      "correcta": "33",
+      "distractores": [
+        "17",
+        "21",
+        "133",
+        "478"
+      ],
+      "dificultad": "facil",
+      "explicacion": "BlazePose, el motor de pose de MediaPipe, da 33 puntos de la cabeza a los pies, incluidos manos y pies. El estándar COCO usa 17; la mano tiene 21 y la cara 478.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e0c35016d455",
+      "enunciado": "¿Cuántos puntos por mano devuelve el Hand Landmarker de MediaPipe?",
+      "correcta": "21",
+      "distractores": [
+        "17",
+        "33",
+        "5",
+        "52"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El Hand Landmarker da 21 puntos por mano: el 0 es la muñeca y cada dedo tiene 4 puntos. Además indica si es la mano izquierda o la derecha.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "40ca95528973",
+      "enunciado": "¿Por qué una red de pose top-down suele ser más precisa que una bottom-up con personas pequeñas en la imagen?",
+      "correcta": "Porque recorta a cada persona y la agranda a un tamaño fijo antes de buscar sus puntos",
+      "distractores": [
+        "Porque procesa la foto entera en una sola pasada por la red",
+        "Porque dibuja flechas a lo largo de cada brazo para unir los puntos",
+        "Porque no depende de un detector previo de personas",
+        "Porque trabaja directamente con coordenadas en metros"
+      ],
+      "dificultad": "media",
+      "explicacion": "Top-down recorta a cada persona y la agranda (unos 256 píxeles de alto); bottom-up mete la foto entera y quien sale lejos puede quedarse en unos 40 píxeles.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "97e4adc6a66c",
+      "enunciado": "¿Por qué el modo VIDEO de MediaPipe es más rápido que procesar cada fotograma en modo IMAGE?",
+      "correcta": "Porque reutiliza la caja del fotograma anterior y solo llama al detector si pierde a la persona",
+      "distractores": [
+        "Porque usa automáticamente el modelo lite en lugar del full",
+        "Porque salta fotogramas cuando el procesamiento va justo",
+        "Porque calcula los puntos a menor resolución que en IMAGE",
+        "Porque no calcula las coordenadas en metros del mundo"
+      ],
+      "dificultad": "media",
+      "explicacion": "En vídeo se busca a la persona una vez con el detector (lento) y después se sigue usando la caja anterior (rápido) mientras la confianza sea alta. Saltar fotogramas es propio de LIVE_STREAM.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1a3c41c39b6d",
+      "enunciado": "¿Para qué conviene usar pose_world_landmarks en lugar de pose_landmarks en MediaPipe?",
+      "correcta": "Para medir, porque da metros con origen en las caderas y no cambia al alejarse",
+      "distractores": [
+        "Para dibujar, porque da x e y de 0 a 1 respecto a la foto",
+        "Para detectar varias personas, porque añade una caja por persona",
+        "Para seguir a la persona en vídeo, porque guarda el fotograma anterior",
+        "Para reconocer gestos, porque incluye los 21 puntos de cada mano"
+      ],
+      "dificultad": "media",
+      "explicacion": "pose_landmarks da x, y normalizadas respecto a la imagen y sirve para dibujar; pose_world_landmarks da metros con el origen entre las caderas y sirve para medir.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f26243824f54",
+      "enunciado": "Para estimar la postura de personas, ¿por qué se trabaja con puntos clave en lugar de con la foto entera?",
+      "correcta": "Porque son pocos números, independientes de ropa, fondo y luz, y fáciles de medir",
+      "distractores": [
+        "Porque los puntos clave guardan el color de cada articulación",
+        "Porque las redes no pueden procesar fotos de más de 640 × 480",
+        "Porque los puntos clave miden la profundidad real con una cámara",
+        "Porque los puntos clave eliminan la necesidad de entrenar una red"
+      ],
+      "dificultad": "media",
+      "explicacion": "33 puntos con x, y, z son 99 números frente a cientos de miles en una foto: da igual la ropa, el fondo o la luz, se calcula con geometría sencilla y es rápido y más privado.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e6d3f8803289",
+      "enunciado": "Se quiere estimar la pose de unas 40 personas en un partido grabado. ¿Qué enfoque es más adecuado?",
+      "correcta": "Bottom-up, porque el tiempo casi no crece con el número de personas",
+      "distractores": [
+        "Top-down, porque es más preciso con personas pequeñas y lejanas",
+        "Top-down, porque una sola pasada sirve para todas las personas",
+        "Bottom-up, porque recorta y agranda a cada jugador",
+        "Top-down, porque no se ve afectado si el detector falla"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Bottom-up hace una sola pasada haya 1 persona o 100, no depende de un detector y ve la escena entera: ideal para estadios. Top-down necesitaría 41 pasadas (detector más una por persona).",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b025fea877d6",
+      "enunciado": "Un contador de sentadillas basado en el ángulo de la rodilla suma a veces dos repeticiones de golpe. ¿Qué cambio lo corrige?",
+      "correcta": "Usar dos umbrales distintos para bajar y subir, con una máquina de estados",
+      "distractores": [
+        "Usar un único umbral de 130° para bajar y subir",
+        "Cambiar el ángulo de la rodilla por el ángulo del codo",
+        "Pasar del modo VIDEO al modo IMAGE fotograma a fotograma",
+        "Usar pose_landmarks en lugar de pose_world_landmarks"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con un solo umbral, si el ángulo tiembla cerca de la frontera se cuenta dos veces. Con dos umbrales (baja de 100°, sube de 160° → +1) y estados ARRIBA/ABAJO no ocurre.",
+      "fuente": {
+        "fichero": "Visión · Sesión 5 — Cuerpos, manos y caras MediaPipe.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "df6f3bf43edc1b779dab273b78d0a103c930a8937e769aa5ea7d7f7b929eeb29",
+  "actualizado": "2026-12-07T20:30:26+00:00"
+}

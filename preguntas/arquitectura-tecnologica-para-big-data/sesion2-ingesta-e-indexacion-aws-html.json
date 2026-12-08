@@ -1,0 +1,671 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+  "preguntas": [
+    {
+      "id": "2ff1f14bb33f",
+      "enunciado": "¿Qué caracteriza al procesamiento en streaming frente al procesamiento por lotes (batch)?",
+      "correcta": "Cada dato se procesa en cuanto llega, sin esperar a juntar más",
+      "distractores": [
+        "Los datos se acumulan y se procesan de golpe cada cierto tiempo",
+        "Los datos se procesan solo cuando el destino los solicita",
+        "Los datos se guardan primero en HDFS y se procesan al día siguiente",
+        "Los datos se procesan en un único servidor para mantener el orden"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En batch se juntan muchos datos y se procesan de golpe cada cierto tiempo (como poner la lavadora una vez a la semana); en streaming cada dato se procesa en cuanto llega, como avisar de un pago fraudulento en el mismo segundo.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3bbfb9728d3a",
+      "enunciado": "¿Qué distingue a una comunicación asíncrona de una síncrona?",
+      "correcta": "El emisor deja el mensaje y sigue trabajando sin esperar la respuesta",
+      "distractores": [
+        "El emisor espera la respuesta antes de continuar",
+        "El emisor y el receptor deben estar conectados a la vez",
+        "El mensaje se entrega siempre en menos de un segundo",
+        "El receptor confirma cada mensaje antes de que se envíe el siguiente"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En la comunicación síncrona el que envía espera la respuesta antes de seguir (como una llamada); en la asíncrona deja el mensaje y sigue con lo suyo, y el otro lo lee cuando puede (como un WhatsApp).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e8faa7e896b1",
+      "enunciado": "En un proceso ETL, ¿en qué fase se unifican los formatos de fecha, se eliminan duplicados y se corrigen errores?",
+      "correcta": "Transform",
+      "distractores": [
+        "Extract",
+        "Load",
+        "Ingest",
+        "Index"
+      ],
+      "dificultad": "facil",
+      "explicacion": "ETL significa Extraer (coger los datos de donde están), Transformar (limpiar y ordenar: mismo formato de fecha, quitar repetidos, corregir errores) y Cargar (guardar el resultado en HDFS, S3 o una base de datos).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "11be41c10a75",
+      "enunciado": "En un agente de Apache Flume, ¿qué componente almacena los eventos mientras esperan entre la entrada y la salida?",
+      "correcta": "El channel",
+      "distractores": [
+        "El source",
+        "El sink",
+        "El interceptor",
+        "El broker"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un agente Flume tiene un source (por donde entran los datos), un channel (donde esperan entre entrada y salida, acumulándose si el destino va lento) y un sink (por donde salen hacia su destino).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "aba4ecb00750",
+      "enunciado": "Un agente Flume debe mover logs críticos que NO pueden perderse si la máquina se apaga de golpe. ¿Qué tipo de channel conviene usar?",
+      "correcta": "Un channel file, que guarda los eventos en disco",
+      "distractores": [
+        "Un channel memory, que guarda los eventos en RAM",
+        "Un channel memory con mayor capacidad",
+        "Un sink logger que muestre los eventos en pantalla",
+        "Un source netcat que escuche en un puerto de red"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El channel memory guarda los eventos en la RAM: es rápido pero se borran si se apaga el agente. El channel file los guarda en disco: es más lento pero sobrevive a apagones.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9f7f6a08f957",
+      "enunciado": "¿Qué partes tiene un evento en Apache Flume?",
+      "correcta": "Un cuerpo con el texto y unas cabeceras con etiquetas",
+      "distractores": [
+        "Una clave, un valor y un offset",
+        "Unos atributos y un contenido binario",
+        "Un índice, un tipo y un identificador",
+        "Un esquema y un bloque de datos comprimido"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada evento de Flume, normalmente una línea, tiene un cuerpo (el texto) y unas cabeceras (etiquetas, como la hora a la que llegó).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "37ddaec57943",
+      "enunciado": "Se quiere que un agente Flume descarte las líneas de log de depuración «DEBUG» antes de enviarlas a HDFS. ¿Qué mecanismo se usa?",
+      "correcta": "Un interceptor regex_filter",
+      "distractores": [
+        "Un interceptor timestamp",
+        "Un selector replicating",
+        "Un channel file",
+        "Un sink file_roll"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los interceptores revisan cada evento justo al entrar y pueden etiquetarlo o tirarlo: timestamp le pega la hora de llegada y regex_filter descarta los que cumplen un patrón, como las líneas DEBUG.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "cd7534effa7a",
+      "enunciado": "Un source de Flume debe enviar cada evento a un canal distinto según su etiqueta de origen. ¿Qué tipo de selector de canales se necesita?",
+      "correcta": "Multiplexing",
+      "distractores": [
+        "Replicating",
+        "Round robin",
+        "Load balancing",
+        "Failover"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con varios canales, el selector replicating envía una copia de cada evento a todos los canales, mientras que multiplexing envía cada evento a un canal según su etiqueta.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6dcd79041ec5",
+      "enunciado": "¿Cómo se indica a Apache Flume qué debe hacer un agente?",
+      "correcta": "Con un fichero de configuración que elige y conecta source, channel y sink",
+      "distractores": [
+        "Programando una clase Java para cada flujo de datos",
+        "Arrastrando cajas y uniéndolas con flechas en una web",
+        "Escribiendo consultas SQL sobre los logs de entrada",
+        "Publicando mensajes en un topic de configuración"
+      ],
+      "dificultad": "media",
+      "explicacion": "Flume no se programa: se le da un fichero de texto con una línea por decisión (tipo de source, channel y sink y cómo se conectan). Trae muchas piezas ya hechas, así que basta con elegirlas y conectarlas. Dibujar cajas es propio de NiFi.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "25274d1675bc",
+      "enunciado": "¿Qué problema resuelve una cola de mensajes entre una aplicación de pedidos y los servicios que los procesan?",
+      "correcta": "Desacopla emisor y receptores, que leen los mensajes cuando pueden",
+      "distractores": [
+        "Obliga a la aplicación a esperar a que cada servicio confirme",
+        "Garantiza que todos los servicios procesan los pedidos a la vez",
+        "Elimina la necesidad de almacenar los pedidos en disco",
+        "Convierte los pedidos a un formato columnar comprimido"
+      ],
+      "dificultad": "media",
+      "explicacion": "Sin cola, la app avisaría a cada servicio uno a uno y se quedaría esperando si alguno está caído. Con cola, cuelga el pedido y sigue (asíncrono); cada servicio lo lee cuando puede y, si estaba caído, al volver encuentra los pedidos esperando.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ef8e969bc209",
+      "enunciado": "¿Qué ocurre con un mensaje de Kafka después de que un consumidor lo lea?",
+      "correcta": "Se conserva días o semanas y otros consumidores pueden volver a leerlo",
+      "distractores": [
+        "Se borra inmediatamente del topic",
+        "Se mueve a una cola de mensajes procesados",
+        "Se borra cuando lo han leído todos los grupos",
+        "Se archiva en HDFS y deja de estar disponible"
+      ],
+      "dificultad": "facil",
+      "explicacion": "A diferencia de un buzón, en Kafka los mensajes se quedan días o semanas (como un periódico en una hemeroteca): cada lector apunta por qué posición va y otro puede empezar desde el principio cuando quiera.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "90c3c6b54748",
+      "enunciado": "En Apache Kafka, ¿qué es un topic?",
+      "correcta": "Un canal con nombre donde se publican mensajes de un mismo tipo",
+      "distractores": [
+        "Cada servidor del clúster que guarda los mensajes",
+        "La posición de un mensaje dentro de su partición",
+        "Un grupo de consumidores que se reparten el trabajo",
+        "La copia de una partición en otro servidor"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un topic es un canal con nombre (pedidos, pagos, clics) donde se publican mensajes del mismo tipo. Cada servidor es un broker, la posición es el offset y la copia en otro broker es una réplica.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5140525e69c6",
+      "enunciado": "¿Por qué en Kafka los pedidos de un mismo restaurante se procesan en orden si se usan el restaurante como clave?",
+      "correcta": "Porque la misma clave va siempre a la misma partición, y dentro de ella se respeta el orden",
+      "distractores": [
+        "Porque Kafka ordena todos los mensajes del topic por su clave",
+        "Porque cada clave tiene asignado un broker exclusivo",
+        "Porque los consumidores ordenan los mensajes por fecha al leerlos",
+        "Porque el offset es global para todas las particiones del topic"
+      ],
+      "dificultad": "media",
+      "explicacion": "Kafka decide la partición con la clave: misma clave, mismo carril siempre. El orden solo se garantiza dentro de una partición, así que los mensajes con la misma clave salen en orden.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b03de7ddb047",
+      "enunciado": "En Kafka, ¿qué es el offset?",
+      "correcta": "El número de posición de un mensaje dentro de su partición",
+      "distractores": [
+        "El retraso de mensajes pendientes de leer",
+        "El identificador del broker que guarda la partición",
+        "El tiempo que tarda en entregarse un mensaje",
+        "El número de réplicas de cada partición"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El offset es la posición de cada mensaje dentro de su partición (0, 1, 2…). El consumidor apunta por qué offset va mediante un commit; el número de mensajes pendientes es el lag.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "62da66c60a1a",
+      "enunciado": "Un topic de Kafka tiene 3 particiones y el grupo de consumidores «cocina» tiene 5 consumidores. ¿Qué ocurre?",
+      "correcta": "Dos consumidores se quedan sin partición y no reciben mensajes",
+      "distractores": [
+        "Cada partición se reparte entre varios consumidores del grupo",
+        "Kafka crea automáticamente dos particiones nuevas",
+        "Todos los consumidores reciben todos los mensajes",
+        "El grupo deja de consumir hasta igualar el número"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Dentro de un grupo, cada partición la lee un solo consumidor. Con 3 particiones solo pueden trabajar 3 consumidores; los otros 2 quedan ociosos. Para paralelizar más hay que aumentar las particiones.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a1ce66fe3bde",
+      "enunciado": "Dos grupos de consumidores distintos, «cocina» y «facturación», leen el mismo topic de Kafka. ¿Qué mensajes recibe cada grupo?",
+      "correcta": "Cada grupo recibe todos los mensajes del topic",
+      "distractores": [
+        "Los mensajes se reparten a medias entre los dos grupos",
+        "Solo el primer grupo en conectarse recibe los mensajes",
+        "Cada grupo recibe solo los mensajes de su clave",
+        "Cada grupo recibe los mensajes de particiones distintas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los consumidores de un mismo grupo se reparten las particiones, pero un grupo distinto recibe todos los mensajes otra vez: los cocineros se reparten las comandas y facturación tiene su propia copia.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "40428aaeccaa",
+      "enunciado": "El lag de las particiones de un topic de Kafka crece sin parar. ¿Qué indica y qué conviene hacer?",
+      "correcta": "Los consumidores no dan abasto y hay que añadir más consumidores",
+      "distractores": [
+        "Los productores van lentos y hay que reducir particiones",
+        "Los brokers han perdido mensajes y hay que añadir réplicas",
+        "El offset se ha reiniciado y hay que reprocesar el topic",
+        "La red va lenta y hay que cambiar a un channel file"
+      ],
+      "dificultad": "media",
+      "explicacion": "El lag es cuántos mensajes hay pendientes de leer en una partición. Si crece, los consumidores no dan abasto y hay que añadir más (sin superar el número de particiones).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5b668066e916",
+      "enunciado": "Varios equipos necesitan leer los mismos eventos de pedidos, cada uno a su ritmo, y poder reprocesarlos días después. ¿Qué herramienta encaja mejor?",
+      "correcta": "Apache Kafka",
+      "distractores": [
+        "Apache Flume",
+        "Apache Lucene",
+        "Amazon Athena",
+        "Apache Solr"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Flume lleva datos de A a B y solo los guarda mientras viajan, con un destino por sink. Kafka es un tablón central que guarda los mensajes días o semanas, permite volver a leerlos y admite tantos grupos de consumidores como se quiera.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7b23208ecdd9",
+      "enunciado": "¿Qué servicio de AWS ofrece Apache Kafka gestionado?",
+      "correcta": "Amazon MSK",
+      "distractores": [
+        "Amazon Data Firehose",
+        "Amazon Kinesis Data Streams",
+        "AWS Glue",
+        "Amazon OpenSearch Service"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Amazon MSK es Kafka gestionado por AWS. Kinesis Data Streams es la alternativa propia de AWS (shard ≈ partición) y Data Firehose se parece a Flume, entregando datos a S3 sin programar.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "80ffc1afc50a",
+      "enunciado": "¿Qué servicio de AWS se parece a Apache Flume porque entrega datos a S3 sin necesidad de programar?",
+      "correcta": "Amazon Data Firehose",
+      "distractores": [
+        "Amazon MSK",
+        "Amazon Athena",
+        "Amazon EMR",
+        "Amazon OpenSearch Service"
+      ],
+      "dificultad": "media",
+      "explicacion": "En el mapa de equivalencias, recoger logs con Flume se corresponde en AWS con Amazon Data Firehose (o CloudWatch Logs), que mueve datos a un destino como S3 sin programar.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "713c6596f61f",
+      "enunciado": "En Apache NiFi, ¿qué es un FlowFile?",
+      "correcta": "Cada dato que circula por el flujo, con atributos y contenido",
+      "distractores": [
+        "Cada caja del flujo que realiza una única tarea",
+        "La flecha que une dos processors y actúa como cola",
+        "El historial de todo lo que le ha pasado a un dato",
+        "El componente interno que reparte los hilos entre processors"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un FlowFile es el «paquete» que circula: tiene atributos (la etiqueta, pares nombre = valor) y contenido (lo que va dentro). Las cajas son processors, las flechas connections, el historial provenance y el reparto de hilos lo hace el Flow Controller.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b4aa1230caf9",
+      "enunciado": "En NiFi, ¿qué ocurre cuando la cola de una connection se llena porque el processor siguiente va lento?",
+      "correcta": "NiFi frena al processor anterior mediante contrapresión",
+      "distractores": [
+        "NiFi descarta los FlowFiles más antiguos de la cola",
+        "NiFi envía los FlowFiles por la relación failure",
+        "NiFi duplica el processor lento automáticamente",
+        "NiFi guarda los FlowFiles sobrantes en Kafka"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una connection es en realidad una cola: si el siguiente puesto va lento, los paquetes esperan en ella, y si se llena NiFi frena al puesto anterior (contrapresión).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f4f58d9437ba",
+      "enunciado": "¿Qué función de NiFi permite responder en una auditoría a la pregunta «¿de dónde salió este dato y qué se le hizo?»",
+      "correcta": "Provenance",
+      "distractores": [
+        "Relationship",
+        "Flow Controller",
+        "Expression Language",
+        "Connection"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Provenance es el historial completo de cada FlowFile: cuándo llegó, qué etiquetas le cambiaron, por qué salida fue y dónde terminó. Es ideal para auditorías.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6bc9748e91db",
+      "enunciado": "En NiFi, ¿qué son las relationships de un processor?",
+      "correcta": "Las salidas con nombre, como success o failure, que se conectan a otras colas",
+      "distractores": [
+        "Los atributos que se añaden a cada FlowFile",
+        "Las conexiones entre el processor y el Flow Controller",
+        "Las fórmulas escritas entre ${ y } sobre atributos",
+        "Los hilos que el Flow Controller asigna al processor"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada processor tiene salidas con nombre (success, failure, matched/unmatched…). Se decide a qué cinta va cada salida, o se termina (se descarta) si no interesa.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3a22cd3aeb88",
+      "enunciado": "En el Expression Language de NiFi, ¿qué devuelve ${unidades:toNumber():ge(10)}?",
+      "correcta": "true si el atributo unidades es mayor o igual que 10",
+      "distractores": [
+        "El valor del atributo unidades multiplicado por 10",
+        "true si el atributo unidades es menor que 10",
+        "El campo unidades leído del contenido JSON",
+        "El número de FlowFiles con unidades mayor que 10"
+      ],
+      "dificultad": "media",
+      "explicacion": "La expresión convierte el atributo unidades en número y comprueba si es mayor o igual (greater or equal) que 10, devolviendo true o false. Para leer un campo del contenido JSON se usa JsonPath, como $.tienda.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b806f5eabc12",
+      "enunciado": "Se necesita un flujo de ingesta con muchas fuentes, varios pasos de decisión según el contenido y trazabilidad visual de cada dato. ¿Qué herramienta encaja mejor?",
+      "correcta": "Apache NiFi",
+      "distractores": [
+        "Apache Flume",
+        "Apache Kafka",
+        "Apache Lucene",
+        "Amazon Athena"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Flume sirve para llevar logs de A a B de forma sencilla; Kafka es un tablón central de mensajes en directo; NiFi está pensado para flujos con muchos pasos y decisiones que se quieren ver y auditar (provenance).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2b94575ef89a",
+      "enunciado": "¿Qué relación establece un índice invertido?",
+      "correcta": "De cada palabra a los documentos en los que aparece",
+      "distractores": [
+        "De cada documento a las palabras que contiene",
+        "De cada documento a su posición en el disco",
+        "De cada palabra a sus sinónimos más frecuentes",
+        "De cada consulta a los resultados guardados en caché"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Normalmente se piensa «documento → qué palabras tiene»; el índice invertido le da la vuelta: «palabra → en qué documentos está». Buscar una palabra es mirar una fila, haya 3 documentos o 300 millones.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6b68f128a199",
+      "enunciado": "¿Por qué un buscador con índice invertido encuentra resultados en milisegundos donde HDFS o S3 tardarían minutos?",
+      "correcta": "Porque la lista de documentos por palabra se prepara de antemano y buscar es consultarla",
+      "distractores": [
+        "Porque guarda todos los documentos en memoria RAM",
+        "Porque comprime los textos en formato columnar",
+        "Porque lee los documentos en paralelo en muchos nodos",
+        "Porque solo indexa los documentos más recientes"
+      ],
+      "dificultad": "media",
+      "explicacion": "Sin índice hay que leer todos los textos de principio a fin para encontrar una palabra. Con índice se prepara de antemano qué documentos contienen cada palabra, y buscar consiste en mirar esa lista.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "05f145d72a7b",
+      "enunciado": "¿Qué paso del analizador hace que «pintxos» y «pintxo» se indexen con el mismo término?",
+      "correcta": "Quedarse con la raíz de la palabra (stemming)",
+      "distractores": [
+        "Cortar el texto en tokens",
+        "Pasar todo a minúsculas y quitar tildes",
+        "Eliminar las palabras vacías",
+        "Puntuar los documentos por frecuencia"
+      ],
+      "dificultad": "media",
+      "explicacion": "El analizador corta en tokens, iguala (minúsculas, sin tildes), quita palabras vacías y se queda con la raíz (stemming): «pintxos» y «pintxo» → «pintx», de modo que singular y plural coinciden.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9201ec2cd996",
+      "enunciado": "¿Por qué el analizador elimina palabras como «el», «la» o «de» antes de indexar?",
+      "correcta": "Porque aparecen en casi todos los textos y no ayudan a distinguir documentos",
+      "distractores": [
+        "Porque el índice invertido no admite palabras de menos de tres letras",
+        "Porque son palabras que nunca aparecen en las consultas",
+        "Porque ocupan más espacio que las palabras largas",
+        "Porque provocan errores al calcular la raíz de las palabras"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las palabras vacías salen en todos los textos y no ayudan a buscar, por eso el analizador las quita en uno de sus pasos.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7883f7cbcc98",
+      "enunciado": "Dos reseñas contienen una vez cada una la palabra buscada: una contiene «txakoli» y otra «bueno». Si se busca «txakoli bueno», ¿cuál puntúa más según el criterio de puntuación?",
+      "correcta": "La que contiene «txakoli», porque es una palabra más rara",
+      "distractores": [
+        "La que contiene «bueno», porque es una palabra más frecuente",
+        "Ambas igual, porque cada una contiene una sola palabra",
+        "La más corta, porque tiene menos palabras vacías",
+        "La más reciente, porque se indexó después"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Al puntuar, un documento recibe más puntos si la palabra aparece varias veces y si es una palabra rara: encontrar «txakoli» dice más que encontrar «bueno».",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "44e7e4169c26",
+      "enunciado": "¿Qué es Apache Lucene?",
+      "correcta": "Una librería que construye índices invertidos y busca en ellos",
+      "distractores": [
+        "Un servidor de búsqueda que se usa mediante una API REST",
+        "Un servicio gestionado de búsqueda de AWS",
+        "Una herramienta de paneles y gráficas sobre índices",
+        "Una cola de mensajes para indexar en tiempo real"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Lucene es una librería (un trozo de programa para usar dentro de otros) que construye índices invertidos y busca en ellos. Elasticsearch y Solr son servidores construidos sobre Lucene.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6b8d8d5c27ec",
+      "enunciado": "¿Qué tienen en común Elasticsearch y Apache Solr?",
+      "correcta": "Ambos son servidores de búsqueda construidos sobre Lucene",
+      "distractores": [
+        "Ambos son librerías para integrar en otros programas",
+        "Ambos son servicios propietarios de AWS",
+        "Ambos almacenan los datos en HDFS por defecto",
+        "Ambos son colas de mensajes con persistencia"
+      ],
+      "dificultad": "media",
+      "explicacion": "Lucene es el motor; Elasticsearch y Solr son dos «coches» distintos con el mismo motor: servidores construidos sobre Lucene con distinta carrocería.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "0bae7b9e5b96",
+      "enunciado": "En Elasticsearch, ¿a qué concepto de una base de datos relacional equivale el mapping?",
+      "correcta": "Al esquema",
+      "distractores": [
+        "A la tabla",
+        "A la fila",
+        "A la columna",
+        "Al índice secundario"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Elasticsearch un índice equivale a una tabla, un documento a una fila, un campo a una columna y el mapping al esquema.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "0a66cfac7dba",
+      "enunciado": "¿Qué verbo HTTP se usa en la API REST de Elasticsearch para leer o buscar documentos?",
+      "correcta": "GET",
+      "distractores": [
+        "PUT",
+        "POST",
+        "DELETE",
+        "PATCH"
+      ],
+      "dificultad": "facil",
+      "explicacion": "A Elasticsearch se le habla con direcciones web y un verbo: GET para leer o buscar, PUT para crear, POST para enviar datos y DELETE para borrar.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "116be0082519",
+      "enunciado": "¿Por qué Elasticsearch nunca coloca la réplica de un shard en el mismo nodo que su primario?",
+      "correcta": "Porque si falla ese nodo se perderían a la vez el original y la copia",
+      "distractores": [
+        "Porque los nodos solo pueden guardar shards primarios",
+        "Porque así se reduce el tamaño del índice invertido",
+        "Porque las réplicas deben estar en un nodo maestro dedicado",
+        "Porque así cada consulta lee solo de las réplicas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una réplica es una fotocopia de cada shard guardada en otro nodo, nunca en el mismo: si se rompiera ese nodo se perderían los dos.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "fc17ebc89012",
+      "enunciado": "Un clúster de Elasticsearch de un solo nodo tiene un índice configurado con 1 réplica por shard. ¿Qué color de salud mostrará?",
+      "correcta": "Amarillo, porque los primarios están pero las réplicas no pueden asignarse",
+      "distractores": [
+        "Verde, porque todos los shards primarios están disponibles",
+        "Rojo, porque falta algún shard primario",
+        "Rojo, porque un nodo solo no puede alojar índices",
+        "Verde, porque la réplica se guarda en el mismo nodo"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Las réplicas nunca van en el mismo nodo que su primario, así que con un único nodo no se pueden asignar. Están todos los shards pero falta alguna copia: estado yellow (se puede buscar, pero sin copia de seguridad).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9429fb60612d",
+      "enunciado": "¿Qué servicio gestionado de AWS equivale a Elasticsearch para búsqueda instantánea?",
+      "correcta": "Amazon OpenSearch Service",
+      "distractores": [
+        "Amazon Athena",
+        "AWS Glue",
+        "Amazon Kinesis Data Streams",
+        "Amazon EMR"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En el mapa de equivalencias, la búsqueda instantánea con Elasticsearch/Solr se corresponde en AWS con Amazon OpenSearch Service; Athena se usa para SQL ad hoc sobre ficheros y Glue para ETL.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6c87853398c9",
+      "enunciado": "¿Qué papel juegan HDFS/S3 y un índice de búsqueda cuando se usan juntos en una arquitectura Big Data?",
+      "correcta": "HDFS/S3 son el almacén barato de todo y el índice el mostrador de lo que hay que encontrar al instante",
+      "distractores": [
+        "HDFS/S3 son el mostrador rápido y el índice el almacén histórico barato",
+        "El índice sustituye por completo a HDFS/S3 en el almacenamiento",
+        "HDFS/S3 indexan el texto y el índice guarda los ficheros originales",
+        "Ambos guardan exactamente los mismos datos con la misma latencia"
+      ],
+      "dificultad": "media",
+      "explicacion": "HDFS y S3 son el almacén: guardan todo, barato. El índice es el mostrador: solo lo que se necesita encontrar al instante. Se usan juntos, como se verá en la arquitectura lambda.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "6ad8040a9dacefa6ad89f27a0d884677fccdc2b93e5a156cd9b99c2609a7dd73",
+  "actualizado": "2026-12-08T14:39:35+00:00"
+}

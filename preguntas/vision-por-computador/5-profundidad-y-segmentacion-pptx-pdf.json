@@ -1,0 +1,603 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+  "preguntas": [
+    {
+      "id": "38db8d6d5510",
+      "enunciado": "¿Por qué una cámara de profundidad típica no funciona bien en exteriores?",
+      "correcta": "El infrarrojo de la luz solar es más brillante que su propia fuente infrarroja",
+      "distractores": [
+        "La luz solar satura los tres canales de color del sensor",
+        "El calor del sol desajusta la óptica de la cámara",
+        "Los objetos exteriores quedan fuera de su rango de enfoque",
+        "La humedad del aire absorbe el patrón proyectado"
+      ],
+      "dificultad": "media",
+      "explicacion": "La cámara queda cegada por el componente infrarrojo del sol, mucho más brillante que su emisor, y no puede ver el patrón infrarrojo que usa para estimar la profundidad.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "0cfbe070f942",
+      "enunciado": "¿Qué utiliza normalmente una cámara de profundidad típica para estimar la profundidad?",
+      "correcta": "Un patrón infrarrojo que proyecta sobre la escena",
+      "distractores": [
+        "La diferencia de color entre los objetos",
+        "Un pulso de ultrasonido como el de un sonar",
+        "El grado de desenfoque de su lente",
+        "Dos sensores RGB separados horizontalmente"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La cámara de profundidad usa su propia fuente de luz infrarroja para proyectar un patrón, y a partir de él estima la profundidad.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "d65976aca999",
+      "enunciado": "¿Cómo se denomina el enfoque que estima distancias usando dos cámaras normales simultáneamente?",
+      "correcta": "Visión estereoscópica",
+      "distractores": [
+        "Estructura a partir del movimiento",
+        "Triangulación por infrarrojos",
+        "Visión monocular",
+        "Segmentación por disparidad"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Usar dos cámaras a la vez y triangular desde sus perspectivas se llama visión estereoscópica.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "9eec335d1c17",
+      "enunciado": "¿Cómo se denomina el enfoque que usa una sola cámara que se mueve en el tiempo para obtener distintas perspectivas?",
+      "correcta": "Estructura a partir del movimiento (SfM)",
+      "distractores": [
+        "Visión estereoscópica",
+        "Geometría epipolar",
+        "Flujo óptico denso",
+        "Visión monocular fija"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Si se usa una cámara y se mueve para obtener diferentes perspectivas, el enfoque se denomina estructura a partir del movimiento (Structure from Motion).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "e5ac5a7226c4",
+      "enunciado": "¿En qué se basan las cámaras normales para estimar las distancias relativas a los objetos?",
+      "correcta": "En la triangulación desde diferentes perspectivas",
+      "distractores": [
+        "En el tiempo de vuelo de un pulso de luz",
+        "En el tamaño aparente de objetos conocidos",
+        "En la intensidad luminosa de cada píxel",
+        "En el patrón infrarrojo que proyectan"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con una o más cámaras normales se estiman distancias relativas por triangulación entre las perspectivas de las cámaras (o de una cámara en movimiento).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "82a5440df731",
+      "enunciado": "¿Qué dificultad adicional presenta la estructura a partir del movimiento respecto a la visión estereoscópica?",
+      "correcta": "Se complica si el sujeto fotografiado está en movimiento",
+      "distractores": [
+        "No puede funcionar con cámaras normales",
+        "Necesita proyectar un patrón infrarrojo",
+        "No admite el uso de geometría epipolar",
+        "Requiere dos cámaras perfectamente sincronizadas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En SfM las perspectivas se toman en instantes distintos; si el sujeto se mueve entre ellas, las vistas ya no corresponden a la misma escena. Las técnicas estéreo sirven, pero con problemas añadidos.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "75c18c224f30",
+      "enunciado": "¿Qué es la base de la visión estereoscópica?",
+      "correcta": "La geometría epipolar",
+      "distractores": [
+        "La transformada de Hough",
+        "La transformada de Fourier",
+        "El modelo de mezcla gaussiana",
+        "El algoritmo de Douglas-Peucker"
+      ],
+      "dificultad": "media",
+      "explicacion": "La geometría epipolar es la base de la visión estereoscópica: relaciona los puntos de dos vistas para triangular la distancia.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "44c6e3f4a27e",
+      "enunciado": "¿Cómo calcula la geometría epipolar la distancia a un objeto?",
+      "correcta": "Por la intersección de las líneas trazadas desde cada cámara hasta el mismo objeto",
+      "distractores": [
+        "Por la diferencia de tamaño del objeto entre las dos imágenes",
+        "Por la diferencia de brillo del objeto entre las dos imágenes",
+        "Por el tiempo que tarda la luz en volver desde el objeto",
+        "Por el número de píxeles que ocupa el contorno del objeto"
+      ],
+      "dificultad": "media",
+      "explicacion": "Traza líneas imaginarias desde la cámara a cada objeto en una imagen, hace lo mismo en la otra y calcula la distancia a partir de la intersección de las líneas del mismo objeto.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "12360e8d13ac",
+      "enunciado": "¿Qué entrada necesita OpenCV para calcular un mapa de disparidad?",
+      "correcta": "Dos imágenes del mismo sujeto desde puntos de vista distintos",
+      "distractores": [
+        "Una imagen y su mapa de profundidad infrarrojo",
+        "Una imagen y un rectángulo que encierre al sujeto",
+        "Dos imágenes del mismo punto de vista en instantes distintos",
+        "Una única imagen del sujeto en escala de grises"
+      ],
+      "dificultad": "media",
+      "explicacion": "Para aplicar la geometría epipolar y calcular la disparidad hacen falta dos imágenes del mismo sujeto tomadas desde diferentes puntos de vista.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "5455f922a978",
+      "enunciado": "¿Para qué sirve un mapa de disparidad en el contexto de la segmentación?",
+      "correcta": "Para separar la imagen en capas de primer plano y fondo",
+      "distractores": [
+        "Para detectar los bordes de los objetos",
+        "Para convertir la imagen al modelo HSV",
+        "Para eliminar el ruido de alta frecuencia",
+        "Para detectar líneas rectas en la escena"
+      ],
+      "dificultad": "media",
+      "explicacion": "El mapa de disparidad indica qué está más cerca o más lejos, lo que permite segmentar la imagen en varias capas de primer plano y fondo.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "8760d3240714",
+      "enunciado": "¿Qué condición debe cumplir el parámetro numDisparities de StereoSGBM?",
+      "correcta": "Ser mayor que cero y divisible por 16",
+      "distractores": [
+        "Ser impar y mayor o igual que 1",
+        "Estar normalmente entre 3 y 11",
+        "Ser siempre mayor que el parámetro P2",
+        "Estar normalmente entre 5 y 15"
+      ],
+      "dificultad": "facil",
+      "explicacion": "numDisparities es la disparidad máxima menos la mínima; siempre es mayor que cero y debe ser divisible por 16 (en el ejemplo, 16*6).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "59c2520fe8f3",
+      "enunciado": "¿Qué condición debe cumplir el parámetro blockSize de StereoSGBM?",
+      "correcta": "Ser impar y ≥ 1, normalmente entre 3 y 11",
+      "distractores": [
+        "Ser múltiplo de 16 y mayor que cero",
+        "Ser par y mayor o igual que 2",
+        "Estar normalmente entre 50 y 200",
+        "Estar normalmente entre 5 y 15"
+      ],
+      "dificultad": "media",
+      "explicacion": "blockSize es el tamaño del bloque de coincidencia: debe ser impar y ≥ 1, y normalmente está entre 3 y 11. Divisible por 16 es numDisparities.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "a572db3a43bf",
+      "enunciado": "Un alumno configura StereoSGBM con P1 = 800 y P2 = 200. ¿Qué está mal?",
+      "correcta": "El algoritmo requiere que P2 sea mayor que P1",
+      "distractores": [
+        "P1 debe ser un múltiplo de 16",
+        "P2 debe valer 0 en imágenes en gris",
+        "P1 y P2 deben tener el mismo valor",
+        "P1 debe ser un número impar"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "P1 penaliza cambios de disparidad de ±1 y P2 cambios mayores; el algoritmo exige P2 > P1. Los valores recomendados (8 y 32 · canales · blockSize²) ya cumplen esa relación.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "4c367ae90d31",
+      "enunciado": "¿Qué penaliza el parámetro P2 de StereoSGBM?",
+      "correcta": "Los cambios de disparidad de más de 1 entre píxeles vecinos",
+      "distractores": [
+        "Los cambios de disparidad de ±1 entre píxeles vecinos",
+        "Las diferencias en la verificación izquierda-derecha",
+        "Las motas de ruido de las regiones de disparidad",
+        "Los valores de la derivada x fuera de preFilterCap"
+      ],
+      "dificultad": "media",
+      "explicacion": "P1 penaliza cambios de disparidad de ±1 entre vecinos y P2 cambios de más de 1. Cuanto mayores son, más suave es la disparidad.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "303728d9b4a5",
+      "enunciado": "Con blockSize = 5 sobre una imagen en escala de grises, ¿cuánto valen P1 y P2 usando las fórmulas 8·canales·blockSize² y 32·canales·blockSize²?",
+      "correcta": "P1 = 200 y P2 = 800",
+      "distractores": [
+        "P1 = 600 y P2 = 2400",
+        "P1 = 40 y P2 = 160",
+        "P1 = 200 y P2 = 400",
+        "P1 = 25 y P2 = 100"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La imagen en gris tiene 1 canal: P1 = 8·1·25 = 200 y P2 = 32·1·25 = 800. Con 3 canales saldrían 600 y 2400.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "b1566abf2e32",
+      "enunciado": "¿Qué efecto tiene poner speckleWindowSize = 0 en StereoSGBM?",
+      "correcta": "Deshabilita el filtrado de manchas de ruido",
+      "distractores": [
+        "Deshabilita la verificación izquierda-derecha",
+        "Usa todo el rango posible de disparidades",
+        "Activa el modo de dos pasos MODE_HH",
+        "Fija la disparidad mínima en cero"
+      ],
+      "dificultad": "media",
+      "explicacion": "speckleWindowSize es el tamaño máximo de las regiones suaves consideradas motas de ruido; 0 deshabilita ese filtrado. Lo normal es un valor entre 50 y 200.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "2ffbf296be37",
+      "enunciado": "¿Cómo se deshabilita en StereoSGBM la verificación de disparidad izquierda-derecha?",
+      "correcta": "Dando a disp12MaxDiff un valor no positivo",
+      "distractores": [
+        "Dando a speckleWindowSize el valor 0",
+        "Dando a uniquenessRatio el valor 0",
+        "Dando a minDisparity un valor negativo",
+        "Dando a mode el valor MODE_HH"
+      ],
+      "dificultad": "media",
+      "explicacion": "disp12MaxDiff es la diferencia máxima permitida en la verificación izquierda-derecha; un valor no positivo la deshabilita.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "8261da44fa42",
+      "enunciado": "¿Para qué se aplica cv2.normalize(disparity, None, 0, 255, cv2.NORM_MINMAX) al mapa de disparidad del ejemplo?",
+      "correcta": "Para llevarlo al rango 0-255 y poder guardarlo y verlo como imagen de 8 bits",
+      "distractores": [
+        "Para eliminar los píxeles con disparidad menor que la mínima",
+        "Para convertir el mapa de disparidad a coordenadas 3D",
+        "Para suavizar el mapa con un filtro gaussiano",
+        "Para invertir el mapa y que lo cercano salga oscuro"
+      ],
+      "dificultad": "media",
+      "explicacion": "La disparidad está en coma flotante con un rango arbitrario; normalize con NORM_MINMAX la reescala entre 0 y 255 y astype(np.uint8) la convierte en imagen mostrable.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "7b5f658c0ba1",
+      "enunciado": "¿Qué rango de valores de uniquenessRatio suele ser suficientemente bueno en StereoSGBM?",
+      "correcta": "Entre 5 y 15",
+      "distractores": [
+        "Entre 3 y 11",
+        "Entre 50 y 200",
+        "Entre 1 y 2",
+        "Entre 0 y 1"
+      ],
+      "dificultad": "facil",
+      "explicacion": "uniquenessRatio es el margen en porcentaje con el que el mejor valor de coste debe ganar al segundo; normalmente basta con un valor entre 5 y 15.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "f1497ec099f2",
+      "enunciado": "¿Qué función de OpenCV crea el objeto que calcula el mapa de disparidad en el ejemplo?",
+      "correcta": "cv2.StereoSGBM_create",
+      "distractores": [
+        "cv2.StereoMap_create",
+        "cv2.Disparity_create",
+        "cv2.EpipolarMatcher_create",
+        "cv2.StereoGrabCut_create"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Se crea con cv2.StereoSGBM_create(...) y después se llama a stereo.compute(left_image, right_image).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "6152477541ff",
+      "enunciado": "¿Para qué es GrabCut una herramienta especialmente adecuada?",
+      "correcta": "Para segmentar el primer plano y el fondo",
+      "distractores": [
+        "Para recopilar información 3D de imágenes 2D",
+        "Para detectar líneas rectas en la imagen",
+        "Para calcular un mapa de disparidad estéreo",
+        "Para obtener la envolvente convexa de un objeto"
+      ],
+      "dificultad": "facil",
+      "explicacion": "StereoSGBM se dedica sobre todo a obtener información tridimensional, mientras que GrabCut es una herramienta perfecta para la segmentación primer plano/fondo.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "0c1990f70f1b",
+      "enunciado": "¿Qué es lo primero que se define al aplicar el algoritmo GrabCut?",
+      "correcta": "Un rectángulo que incluye al sujeto o sujetos",
+      "distractores": [
+        "Un mapa de disparidad de la escena",
+        "Un umbral de intensidad para binarizar",
+        "Un kernel de convolución para suavizar",
+        "Un modelo gaussiano ya entrenado"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El primer paso de GrabCut es definir un rectángulo que contenga al sujeto; lo que queda fuera se toma como fondo.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "d10f165dee4b",
+      "enunciado": "En GrabCut, ¿cómo se trata el área que queda fuera del rectángulo inicial?",
+      "correcta": "Se define automáticamente como fondo",
+      "distractores": [
+        "Se define como probable primer plano",
+        "Se deja sin clasificar hasta el final",
+        "Se define como primer plano obvio",
+        "Se descarta y no se usa como referencia"
+      ],
+      "dificultad": "media",
+      "explicacion": "Lo de fuera del rectángulo es fondo automáticamente, y sus datos sirven de referencia para distinguir fondo y primer plano dentro del rectángulo.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "4f22daea98cf",
+      "enunciado": "¿Qué papel tiene el modelo de mezcla gaussiana (GMM) en GrabCut?",
+      "correcta": "Modela primer plano y fondo y etiqueta los píxeles no definidos como probables",
+      "distractores": [
+        "Suaviza la imagen antes de definir el rectángulo inicial",
+        "Calcula la disparidad entre dos vistas del sujeto",
+        "Corta los bordes entre los nodos de distinto terminal",
+        "Detecta los bordes del sujeto para ajustar el rectángulo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un GMM modela el primer plano y el fondo, y etiqueta los píxeles no definidos como probable fondo o probable primer plano.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "8e5506d99d79",
+      "enunciado": "¿En función de qué se asigna a cada borde virtual entre píxeles su probabilidad de primer plano o fondo en GrabCut?",
+      "correcta": "De la similitud de color con los píxeles que lo rodean",
+      "distractores": [
+        "De la disparidad estéreo de cada píxel",
+        "De la distancia al centro del rectángulo",
+        "Del gradiente calculado con Canny",
+        "Del número de iteraciones realizadas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada píxel se conecta a sus vecinos mediante bordes virtuales, y cada borde recibe una probabilidad según la similitud de color con los píxeles circundantes.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "2edf4e9c0f1e",
+      "enunciado": "¿Cómo divide finalmente GrabCut la imagen en dos partes?",
+      "correcta": "Cortando los bordes entre nodos conectados a terminales distintos",
+      "distractores": [
+        "Umbralizando la imagen con dos valores de intensidad",
+        "Agrupando los píxeles según su disparidad estéreo",
+        "Aproximando el contorno del sujeto con un polígono",
+        "Eliminando todos los píxeles de dentro del rectángulo"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Una vez cada nodo está conectado al terminal de fondo o de primer plano, se cortan los bordes entre nodos de terminales distintos (de ahí «GrabCut») y la imagen queda en dos partes.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "0c7c0f2213ab",
+      "enunciado": "¿Qué nombres reciben los dos terminales del grafo de GrabCut?",
+      "correcta": "Fuente para el fondo y sumidero para el primer plano",
+      "distractores": [
+        "Fuente para el primer plano y sumidero para el fondo",
+        "Raíz para el fondo y hoja para el primer plano",
+        "Origen para el primer plano y destino para el fondo",
+        "Entrada para el fondo y salida para el primer plano"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los dos terminales son el fondo y el primer plano, también llamados fuente y sumidero respectivamente.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "6e101771cdd0",
+      "enunciado": "¿Cómo se crean bgdModel y fgdModel antes de llamar a cv2.grabCut en el ejemplo?",
+      "correcta": "Como arrays de ceros de forma (1, 65) y tipo float64",
+      "distractores": [
+        "Como arrays de ceros de forma (1, 65) y tipo uint8",
+        "Como arrays de ceros de forma (65, 65) y tipo float64",
+        "Como arrays de ceros con la forma de la imagen",
+        "Como arrays de unos de forma (1, 65) y tipo float64"
+      ],
+      "dificultad": "media",
+      "explicacion": "bgdModel = np.zeros((1, 65), np.float64) y fgdModel igual: modelos de fondo y primer plano con relleno cero.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "a894d681f6c8",
+      "enunciado": "En cv2.grabCut(img, mask, rect, bgdModel, fgdModel, 5, cv2.GC_INIT_WITH_RECT), ¿qué indica el valor 5?",
+      "correcta": "El número de iteraciones",
+      "distractores": [
+        "El número de clases",
+        "El tamaño del kernel",
+        "El margen del rectángulo",
+        "El número de gaussianas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El 5 es el número de iteraciones que el algoritmo ejecuta sobre la imagen.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "0d9c90361325",
+      "enunciado": "¿Qué ocurre si se aumenta mucho el número de iteraciones de GrabCut?",
+      "correcta": "Llega un punto en que la clasificación converge y ya no mejora",
+      "distractores": [
+        "La segmentación mejora sin límite con cada iteración",
+        "El algoritmo termina marcando todo como fondo",
+        "La máscara pasa a tomar valores entre 0 y 255",
+        "El algoritmo deja de usar el rectángulo inicial"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Se puede aumentar, pero en algún momento las clasificaciones de píxeles convergen y se estarían añadiendo iteraciones sin ninguna mejora en el resultado.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "954dd61f90f9",
+      "enunciado": "¿Qué significa el valor 3 (cv2.GC_PR_FGD) en la máscara que devuelve GrabCut?",
+      "correcta": "Píxel probable de primer plano",
+      "distractores": [
+        "Píxel obvio de fondo",
+        "Píxel obvio de primer plano",
+        "Píxel probable de fondo",
+        "Píxel sin clasificar"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La máscara toma valores 0 (fondo obvio), 1 (primer plano obvio), 2 (fondo probable) y 3 (primer plano probable).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "eb8f29a597c5",
+      "enunciado": "Tras GrabCut se calcula mask2 = np.where((mask==2) | (mask==0), 0, 1). ¿Qué valores de la máscara original pasan a valer 1?",
+      "correcta": "El 1 y el 3, primer plano obvio y probable",
+      "distractores": [
+        "El 0 y el 2, fondo obvio y probable",
+        "Solo el 1, primer plano obvio",
+        "Solo el 3, primer plano probable",
+        "El 2 y el 3, fondo y primer plano probables"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "np.where pone 0 donde la máscara vale 0 o 2 (fondo) y 1 en el resto, es decir, en 1 y 3 (primer plano obvio y probable).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "e629ec1ed96f",
+      "enunciado": "¿Qué efecto tiene img = img * mask2[:, :, np.newaxis] tras aplicar GrabCut?",
+      "correcta": "Pone el fondo en negro y deja el primer plano sin cambios",
+      "distractores": [
+        "Pone el primer plano en negro y deja el fondo sin cambios",
+        "Convierte toda la imagen a escala de grises",
+        "Recorta la imagen al rectángulo inicial",
+        "Invierte los colores de los píxeles de fondo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Multiplicar por 0 deja el fondo negro y multiplicar por 1 conserva el primer plano. np.newaxis añade el eje de canal para aplicar la máscara a B, G y R.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "d946df4c5f03",
+      "enunciado": "En el ejemplo de GrabCut, ¿por qué se convierten las imágenes con cv2.COLOR_BGR2RGB antes de mostrarlas con matplotlib?",
+      "correcta": "Porque OpenCV guarda los canales en orden BGR y matplotlib espera RGB",
+      "distractores": [
+        "Porque matplotlib solo muestra imágenes en escala de grises",
+        "Porque GrabCut devuelve la imagen en el modelo HSV",
+        "Porque la máscara de GrabCut tiene un solo canal",
+        "Porque matplotlib no admite imágenes de 8 bits"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "OpenCV trabaja en BGR; si se mostrara directamente con matplotlib, que interpreta RGB, el rojo y el azul aparecerían intercambiados (el cielo saldría naranja).",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "b896289c4d5e",
+      "enunciado": "Tras aplicar GrabCut al ángel queda un triángulo de fondo bajo su brazo. ¿Cómo se puede refinar el resultado?",
+      "correcta": "Marcando manualmente más regiones de fondo y aplicando más iteraciones",
+      "distractores": [
+        "Ampliando el rectángulo inicial hasta toda la imagen",
+        "Aplicando el filtro Canny antes de llamar a GrabCut",
+        "Reduciendo los modelos bgdModel y fgdModel a (1, 5)",
+        "Convirtiendo la imagen a escala de grises antes"
+      ],
+      "dificultad": "media",
+      "explicacion": "El resultado de GrabCut se puede refinar seleccionando manualmente más regiones de fondo y aplicando más iteraciones.",
+      "fuente": {
+        "fichero": "5-Profundidad y Segmentación.pptx.pdf",
+        "pagina": 23
+      }
+    }
+  ],
+  "hash": "97d68d19304be2cd09d15baf4f5fffd4bca411090fb5ced5ecc56f09b43b3f8d",
+  "actualizado": "2026-12-07T17:53:47+00:00"
+}

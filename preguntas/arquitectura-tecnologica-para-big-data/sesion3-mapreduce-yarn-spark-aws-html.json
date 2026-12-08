@@ -1,0 +1,569 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+  "preguntas": [
+    {
+      "id": "5193c846d9bc",
+      "enunciado": "¿Qué es la latencia de un sistema de procesamiento?",
+      "correcta": "El tiempo que se tarda en obtener la respuesta desde que se pide",
+      "distractores": [
+        "La cantidad de datos procesados por segundo",
+        "El número de máquinas que forman el clúster",
+        "La memoria que consume cada tarea",
+        "El número de tareas en que se divide un trabajo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La latencia es lo que se tarda en tener la respuesta desde que se pide: si pides una pizza a las 21:00 y llega a las 21:40, la latencia es de 40 minutos.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "544be8140e7d",
+      "enunciado": "En procesamiento distribuido, ¿qué relación hay entre un trabajo (job) y una tarea (task)?",
+      "correcta": "Un trabajo es la petición completa y se trocea en muchas tareas que se reparten",
+      "distractores": [
+        "Una tarea es la petición completa y se trocea en muchos trabajos",
+        "Un trabajo se ejecuta en una sola máquina y una tarea en todas",
+        "Una tarea agrupa varios trabajos que comparten datos",
+        "Un trabajo y una tarea son lo mismo con distinto nombre"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un trabajo es lo que se pide entero (pintar la casa) y se trocea en muchas tareas pequeñas (pintar la cocina, el salón…) que se reparten entre las máquinas.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "34421bf3b3fd",
+      "enunciado": "¿Qué inconveniente tiene escalar con una única súper-máquina multiprocesador frente a un clúster de máquinas corrientes?",
+      "correcta": "Es carísima y tiene un techo: no se puede crecer indefinidamente",
+      "distractores": [
+        "No puede leer datos de un sistema de ficheros distribuido",
+        "Necesita más coordinación entre máquinas que un clúster",
+        "No permite ejecutar programas en paralelo",
+        "Pierde los datos si falla un disco cualquiera"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una súper-máquina funciona, pero es carísima y tiene un techo. Un clúster de máquinas corrientes que cooperan (computación distribuida) permite crecer añadiendo más máquinas.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6bc8c6e1b4c1",
+      "enunciado": "Al añadir máquinas a un trabajo distribuido, ¿por qué llega un punto en que deja de compensar?",
+      "correcta": "Porque cada máquina extra añade coordinación: repartir, juntar y comunicarse",
+      "distractores": [
+        "Porque los datos dejan de caber en el disco de cada máquina",
+        "Porque HDFS limita el número de máquinas a la replicación",
+        "Porque el reduce solo puede ejecutarse en una máquina",
+        "Porque las funciones puras no pueden repetirse en varias máquinas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Más máquinas reparten la lectura, pero cada máquina extra añade coordinación (repartir, juntar, comunicarse). Repartir no sale gratis, así que hay un punto en el que añadir máquinas deja de compensar.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b0f235b56c57",
+      "enunciado": "En un modelo de programación como MapReduce, ¿qué parte escribe el programador?",
+      "correcta": "Qué hacer con cada dato y cómo juntar los resultados",
+      "distractores": [
+        "Cómo se comunican las máquinas entre sí",
+        "Cómo se reparten las tareas entre los nodos",
+        "Cómo se recupera el trabajo si falla un nodo",
+        "Cómo se agrupan los resultados intermedios por clave"
+      ],
+      "dificultad": "media",
+      "explicacion": "El programador solo escribe la parte que le interesa (map: qué hacer con cada dato; reduce: cómo juntar los resultados) y el framework se encarga de partir los datos, programar tareas, agrupar por clave, gestionar fallos y comunicaciones.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "e75030b72dbd",
+      "enunciado": "¿Qué caracteriza a una función pura?",
+      "correcta": "Su resultado depende solo de sus argumentos y no tiene efectos secundarios",
+      "distractores": [
+        "Recibe otras funciones como argumento",
+        "Modifica variables globales compartidas con otras partes",
+        "Escribe el resultado en un fichero mientras calcula",
+        "Devuelve un resultado distinto en cada llamada"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una función pura depende solo de lo que se le da y no cambia nada fuera de ella: no usa variables globales ni habla con el exterior. Recibir otras funciones es propio de las funciones de orden superior.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "bb6134ef36b8",
+      "enunciado": "¿Por qué la programación funcional facilita repartir el trabajo entre máquinas?",
+      "correcta": "Porque funciones sin estado compartido pueden ejecutarse en cualquier máquina y orden sin pisarse",
+      "distractores": [
+        "Porque las funciones se compilan directamente para cada máquina",
+        "Porque obliga a guardar los resultados intermedios en disco",
+        "Porque cada función se ejecuta siempre en el nodo maestro",
+        "Porque evita tener que dividir los datos en bloques"
+      ],
+      "dificultad": "media",
+      "explicacion": "Si cada función solo depende de sus datos y no toca nada compartido, se puede ejecutar en cualquier máquina y en cualquier orden sin miedo a pisarse, lo que hace el reparto predecible y seguro.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "19de99f13fc3",
+      "enunciado": "¿Qué son las funciones de orden superior como map, filter o reduce?",
+      "correcta": "Funciones que reciben otras funciones como argumento",
+      "distractores": [
+        "Funciones que solo pueden ejecutarse en el nodo maestro",
+        "Funciones que modifican variables globales del programa",
+        "Funciones que se ejecutan antes que las demás",
+        "Funciones que devuelven siempre una lista vacía"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las funciones de orden superior reciben otras funciones: map, filter y reduce son de este tipo, y se les dice qué hacer con cada dato, por ejemplo map(doble, numeros).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1ec0b8b51578",
+      "enunciado": "¿Cuál es el resultado de aplicar filter con la condición «es par» a la lista [1, 2, 3, 4]?",
+      "correcta": "[2, 4]",
+      "distractores": [
+        "[1, 3]",
+        "[2, 4, 6, 8]",
+        "6",
+        "[False, True, False, True]"
+      ],
+      "dificultad": "facil",
+      "explicacion": "filter se queda solo con los elementos que cumplen la condición: filter(es_par, [1,2,3,4]) → [2,4]. map aplicaría una función a cada elemento y reduce los combinaría en un único valor.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "19522cfdd263",
+      "enunciado": "¿Por qué la resta NO puede usarse como operación de un reduce repartido entre varias máquinas?",
+      "correcta": "Porque no es asociativa ni conmutativa y el resultado depende de cómo se agrupe",
+      "distractores": [
+        "Porque produce números negativos que el reduce no admite",
+        "Porque necesita leer variables globales compartidas",
+        "Porque solo funciona con listas de longitud par",
+        "Porque obliga a ejecutar el map dos veces"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Para repartir un reduce, la operación debe dar lo mismo la agrupes como la agrupes (asociativa) y en el orden que sea (conmutativa). Sumar, multiplicar, máximo y mínimo cumplen; restar y dividir, no.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a268ea3cda55",
+      "enunciado": "En MapReduce, ¿qué recibe la función reduce?",
+      "correcta": "Una clave con todos sus valores intermedios agrupados",
+      "distractores": [
+        "Una línea del fichero de entrada con su número de línea",
+        "Un bloque completo de HDFS sin procesar",
+        "Una única pareja clave-valor intermedia",
+        "La salida final de todos los reducers"
+      ],
+      "dificultad": "media",
+      "explicacion": "Map recibe parejas clave-valor de entrada y produce parejas intermedias; reduce recibe una clave con todos sus valores intermedios juntos, como (Bear, [1, 1]), y produce las parejas finales, como (Bear, 2).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "31ef647be185",
+      "enunciado": "¿En qué fase de MapReduce viajan las parejas por la red para que todas las de la misma clave lleguen al mismo reducer?",
+      "correcta": "Shuffling",
+      "distractores": [
+        "Splitting",
+        "Mapping",
+        "Reducing",
+        "Combining"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MapReduce tiene cuatro fases: splitting (partir la entrada), mapping (generar parejas), shuffling (las parejas viajan para que las de la misma clave acaben juntas y ordenadas en un reducer) y reducing (combinar los valores).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "c10f28ea9d9f",
+      "enunciado": "En el WordCount sobre el texto «Dear Bear River Car Car River Deer Car Bear», ¿qué pareja final produce el reducer para la palabra Car?",
+      "correcta": "(Car, 3)",
+      "distractores": [
+        "(Car, 2)",
+        "(Car, [1, 1, 1])",
+        "(Car, 1)",
+        "(Car, 9)"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los mappers emiten (Car, 1) cada vez que aparece la palabra; tras el shuffle el reducer recibe Car → [1, 1, 1] y suma los valores, produciendo (Car, 3).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b591b6cb6ad9",
+      "enunciado": "¿Cuál es el objetivo principal de un combiner en MapReduce?",
+      "correcta": "Reducir los datos que viajan por la red en el shuffle",
+      "distractores": [
+        "Repartir los bloques de entrada entre los mappers",
+        "Ordenar la salida final de los reducers",
+        "Repetir las tareas de los nodos que fallan",
+        "Asignar memoria y CPU a cada tarea"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El combiner es un mini-reducer que se ejecuta en la máquina del mapper antes del shuffle: si un mapper produjo (Car,1) dos veces, las junta en (Car,2), de modo que viaja una pareja en vez de dos.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1baf4e33abe0",
+      "enunciado": "Un trabajo MapReduce calcula la media de precios por tienda. ¿Puede usarse el propio reducer que calcula la media como combiner?",
+      "correcta": "NO, porque la media no es asociativa: la media de medias parciales puede ser incorrecta",
+      "distractores": [
+        "Sí, porque cualquier reducer puede usarse como combiner",
+        "Sí, porque el combiner se ejecuta después del reduce",
+        "NO, porque el combiner solo admite claves numéricas",
+        "Sí, porque la media es conmutativa y eso basta"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El combiner solo se puede usar si la operación es asociativa y conmutativa: sumar sí, hacer una media directamente no. En WordCount se usa el propio reducer como combiner porque sumar cumple ambas propiedades.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "319a625eef75",
+      "enunciado": "¿Qué es la localidad de datos en MapReduce?",
+      "correcta": "Lanzar cada map en la misma máquina donde está su bloque, o muy cerca",
+      "distractores": [
+        "Guardar los resultados finales en el disco local del maestro",
+        "Copiar todos los bloques al nodo que ejecuta el reduce",
+        "Mantener los datos intermedios en memoria entre trabajos",
+        "Replicar cada bloque en el mismo rack que el cliente"
+      ],
+      "dificultad": "media",
+      "explicacion": "El planificador intenta lanzar cada map en la máquina donde está su bloque: mover un programa de unos KB es mucho más barato que mover 128 MB de datos. Es llevar el cálculo a los datos.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "c54d775cb9cd",
+      "enunciado": "¿Dónde guarda MapReduce la salida intermedia de cada map hasta que la recogen los reducers?",
+      "correcta": "En el disco local de la máquina que ejecutó el map",
+      "distractores": [
+        "En HDFS, replicada en tres DataNodes",
+        "En la memoria RAM del ResourceManager",
+        "En el disco del NameNode",
+        "En un topic de Kafka del clúster"
+      ],
+      "dificultad": "media",
+      "explicacion": "Lo que produce cada map se guarda en el disco local de su máquina, no en HDFS, hasta que los reducers lo recogen; si un reducer falla, puede volver a pedirlo sin repetir el map. La entrada y la salida final sí están en HDFS.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "891e738ae255",
+      "enunciado": "Durante un trabajo MapReduce se rompe una máquina que ejecutaba tareas map. ¿Qué hace el sistema y por qué el resultado sigue siendo correcto?",
+      "correcta": "Relanza sus tareas en otra máquina con réplica de los bloques; al ser funciones puras, dan el mismo resultado",
+      "distractores": [
+        "Cancela el trabajo completo y pide al usuario que lo relance",
+        "Recupera la salida de los maps desde HDFS, donde estaba replicada",
+        "Continúa con los datos disponibles e ignora los bloques perdidos",
+        "Espera a que la máquina se repare para continuar el trabajo"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El maestro deja de recibir señales de la máquina y vuelve a lanzar sus tareas en otra que tenga una réplica de los mismos bloques. Como las funciones son puras, repetirlas da el mismo resultado.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3b0d2c45f9ad",
+      "enunciado": "En el WordCount de Hadoop en Java, ¿con qué frecuencia invoca Hadoop el método reduce?",
+      "correcta": "Una vez por cada palabra distinta, con todos sus valores juntos",
+      "distractores": [
+        "Una vez por cada línea del fichero de entrada",
+        "Una vez por cada pareja (palabra, 1) emitida",
+        "Una vez por cada bloque de HDFS procesado",
+        "Una única vez al final con todas las palabras"
+      ],
+      "dificultad": "media",
+      "explicacion": "Hadoop llama a map una vez por cada línea y a reduce una vez por cada palabra distinta, con todos sus unos juntos, por ejemplo (Car, [1,1,1]).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7de46120a949",
+      "enunciado": "¿Por qué el WordCount de Hadoop puede usar la clase IntSumReducer también como combiner?",
+      "correcta": "Porque sumar es una operación asociativa y conmutativa",
+      "distractores": [
+        "Porque el combiner y el reducer reciben siempre los mismos datos",
+        "Porque Hadoop exige que el combiner sea el propio reducer",
+        "Porque el reducer se ejecuta en la máquina del NameNode",
+        "Porque las palabras ya llegan ordenadas al mapper"
+      ],
+      "dificultad": "media",
+      "explicacion": "job.setCombinerClass(IntSumReducer.class) reutiliza el reducer como combiner, lo que es posible porque sumar es asociativo y conmutativo: sumar sumas parciales da el mismo total.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3b34b6e72bdb",
+      "enunciado": "¿Qué diferencia hay entre el reducer de Hadoop en Java y uno escrito en Python con Hadoop Streaming?",
+      "correcta": "En Java los valores llegan ya agrupados por clave; en Python llegan ordenados y hay que agruparlos",
+      "distractores": [
+        "En Java los valores llegan desordenados; en Python llegan agrupados",
+        "En Python no existe fase de shuffle entre map y reduce",
+        "En Java el reducer se ejecuta antes que el mapper",
+        "En Python el reducer debe leer directamente desde HDFS"
+      ],
+      "dificultad": "media",
+      "explicacion": "Hadoop en Java entrega al reduce los valores ya agrupados por clave; con Hadoop Streaming en Python las líneas llegan ordenadas por clave y es el propio reducer quien debe agruparlas.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f3264216a19c",
+      "enunciado": "¿Qué significan las siglas YARN?",
+      "correcta": "Yet Another Resource Negotiator",
+      "distractores": [
+        "Yet Another Replication Node",
+        "Yielding Application Resource Network",
+        "Yet Another Reduce Notation",
+        "Yarn Application Runtime Negotiator"
+      ],
+      "dificultad": "facil",
+      "explicacion": "YARN significa Yet Another Resource Negotiator («otro negociador de recursos más») y decide qué trabajo usa qué máquina y con cuánta memoria y CPU.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "28ea18c6f958",
+      "enunciado": "En YARN, ¿qué componente es la autoridad central que concede los recursos del clúster?",
+      "correcta": "El ResourceManager",
+      "distractores": [
+        "El NodeManager",
+        "El ApplicationMaster",
+        "El contenedor",
+        "El NameNode"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El ResourceManager (uno por clúster) recibe las peticiones de recursos y las concede según disponibilidad y reglas. Los NodeManagers están en cada máquina trabajadora y el ApplicationMaster coordina un trabajo concreto.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1f24d5eb714f",
+      "enunciado": "¿Qué función cumple el NodeManager en YARN?",
+      "correcta": "Lanza y supervisa contenedores en su máquina e informa de su consumo al ResourceManager",
+      "distractores": [
+        "Decide a qué aplicación le toca cada recurso del clúster",
+        "Pide contenedores y reparte las tareas de un trabajo",
+        "Acepta los trabajos enviados y los reinicia si fallan",
+        "Guarda los bloques de datos de HDFS en su máquina"
+      ],
+      "dificultad": "media",
+      "explicacion": "El NodeManager, instalado en cada nodo trabajador, lanza y supervisa los trabajos en su máquina, mide lo que gasta cada uno (CPU, memoria, disco, red) e informa al ResourceManager.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "313f5f10cb3d",
+      "enunciado": "En YARN, ¿qué componente se crea uno por trabajo y pide al ResourceManager los contenedores que necesita?",
+      "correcta": "El ApplicationMaster",
+      "distractores": [
+        "El ApplicationsManager",
+        "El Scheduler",
+        "El NodeManager",
+        "El ResourceManager"
+      ],
+      "dificultad": "media",
+      "explicacion": "El ApplicationMaster es el primer contenedor de cada trabajo: pide al ResourceManager los contenedores que necesita, reparte las tareas map y reduce entre ellos y vigila que terminen. El ApplicationsManager, parte del ResourceManager, acepta trabajos y los reinicia si fallan.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "0a0dd99ba511",
+      "enunciado": "En YARN, ¿qué es un contenedor?",
+      "correcta": "Una porción reservada de una máquina con cierta memoria y núcleos",
+      "distractores": [
+        "Una imagen Docker con Hadoop preinstalado",
+        "Un bloque de HDFS asignado a una tarea",
+        "Una cola de trabajos pendientes del Scheduler",
+        "Un grupo de máquinas dedicado a un departamento"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un contenedor de YARN es un trozo reservado de una máquina (tanta memoria y tantos núcleos) donde se ejecuta cada tarea map o reduce. No debe confundirse con los contenedores Docker.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "fafe61832abe",
+      "enunciado": "Una empresa quiere que cada departamento tenga garantizada una cuota fija de recursos del clúster YARN. ¿Qué planificador encaja mejor?",
+      "correcta": "CapacityScheduler",
+      "distractores": [
+        "FairScheduler",
+        "ApplicationsManager",
+        "NodeManager",
+        "ApplicationMaster"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El Scheduler del ResourceManager decide a quién le toca cada recurso: el CapacityScheduler asigna a cada departamento su cuota, mientras que el FairScheduler busca un reparto justo entre todos.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "96bcebc94c82",
+      "enunciado": "¿Qué ventaja aporta que YARN no esté limitado a MapReduce?",
+      "correcta": "Que Spark, Flink o Hive pueden compartir el mismo clúster pidiendo contenedores",
+      "distractores": [
+        "Que MapReduce deja de necesitar HDFS para leer los datos",
+        "Que cada aplicación necesita su propio clúster aislado",
+        "Que los trabajos ya no necesitan memoria ni CPU",
+        "Que los contenedores pueden ejecutarse sin NodeManager"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cualquier programa que sepa pedir contenedores puede usar el clúster YARN: Spark, Flink, Hive… Así una empresa tiene un único clúster compartido por todos sus trabajos.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5e0730be831b",
+      "enunciado": "¿Por qué Hadoop MapReduce es lento en algoritmos iterativos como los de aprendizaje automático?",
+      "correcta": "Porque cada vuelta es un trabajo nuevo que vuelve a leer y escribir todo en disco",
+      "distractores": [
+        "Porque no puede ejecutar más de un map por máquina",
+        "Porque solo admite datos que lleguen en streaming",
+        "Porque no permite encadenar la salida de un trabajo con otro",
+        "Porque guarda los resultados intermedios en memoria y se agota"
+      ],
+      "dificultad": "media",
+      "explicacion": "Muchos algoritmos repiten los mismos pasos usando la salida de una vuelta como entrada de la siguiente. En MapReduce cada vuelta es un trabajo nuevo que lee y escribe todo del disco, mucho más lento que la memoria.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "57410c9f86e9",
+      "enunciado": "¿Qué herramientas nacieron para suavizar la dificultad de programar MapReduce a mano en Java?",
+      "correcta": "Apache Pig y Apache Hive",
+      "distractores": [
+        "Apache Kafka y Apache Flume",
+        "Apache NiFi y Apache Solr",
+        "Apache Lucene y Elasticsearch",
+        "Apache ZooKeeper y Apache HBase"
+      ],
+      "dificultad": "media",
+      "explicacion": "MapReduce no tiene modo interactivo y obliga a programar cada operación en Java. Para suavizarlo nacieron Apache Pig (un lenguaje de guiones) y Apache Hive (SQL que se convierte en MapReduce).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "40da6619e778",
+      "enunciado": "¿Qué ventaja tiene un sistema de workflow basado en un DAG, como Spark, frente a encadenar trabajos MapReduce?",
+      "correcta": "Encadena muchos pasos y mantiene los datos intermedios en memoria en los mismos nodos",
+      "distractores": [
+        "Obliga a que cada paso escriba su resultado en HDFS",
+        "Limita cada proceso a exactamente un map y un reduce",
+        "Permite que las flechas del grafo vuelvan a pasos anteriores",
+        "Elimina la necesidad de un controlador maestro"
+      ],
+      "dificultad": "media",
+      "explicacion": "MapReduce tiene siempre la forma Map → Reduce y para más pasos encadena trabajos con disco entre ellos. Un sistema de workflow encadena funciones en un grafo acíclico dirigido y los pasos siguientes pueden ejecutarse en los mismos nodos con los datos aún en memoria.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "389957ee251d",
+      "enunciado": "Un equipo tiene un clúster Hadoop con HDFS y YARN y quiere adoptar Spark. ¿Qué implica según las características de Spark?",
+      "correcta": "Puede ejecutar Spark sobre YARN y leer y escribir en el mismo HDFS",
+      "distractores": [
+        "Debe migrar todos los datos de HDFS a un almacén propio de Spark",
+        "Debe montar un clúster separado porque Spark no usa YARN",
+        "Debe reescribir los datos en formato propio antes de procesarlos",
+        "Solo podrá usar Spark para streaming, no para batch"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Spark es compatible con el ecosistema Hadoop: lee y escribe en HDFS (y en S3) y puede ejecutarse sobre YARN, en el mismo clúster. Además procesa tanto batch como streaming.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1bf590f4ac41",
+      "enunciado": "¿Qué servicio de AWS permite ejecutar trabajos Spark puntuales pagando solo mientras corren, sin gestionar máquinas?",
+      "correcta": "EMR Serverless",
+      "distractores": [
+        "Amazon EC2",
+        "Amazon S3",
+        "Amazon Kinesis Data Streams",
+        "Amazon OpenSearch Service"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Para ejecutar Spark sin gestionar máquinas, AWS ofrece EMR Serverless y AWS Glue (ETL con Spark), donde se paga solo mientras corren los trabajos. Amazon EMR sobre EC2 gestiona un clúster Hadoop completo.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "20448953e442c01c9053e9ca2397d6d3aeec84117bcd35579b604c9250029fad",
+  "actualizado": "2026-12-08T14:41:05+00:00"
+}

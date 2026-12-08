@@ -1,0 +1,161 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+  "preguntas": [
+    {
+      "id": "634ee3ab0c5f",
+      "enunciado": "¿Qué mide el recall (sensibilidad) de un clasificador para una clase?",
+      "correcta": "De todos los ejemplos reales de esa clase, cuántos encontró",
+      "distractores": [
+        "De todas las veces que predijo esa clase, cuántas acertó",
+        "De todas las fotos del test, cuántas clasificó bien",
+        "La media armónica de la precision y el accuracy",
+        "Cuántas falsas alarmas produjo sobre otras clases"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El recall responde a «de todos los gatos, ¿cuántos encontró?». La precision responde a «cuando dice gato, ¿me puedo fiar?».",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f9d9a00551f5",
+      "enunciado": "¿En qué consiste un reparto estratificado de los datos en entrenamiento, validación y test?",
+      "correcta": "En mantener la misma proporción de clases en cada montón",
+      "distractores": [
+        "En poner las fotos más difíciles en el montón de test",
+        "En repartir las fotos en el orden en que se tomaron",
+        "En usar el mismo número de fotos en cada montón",
+        "En aplicar data augmentation a los tres montones por igual"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Si hay un 60 % de hormigas en total, en un reparto estratificado habrá un 60 % de hormigas en cada montón.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d4611682e6c0",
+      "enunciado": "¿Cuál de los siguientes es un parámetro, y no un hiperparámetro, de una red neuronal?",
+      "correcta": "Los pesos de sus capas",
+      "distractores": [
+        "La tasa de aprendizaje",
+        "El tamaño de lote",
+        "El número de épocas",
+        "El número de capas descongeladas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los parámetros son los pesos y los aprende la red sola con el bucle. Los hiperparámetros (tasa de aprendizaje, lote, épocas, capas descongeladas...) los elige la persona.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "8a7a00d3a5b0",
+      "enunciado": "¿Por qué la data augmentation se aplica solo al conjunto de entrenamiento y no al de validación ni al de test?",
+      "correcta": "Porque el examen debe ser siempre el mismo y con fotos reales",
+      "distractores": [
+        "Porque las fotos aumentadas tienen más resolución que las originales",
+        "Porque la red ya ha visto esas transformaciones en ImageNet",
+        "Porque aumentar la validación provoca un olvido catastrófico",
+        "Porque así la validación tiene menos fotos y tarda menos"
+      ],
+      "dificultad": "media",
+      "explicacion": "La augmentation da fotos «gratis» para estudiar. Validación y test tienen que ser siempre iguales y reales; si no, la nota cambia cada vez.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3ab2ea3935cb",
+      "enunciado": "¿Por qué al terminar el entrenamiento se carga el checkpoint guardado en vez de quedarse con el modelo de la última época?",
+      "correcta": "Porque el checkpoint guarda la época con mejor resultado en validación",
+      "distractores": [
+        "Porque el último modelo aún no ha aplicado el paso del optimizador",
+        "Porque el checkpoint guarda la época con menor pérdida de entrenamiento",
+        "Porque el último modelo tiene las capas todavía descongeladas",
+        "Porque el checkpoint fija la semilla y hace el resultado reproducible"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada vez que el modelo bate su récord en validación se guardan sus pesos. Al final se carga la mejor partida, no la última, que puede haber empezado a memorizar.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "20fadf9899ba",
+      "enunciado": "¿Para qué sirve fijar la semilla aleatoria al entrenar una red?",
+      "correcta": "Para saber si un cambio en el resultado se debe a lo que se ha modificado",
+      "distractores": [
+        "Para que la red converja en menos épocas",
+        "Para que las clases queden equilibradas en cada lote",
+        "Para evitar que el modelo memorice las fotos de entrenamiento",
+        "Para que la tasa de aprendizaje se ajuste sola en cada peso"
+      ],
+      "dificultad": "media",
+      "explicacion": "Sin semilla, el mismo código da resultados distintos en cada ejecución y no se sabe si un cambio mejoró o fue suerte. Con semilla fija, si cambia el resultado, fue el cambio.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9821e8248fa5",
+      "enunciado": "Durante el entrenamiento, la pérdida de entrenamiento sigue bajando pero la de validación empieza a subir. ¿Qué está ocurriendo?",
+      "correcta": "El modelo está empezando a memorizar (overfitting)",
+      "distractores": [
+        "La tasa de aprendizaje es demasiado pequeña",
+        "Las clases de validación están desequilibradas",
+        "El modelo todavía no ha tenido tiempo de aprender",
+        "La función de pérdida no es la adecuada para clasificar"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cuando las curvas se separan, el modelo se vuelve experto en sus apuntes y torpe con fotos nuevas: es overfitting. El early stopping y los checkpoints sirven para frenarlo.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "94dbd22ee244",
+      "enunciado": "Un detector de grietas dijo «grieta» 20 veces y acertó 15. Había 30 piezas con grieta. ¿Cuáles son su precision y su recall?",
+      "correcta": "Precision 0,75 y recall 0,5",
+      "distractores": [
+        "Precision 0,5 y recall 0,75",
+        "Precision 0,75 y recall 0,67",
+        "Precision 0,67 y recall 0,5",
+        "Precision 0,5 y recall 0,67"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La precision es aciertos entre predicciones de «grieta»: 15/20 = 0,75. El recall es aciertos entre grietas reales: 15/30 = 0,5.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "606f9495942f",
+      "enunciado": "En un test con 1.000 perros y 10 gatos, un modelo responde siempre «perro». ¿Qué ocurre con sus métricas?",
+      "correcta": "El accuracy es de casi el 99 % pero el recall de gatos es 0",
+      "distractores": [
+        "El accuracy es del 50 % y el recall de gatos también",
+        "El accuracy es de casi el 99 % y la precision de gatos es 1",
+        "El accuracy es bajo pero el recall de perros es 0",
+        "El accuracy es del 1 % y el recall de perros es 1"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Acierta 1.000 de 1.010 (≈ 99 %) sin reconocer ni un solo gato, así que su recall de gatos es 0. Es la trampa del accuracy con clases desequilibradas; por eso hay que medir por clase.",
+      "fuente": {
+        "fichero": "CNN · Sesión 3 — Entrena tu propio clasificador.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "a7068ef20fe8c46fba57c62b5be52d06efd52dc0e6ac353ee83cfce26883a505",
+  "actualizado": "2026-12-07T20:29:34+00:00"
+}

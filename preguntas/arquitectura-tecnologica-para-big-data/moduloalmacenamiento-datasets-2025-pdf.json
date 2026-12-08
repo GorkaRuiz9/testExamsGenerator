@@ -1,0 +1,263 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+  "preguntas": [
+    {
+      "id": "681d4ed0f8e8",
+      "enunciado": "¿Qué posición ocupan las bases de datos NoSQL dentro del stack tecnológico Big Data?",
+      "correcta": "Forman parte de la gestión de datos como almacenamiento escalable",
+      "distractores": [
+        "Forman parte de la analítica como motor de machine learning",
+        "Forman parte de la utilización como herramienta de reporting",
+        "Forman parte de la plataforma como lenguaje de programación paralela",
+        "Forman parte de la capa de seguridad y gobierno del dato"
+      ],
+      "dificultad": "media",
+      "explicacion": "En el Big Data Technology Stack, las NoSQL aparecen en el bloque Big Data Management (data centers, IaaS, cloud, almacenamiento, DBMS, NoSQL), que proporciona almacenamiento escalable y es la piedra angular del ecosistema.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "6b5d0fe8e6f0",
+      "enunciado": "¿Qué relación se plantea entre las bases de datos NoSQL y los sistemas relacionales tradicionales?",
+      "correcta": "Las NoSQL son el complemento perfecto de los sistemas relacionales",
+      "distractores": [
+        "Las NoSQL sustituyen por completo a los sistemas relacionales",
+        "Las NoSQL solo sirven para migrar datos desde sistemas relacionales",
+        "Las NoSQL y las relacionales no pueden coexistir en una plataforma",
+        "Las NoSQL son una versión antigua de los sistemas relacionales"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una de las conclusiones es que las bases de datos NoSQL son el complemento perfecto a los sistemas tradicionales RDB, y que cada NoSQL responde a una situación y un problema concretos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "a21fbe6eb99f",
+      "enunciado": "En entornos analíticos, ¿qué concepto pasa a ser la unidad conceptual lógica de almacenamiento?",
+      "correcta": "El dataset",
+      "distractores": [
+        "La tabla relacional",
+        "El documento JSON",
+        "El bloque de HDFS",
+        "La partición física"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Se concluye que la unidad conceptual lógica de almacenamiento se diluye y, en entornos analíticos, pasa a ser el concepto de dataset.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "f700f2ee140e",
+      "enunciado": "¿Sobre qué tipo de sistemas se prevé que se sustenten las plataformas Big Data?",
+      "correcta": "Sistemas mixtos e integrados de almacenamiento adaptados a cada organización",
+      "distractores": [
+        "Un único gestor relacional centralizado para toda la organización",
+        "Un único tipo de base NoSQL elegido para todos los casos",
+        "Sistemas de ficheros locales sin jerarquía de almacenamiento",
+        "Almacenamiento exclusivamente en memoria para todos los datos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las plataformas Big Data se sustentarán en sistemas mixtos e integrados de almacenamiento, personalizados al modelo y dominio de cada organización, con una arquitectura basada en jerarquías de almacenamiento.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "48db7da653ba",
+      "enunciado": "En la arquitectura Data Mesh, ¿qué elemento publica un dominio para que otros dominios consuman su data product con garantías?",
+      "correcta": "Un data contract",
+      "distractores": [
+        "Un data mart",
+        "Un pipeline ETL",
+        "Un data lake",
+        "Un cuadro de mando"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Data Mesh, el equipo de dominio ingesta datos operacionales en un data product y publica un data contract, que es lo que usan otros dominios. La plataforma self-serve ofrece gestión de data contracts y catálogo de data products.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "615c57a83c1e",
+      "enunciado": "En una arquitectura Data Mesh, ¿qué equipo se encarga de definir políticas comunes de interoperabilidad, seguridad, privacidad y cumplimiento?",
+      "correcta": "El grupo de gobierno federado",
+      "distractores": [
+        "El equipo de dominio",
+        "El equipo de plataforma de datos",
+        "El equipo habilitador",
+        "El equipo de analítica"
+      ],
+      "dificultad": "media",
+      "explicacion": "La arquitectura Data Mesh incluye una gobernanza federada (Governance Group) con políticas de interoperabilidad, documentación, seguridad, privacidad y cumplimiento; el equipo de plataforma ofrece la plataforma self-serve y el habilitador da consultoría y buenas prácticas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "f66b1a4cc078",
+      "enunciado": "¿Qué añade un Data Lakehouse sobre un Data Lake para dar soporte a la vez a BI, informes, ciencia de datos y machine learning?",
+      "correcta": "Una capa de metadatos y gobierno sobre el lago",
+      "distractores": [
+        "Un Data Warehouse separado alimentado por ETL",
+        "Un conjunto de data marts por departamento",
+        "Una restricción a datos únicamente estructurados",
+        "Un motor de streaming sin almacenamiento histórico"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En el Data Lake, BI e informes suelen pasar por un Data Warehouse alimentado por ETL. El Data Lakehouse añade una capa de metadatos y gobierno sobre el lago, de modo que BI, informes, data science y ML trabajan sobre los mismos datos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "43fd0568c190",
+      "enunciado": "¿Qué caracteriza a un dataset limpio (tidy)?",
+      "correcta": "Es fácil de analizar, modelizar o visualizar",
+      "distractores": [
+        "No contiene ningún valor numérico",
+        "Está almacenado siempre en formato JSON",
+        "Tiene una fila por cada variable del estudio",
+        "Ocupa el menor espacio posible en disco"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un dataset limpio es fácil de analizar, modelizar o visualizar. Hadley Wickham lo resume así: los datasets limpios se parecen todos, pero cada dataset desordenado lo es a su manera.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "11215e5f582e",
+      "enunciado": "En un dataset, ¿cómo se define una variable?",
+      "correcta": "Una propiedad que puede fluctuar y adoptar distintos valores medibles u observables",
+      "distractores": [
+        "La entidad que se analiza en un estudio con características similares",
+        "La recogida de datos al observar comportamientos o eventos",
+        "El conjunto de filas que comparten la misma clave",
+        "Cada una de las celdas individuales de una tabla"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una variable es una propiedad o característica que puede fluctuar y cuya variación puede adoptar diferentes valores que se pueden medir u observar. La unidad de análisis es la entidad estudiada y la observación es la recogida de datos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "09bdb2d6077a",
+      "enunciado": "En una tabla tidy con columnas country, year, cases y population, ¿qué representa la fila (Brazil, 2000, 80488, 174504898)?",
+      "correcta": "Una observación",
+      "distractores": [
+        "Una variable",
+        "Un valor",
+        "Una unidad de análisis",
+        "Un dataset"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una observación es la recogida de datos al observar comportamientos, eventos o características, y en un dataset tidy cada observación ocupa su propia fila. Cada columna es una variable y cada celda un valor.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "bfd0b4fb60c5",
+      "enunciado": "¿Qué regla forma parte de los principios de un dataset tidy?",
+      "correcta": "Cada variable en su propia columna",
+      "distractores": [
+        "Cada variable en su propia fila",
+        "Cada observación en su propia columna",
+        "Varias unidades de análisis en una tabla",
+        "Varios valores agrupados en una celda"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un dataset tidy cumple que cada variable está en su propia columna, cada observación en su propia fila, cada valor en su propia celda y cada unidad de análisis en una tabla.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "0ec261142897",
+      "enunciado": "Un dataset tiene una columna \"rate\" con valores como \"745/19987071\". ¿Qué principio de dataset tidy incumple?",
+      "correcta": "Cada valor debe tener su propia celda",
+      "distractores": [
+        "Cada observación debe estar en su propia fila",
+        "Cada unidad de análisis debe estar en una tabla",
+        "Cada tabla debe tener al menos dos variables",
+        "Cada fila debe tener una clave numérica"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La columna \"rate\" mezcla en una sola celda dos valores (casos y población), lo que incumple que cada valor tenga su propia celda y que cada variable esté en su columna. Es uno de los formatos alternativos del mismo dataset.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "c53ab3bccda7",
+      "enunciado": "Un dataset tiene columnas \"country\", \"1999\" y \"2000\", donde los años contienen el número de casos. ¿Por qué NO es tidy?",
+      "correcta": "Porque los valores de la variable año aparecen como nombres de columna",
+      "distractores": [
+        "Porque mezcla dos unidades de análisis distintas en una tabla",
+        "Porque cada celda contiene dos valores separados por una barra",
+        "Porque las observaciones están repartidas en varias tablas",
+        "Porque la variable país no tiene su propia columna"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En ese formato ancho, 1999 y 2000 son valores de la variable año usados como cabeceras, así que la variable no está en su propia columna y cada fila agrupa varias observaciones. La forma tidy tendría columnas country, year y cases.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "c737a66b2c94",
+      "enunciado": "¿Qué idea ilustran los distintos formatos de tabla (largo, ancho, con columnas combinadas) para los mismos datos de casos y población?",
+      "correcta": "Un mismo dataset puede representarse en varios formatos",
+      "distractores": [
+        "Cada formato contiene información distinta del dataset",
+        "Solo el formato ancho permite analizar los datos",
+        "Los formatos largos pierden parte de las observaciones",
+        "Cada formato exige un tipo distinto de base de datos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un mismo dataset puede estar en varios formatos: tidy, largo con columnas type/count, con una columna rate combinada o en formato ancho por año. La información es la misma, pero solo uno es tidy y facilita el análisis.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "15b2ec1aa9d6",
+      "enunciado": "En el modelo de AWS Public Datasets, ¿qué pagan los usuarios?",
+      "correcta": "Solo el cómputo y el almacenamiento que usan en sus aplicaciones",
+      "distractores": [
+        "Una cuota por cada dataset público que descargan",
+        "Una suscripción anual para acceder al repositorio",
+        "El alojamiento de los datasets públicos en AWS",
+        "Una tarifa por cada consulta lanzada sobre los datos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Public Datasets on AWS es un repositorio centralizado de datasets públicos integrables en aplicaciones cloud. AWS aloja los datasets sin coste para la comunidad y los usuarios pagan solo el cómputo y el almacenamiento que usan.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 19
+      }
+    }
+  ],
+  "hash": "75b5c2a3177640aba0a7c6b407ec634027ee33a77e91cfef19299f554185d623",
+  "actualizado": "2026-12-08T14:33:53+00:00"
+}

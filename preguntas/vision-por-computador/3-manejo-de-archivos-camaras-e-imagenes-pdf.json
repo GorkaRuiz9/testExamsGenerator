@@ -1,0 +1,773 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+  "preguntas": [
+    {
+      "id": "890d7c7f6713",
+      "enunciado": "¿Qué funciones de OpenCV se usan para leer y escribir ficheros de imagen?",
+      "correcta": "imread e imwrite",
+      "distractores": [
+        "imshow e imwrite",
+        "imload e imsave",
+        "imopen e imstore",
+        "imget e imput"
+      ],
+      "dificultad": "facil",
+      "explicacion": "OpenCV ofrece imread para leer imágenes de un fichero e imwrite para escribirlas. imshow sirve para mostrarlas en una ventana.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "3015368dd64d",
+      "enunciado": "¿Qué limitación tienen las funciones imread e imwrite de OpenCV?",
+      "correcta": "Solo trabajan con imágenes, no con vídeos",
+      "distractores": [
+        "Solo trabajan con imágenes en escala de grises",
+        "Solo trabajan con ficheros en formato PNG",
+        "Solo trabajan con imágenes de 16 bits por canal",
+        "Solo trabajan con imágenes sin canal alfa"
+      ],
+      "dificultad": "media",
+      "explicacion": "imread e imwrite son funciones solo para imágenes; para vídeo se usan las clases VideoCapture y VideoWriter.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "b7c1cfeca49e",
+      "enunciado": "¿Cómo se representan las imágenes en OpenCV con Python?",
+      "correcta": "Como arrays multidimensionales de NumPy",
+      "distractores": [
+        "Como listas de objetos de tipo píxel",
+        "Como cadenas de bytes comprimidas",
+        "Como diccionarios indexados por coordenadas",
+        "Como objetos de la clase Image de PIL"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las imágenes se representan como arrays multidimensionales de NumPy, por eso se pueden crear con funciones como numpy.zeros.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "10c7492d939f",
+      "enunciado": "¿Qué crea la instrucción numpy.zeros((3, 3), dtype=numpy.uint8)?",
+      "correcta": "Una imagen negra de 3×3 píxeles en escala de grises",
+      "distractores": [
+        "Una imagen blanca de 3×3 píxeles en escala de grises",
+        "Una imagen negra de 3×3 píxeles en color BGR",
+        "Una imagen blanca de 3×3 píxeles en color BGR",
+        "Una imagen transparente de 3×3 píxeles con canal alfa"
+      ],
+      "dificultad": "media",
+      "explicacion": "Crea un array 3×3 de ceros de 8 bits sin signo: un solo canal (gris) con todos los píxeles a 0, es decir, negros.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "5d6b2ce73f84",
+      "enunciado": "Una imagen en escala de grises de forma (3, 3) se convierte con cv2.cvtColor(img, cv2.COLOR_GRAY2BGR). ¿Qué forma tiene el array resultante?",
+      "correcta": "(3, 3, 3)",
+      "distractores": [
+        "(3, 3)",
+        "(9, 3)",
+        "(3, 9)",
+        "(3, 3, 1)"
+      ],
+      "dificultad": "media",
+      "explicacion": "Al pasar a BGR cada píxel deja de ser un único valor y pasa a tener tres (B, G, R), así que se añade una tercera dimensión de tamaño 3.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "d25616691961",
+      "enunciado": "¿Qué significan las siglas BGR en OpenCV?",
+      "correcta": "Blue, Green, Red",
+      "distractores": [
+        "Black, Gray, Red",
+        "Brightness, Gamma, Range",
+        "Blue, Gray, Red",
+        "Black, Green, Range"
+      ],
+      "dificultad": "facil",
+      "explicacion": "BGR es Blue Green Red: los mismos tres canales que RGB pero en orden inverso.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "d641986a0838",
+      "enunciado": "En una imagen en gris de 3×3 llena de ceros se pone img[0, 0] = 255 y después se convierte con COLOR_GRAY2BGR. ¿Qué valor tiene el píxel (0, 0) tras la conversión?",
+      "correcta": "[255, 255, 255]",
+      "distractores": [
+        "[255, 0, 0]",
+        "[0, 0, 255]",
+        "[0, 255, 0]",
+        "[85, 85, 85]"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Al convertir de gris a BGR el valor de gris se copia en los tres canales. Un gris de 255 (blanco) se convierte en [255, 255, 255], que sigue siendo blanco.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "7b8ccf8dd988",
+      "enunciado": "¿Cómo se convierte con OpenCV una imagen PNG ya cargada a formato JPG?",
+      "correcta": "Guardándola con imwrite y un nombre con extensión .jpg",
+      "distractores": [
+        "Llamando a cvtColor con el código COLOR_PNG2JPG",
+        "Volviéndola a leer con imread y un flag de formato JPG",
+        "Llamando a imconvert con el formato de destino",
+        "Cambiando el dtype del array antes de guardarla"
+      ],
+      "dificultad": "media",
+      "explicacion": "Basta con cv2.imwrite('MyPic.jpg', image): imwrite decide el formato de salida a partir de la extensión del nombre de fichero.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "5730d15d7d7c",
+      "enunciado": "¿En qué codificación devuelve imread una imagen si no se indica ningún flag?",
+      "correcta": "BGR",
+      "distractores": [
+        "RGB",
+        "Escala de grises",
+        "HSV",
+        "BGRA"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Por defecto imread devuelve la imagen en BGR (flag IMREAD_COLOR), aunque la imagen original esté en escala de grises.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "867ea32efc4a",
+      "enunciado": "Se lee con cv2.imread, sin indicar flags, un fichero que contiene una imagen en escala de grises. ¿Cuántos canales tiene el array obtenido?",
+      "correcta": "3 canales",
+      "distractores": [
+        "1 canal",
+        "2 canales",
+        "4 canales",
+        "0 canales"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La opción por defecto es IMREAD_COLOR, que siempre devuelve una imagen BGR de 3 canales aunque el fichero sea en escala de grises.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "fcec14a83ec4",
+      "enunciado": "¿Qué diferencia hay entre las codificaciones BGR y RGB?",
+      "correcta": "Representan lo mismo pero con el orden de los canales intercambiado",
+      "distractores": [
+        "BGR añade un cuarto canal para la transparencia",
+        "BGR usa 16 bits por canal y RGB solo 8",
+        "BGR solo se usa para imágenes en escala de grises",
+        "BGR codifica brillo, gamma y rango en vez de color"
+      ],
+      "dificultad": "media",
+      "explicacion": "BGR representa lo mismo que RGB pero intercambiando el orden de los bytes: primero azul, luego verde y luego rojo.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "85b466d29889",
+      "enunciado": "¿Qué flag de imread lee todos los datos de la imagen, incluido el canal alfa como cuarto canal?",
+      "correcta": "cv2.IMREAD_UNCHANGED",
+      "distractores": [
+        "cv2.IMREAD_COLOR",
+        "cv2.IMREAD_ANYCOLOR",
+        "cv2.IMREAD_ANYDEPTH",
+        "cv2.IMREAD_GRAYSCALE"
+      ],
+      "dificultad": "facil",
+      "explicacion": "IMREAD_UNCHANGED lee la imagen tal cual, incluyendo el canal alfa o de transparencia si existe.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "73556382b339",
+      "enunciado": "Se lee una imagen de 640×480 con el flag cv2.IMREAD_REDUCED_COLOR_4. ¿Qué se obtiene?",
+      "correcta": "Una imagen BGR de 160×120",
+      "distractores": [
+        "Una imagen en gris de 160×120",
+        "Una imagen BGR de 320×240",
+        "Una imagen BGR de 80×60",
+        "Una imagen en gris de 320×240"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "REDUCED_COLOR_4 carga en color BGR a un cuarto de la resolución original: 640/4 = 160 y 480/4 = 120.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "f7faf3bda6bd",
+      "enunciado": "¿Qué rango de valores puede tomar cada canal de una imagen leída con cv2.IMREAD_COLOR?",
+      "correcta": "De 0 a 255",
+      "distractores": [
+        "De 0 a 1",
+        "De 0 a 65535",
+        "De -128 a 127",
+        "De 0 a 100"
+      ],
+      "dificultad": "facil",
+      "explicacion": "IMREAD_COLOR da una imagen BGR de 3 canales con 8 bits por canal, es decir, valores de 0 a 255.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "fe3475b69b4e",
+      "enunciado": "¿Qué hace el flag cv2.IMREAD_ANYDEPTH al leer una imagen?",
+      "correcta": "La carga en escala de grises conservando su profundidad de bits original",
+      "distractores": [
+        "La carga en color BGR reduciendo la profundidad a 8 bits",
+        "La carga en escala de grises a la mitad de su resolución",
+        "La carga con todos sus canales, incluido el canal alfa",
+        "La carga en color o en gris según los metadatos del archivo"
+      ],
+      "dificultad": "media",
+      "explicacion": "IMREAD_ANYDEPTH carga en gris con la profundidad original; por ejemplo, 16 bits por canal si el fichero los tiene.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "1142b9ad28eb",
+      "enunciado": "¿Qué hace el flag cv2.IMREAD_ANYCOLOR al leer una imagen?",
+      "correcta": "Devuelve una imagen BGR o en gris de 8 bits según los metadatos del archivo",
+      "distractores": [
+        "Devuelve siempre una imagen BGR de 8 bits aunque el archivo sea gris",
+        "Devuelve la imagen con su profundidad de bits original en gris",
+        "Devuelve la imagen con todos sus canales, incluido el alfa",
+        "Devuelve la imagen en color a la mitad de su resolución original"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con IMREAD_ANYCOLOR el resultado es BGR de 8 bits por canal o gris de 8 bits, dependiendo de lo que indiquen los metadatos del fichero.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "59f27b78e9ed",
+      "enunciado": "Se necesita cargar una imagen en color de 16 bits por canal sin perder precisión y en formato BGR. ¿Qué flags de imread se deben usar?",
+      "correcta": "cv2.IMREAD_ANYDEPTH | cv2.IMREAD_COLOR",
+      "distractores": [
+        "cv2.IMREAD_COLOR",
+        "cv2.IMREAD_ANYDEPTH",
+        "cv2.IMREAD_ANYCOLOR",
+        "cv2.IMREAD_REDUCED_COLOR_2"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "IMREAD_COLOR solo reduce a 8 bits e IMREAD_ANYDEPTH solo carga en gris. La combinación ANYDEPTH | COLOR carga en BGR con la profundidad de bits original.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "6e4a75f7f0e0",
+      "enunciado": "¿Qué formato de archivo permite guardar con imwrite imágenes de 16 bits por canal?",
+      "correcta": "PNG",
+      "distractores": [
+        "BMP",
+        "JPG",
+        "GIF",
+        "ICO"
+      ],
+      "dificultad": "media",
+      "explicacion": "imwrite necesita que el número de bits por canal lo soporte el formato de salida: BMP requiere 8 bits por canal, mientras que PNG permite 8 o 16.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "ba77bdccbecc",
+      "enunciado": "Un programa intenta guardar con imwrite como BMP una imagen de 16 bits por canal. ¿Cuál es el problema?",
+      "correcta": "BMP solo admite 8 bits por canal",
+      "distractores": [
+        "BMP solo admite imágenes en escala de grises",
+        "BMP exige que la imagen esté en RGB",
+        "BMP no admite imágenes de tres canales",
+        "BMP exige un canal alfa adicional"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "imwrite requiere una imagen BGR o en gris con un número de bits por canal que el formato soporte, y BMP requiere 8 bits por canal. Para 16 bits habría que usar, por ejemplo, PNG.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "935f87c48fa8",
+      "enunciado": "¿Qué clases proporciona OpenCV para leer y escribir archivos de vídeo?",
+      "correcta": "VideoCapture y VideoWriter",
+      "distractores": [
+        "VideoReader y VideoWriter",
+        "VideoCapture y VideoSaver",
+        "VideoStream y VideoOutput",
+        "VideoLoader y VideoRecorder"
+      ],
+      "dificultad": "facil",
+      "explicacion": "VideoCapture lee fotogramas de un vídeo o de una cámara y VideoWriter los escribe en un archivo de vídeo.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "3fb9f132dc0c",
+      "enunciado": "¿Qué formato de vídeo es normalmente seguro asumir que OpenCV soporta en cualquier sistema?",
+      "correcta": "AVI",
+      "distractores": [
+        "MKV",
+        "MOV",
+        "WEBM",
+        "WMV"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los formatos soportados dependen del sistema operativo y de la configuración de OpenCV, pero normalmente es seguro asumir que AVI está soportado.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "7da1b1408483",
+      "enunciado": "¿En qué formato llega cada fotograma leído con el método read de VideoCapture?",
+      "correcta": "Como una imagen BGR",
+      "distractores": [
+        "Como una imagen RGB",
+        "Como una imagen YUV",
+        "Como una imagen en escala de grises",
+        "Como una imagen HSV"
+      ],
+      "dificultad": "media",
+      "explicacion": "VideoCapture se sondea con read hasta el final del vídeo y cada fotograma es una imagen en formato BGR, igual que las leídas con imread.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "1fa07e521ec2",
+      "enunciado": "¿Qué hace el método write de la clase VideoWriter?",
+      "correcta": "Añade una imagen como fotograma al archivo de vídeo",
+      "distractores": [
+        "Lee el siguiente fotograma del archivo de vídeo",
+        "Guarda un fotograma como imagen independiente",
+        "Muestra el fotograma actual en una ventana",
+        "Cambia el códec del archivo de vídeo abierto"
+      ],
+      "dificultad": "media",
+      "explicacion": "A write se le pasa una imagen y la añade al archivo de vídeo que gestiona el VideoWriter.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "e71506300ad6",
+      "enunciado": "¿Qué devuelve el método read de un objeto VideoCapture?",
+      "correcta": "Un booleano de éxito y el fotograma leído",
+      "distractores": [
+        "Solo el fotograma leído como imagen",
+        "El número de fotograma y su imagen",
+        "El fotograma y su marca de tiempo",
+        "Un booleano de fin de archivo y los FPS"
+      ],
+      "dificultad": "media",
+      "explicacion": "success, frame = videoCapture.read() devuelve si la lectura ha tenido éxito y el fotograma. Cuando no quedan fotogramas, success vale False.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "cd1f16fb1b4a",
+      "enunciado": "¿Cómo se obtienen los fotogramas por segundo de un vídeo abierto con VideoCapture?",
+      "correcta": "videoCapture.get(cv2.CAP_PROP_FPS)",
+      "distractores": [
+        "videoCapture.get(cv2.CAP_PROP_FRAME_COUNT)",
+        "videoCapture.read(cv2.CAP_PROP_FPS)",
+        "cv2.getFPS(videoCapture)",
+        "videoCapture.set(cv2.CAP_PROP_FPS)"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las propiedades del vídeo se consultan con get: CAP_PROP_FPS da los fotogramas por segundo y CAP_PROP_FRAME_WIDTH/HEIGHT el tamaño.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "b7fddf088af2",
+      "enunciado": "¿Qué ocurre si al crear un VideoWriter ya existe un archivo con el mismo nombre?",
+      "correcta": "El archivo existente se sobrescribe",
+      "distractores": [
+        "Los fotogramas se añaden al final del archivo",
+        "Se lanza una excepción y no se escribe nada",
+        "Se crea una copia con un nombre numerado",
+        "El archivo se abre en modo de solo lectura"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Al construir un VideoWriter se especifica el nombre de archivo, y cualquier archivo preexistente con ese nombre se sobrescribe.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "b6494622c975",
+      "enunciado": "¿Qué indica pasar 0 como códec al constructor de VideoWriter?",
+      "correcta": "Vídeo sin comprimir con extensión .avi",
+      "distractores": [
+        "Códec MPEG-4 por defecto con extensión .mp4",
+        "Vídeo Flash con extensión .flv",
+        "Ogg Vorbis con extensión .ogv",
+        "Códec MPEG-1 con extensión .avi"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La opción 0 corresponde a un archivo de vídeo sin comprimir, y la extensión debe ser .avi.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "c26d17a6d045",
+      "enunciado": "¿Qué código FourCC corresponde a una codificación YUV sin comprimir con submuestreo de croma 4:2:0?",
+      "correcta": "('I','4','2','0')",
+      "distractores": [
+        "('P','I','M','1')",
+        "('X','V','I','D')",
+        "('M','P','4','V')",
+        "('X','2','6','4')"
+      ],
+      "dificultad": "media",
+      "explicacion": "I420 es YUV sin comprimir 4:2:0. PIM1 es MPEG-1 y XVID, MP4V y X264 son variantes de MPEG-4.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "6ed7e2c6eec7",
+      "enunciado": "¿Qué inconveniente tiene escribir vídeo con el códec I420?",
+      "correcta": "Produce archivos de gran tamaño",
+      "distractores": [
+        "Es poco compatible con otros programas",
+        "Obliga a usar la extensión .mp4",
+        "Pierde mucha calidad al comprimir",
+        "Solo admite vídeo en escala de grises"
+      ],
+      "dificultad": "media",
+      "explicacion": "I420 es YUV sin comprimir: es ampliamente compatible, pero al no comprimir genera archivos muy grandes.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "b2cd8499e464",
+      "enunciado": "Se quiere guardar un vídeo con OpenCV limitando al máximo su tamaño y usando una codificación MPEG-4 moderna. ¿Qué combinación es la más adecuada?",
+      "correcta": "Códec X264 con extensión .mp4",
+      "distractores": [
+        "Códec XVID con extensión .avi",
+        "Códec I420 con extensión .avi",
+        "Códec PIM1 con extensión .avi",
+        "Códec FLV1 con extensión .flv"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "X264 es una codificación MPEG-4 relativamente nueva y puede ser la mejor opción para limitar el tamaño; requiere .mp4. XVID también comprime, pero es una versión antigua de MPEG-4.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "a960f7aa881c",
+      "enunciado": "¿Qué extensión debe tener un archivo de vídeo escrito con el códec ('T','H','E','O')?",
+      "correcta": ".ogv",
+      "distractores": [
+        ".avi",
+        ".mp4",
+        ".flv",
+        ".mkv"
+      ],
+      "dificultad": "facil",
+      "explicacion": "THEO corresponde a Ogg Vorbis y su extensión debe ser .ogv.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "1fb884391a06",
+      "enunciado": "Un alumno crea un VideoWriter con el códec ('M','P','4','V') y el nombre salida.avi, y el vídeo no se genera bien. ¿Cuál es el error?",
+      "correcta": "El códec MP4V requiere la extensión .mp4",
+      "distractores": [
+        "El códec MP4V requiere la extensión .ogv",
+        "El códec MP4V solo admite vídeo en gris",
+        "El códec MP4V exige grabar a 30 fps",
+        "El códec MP4V necesita un canal alfa"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Cada códec va asociado a una extensión. MP4V es una codificación MPEG-4 cuya extensión debe ser .mp4, no .avi.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 18
+      }
+    },
+    {
+      "id": "6cc65e63cb69",
+      "enunciado": "¿Qué función de OpenCV permite escribir texto sobre una imagen, por ejemplo el número de fotograma?",
+      "correcta": "cv2.putText",
+      "distractores": [
+        "cv2.drawText",
+        "cv2.writeText",
+        "cv2.printText",
+        "cv2.showText"
+      ],
+      "dificultad": "facil",
+      "explicacion": "cv2.putText dibuja una cadena de texto sobre la imagen; se propone para numerar los fotogramas al copiar un vídeo.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "9eb3fec79204",
+      "enunciado": "¿Cómo se construye un objeto VideoCapture para leer fotogramas de una cámara?",
+      "correcta": "Pasando el índice del dispositivo en lugar de un nombre de archivo",
+      "distractores": [
+        "Pasando la cadena 'camera' como nombre de archivo",
+        "Usando la clase CameraCapture en su lugar",
+        "Llamando al constructor sin ningún argumento",
+        "Pasando la resolución deseada como tupla"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un flujo de cámara también es un VideoCapture, pero se construye con el índice del dispositivo, como cv2.VideoCapture(0).",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "5dd331cf49ea",
+      "enunciado": "En el ejemplo que graba 10 segundos de vídeo desde una cámara, ¿de dónde sale el valor de fps?",
+      "correcta": "Es una suposición fijada a mano en el código",
+      "distractores": [
+        "Se lee de la cámara con CAP_PROP_FPS",
+        "Se calcula midiendo el tiempo entre fotogramas",
+        "Lo devuelve read junto a cada fotograma",
+        "Lo impone el códec I420 elegido"
+      ],
+      "dificultad": "media",
+      "explicacion": "A diferencia del ejemplo con archivo, aquí se escribe fps = 30 con el comentario «An assumption»: se asume ese valor en lugar de leerlo.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "3df7ff527d20",
+      "enunciado": "En el ejemplo de captura de cámara, con fps = 30 se hace numFramesRemaining = 10 * fps - 1 y el bucle escribe un fotograma y resta 1 mientras numFramesRemaining > 0. Si la cámara nunca falla, ¿cuántos fotogramas se escriben?",
+      "correcta": "299",
+      "distractores": [
+        "300",
+        "298",
+        "301",
+        "30"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "numFramesRemaining empieza en 10·30 − 1 = 299 y el bucle se ejecuta mientras sea mayor que 0, escribiendo un fotograma en cada vuelta: 299 escrituras.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "180693644071",
+      "enunciado": "¿Qué funciones de OpenCV permiten crear, redibujar y destruir ventanas con nombre?",
+      "correcta": "namedWindow, imshow y destroyWindow",
+      "distractores": [
+        "createWindow, imshow y closeWindow",
+        "namedWindow, imwrite y destroyWindow",
+        "openWindow, display y closeWindow",
+        "namedWindow, waitKey y releaseWindow"
+      ],
+      "dificultad": "media",
+      "explicacion": "namedWindow crea la ventana, imshow dibuja una imagen en ella y destroyWindow la destruye.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 22
+      }
+    },
+    {
+      "id": "6f0d476a09f3",
+      "enunciado": "¿Qué función de OpenCV captura la entrada del teclado en una ventana?",
+      "correcta": "cv2.waitKey",
+      "distractores": [
+        "cv2.setMouseCallback",
+        "cv2.getKey",
+        "cv2.readKey",
+        "cv2.keyPressed"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cualquier ventana puede capturar el teclado con waitKey y el ratón con setMouseCallback.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 22
+      }
+    },
+    {
+      "id": "d05861a02aec",
+      "enunciado": "En el bucle que muestra la cámara en directo se comprueba cv2.waitKey(1) == -1. ¿Qué significa que waitKey devuelva -1?",
+      "correcta": "Que no se ha pulsado ninguna tecla",
+      "distractores": [
+        "Que se ha pulsado la tecla Escape",
+        "Que la cámara no ha devuelto fotograma",
+        "Que la ventana se ha cerrado",
+        "Que se ha hecho clic en la ventana"
+      ],
+      "dificultad": "media",
+      "explicacion": "waitKey espera el tiempo indicado y devuelve -1 si no se ha pulsado ninguna tecla; por eso el bucle sigue mientras devuelva -1.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "80eaa15e84a4",
+      "enunciado": "¿Cuántos argumentos debe recibir la función de retorno que se pasa a cv2.setMouseCallback?",
+      "correcta": "Cinco",
+      "distractores": [
+        "Dos",
+        "Tres",
+        "Cuatro",
+        "Seis"
+      ],
+      "dificultad": "media",
+      "explicacion": "El callback recibe cinco argumentos: event, x, y, flags y param.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 26
+      }
+    },
+    {
+      "id": "7e9c81ca8a27",
+      "enunciado": "¿Qué evento de ratón se produce cuando se suelta el botón izquierdo?",
+      "correcta": "cv2.EVENT_LBUTTONUP",
+      "distractores": [
+        "cv2.EVENT_LBUTTONDOWN",
+        "cv2.EVENT_LBUTTONDBLCLK",
+        "cv2.EVENT_RBUTTONUP",
+        "cv2.EVENT_MOUSEMOVE"
+      ],
+      "dificultad": "facil",
+      "explicacion": "LBUTTONUP indica que el botón izquierdo vuelve a subir al soltarlo; LBUTTONDOWN es la pulsación y LBUTTONDBLCLK la doble pulsación.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 26
+      }
+    },
+    {
+      "id": "300bd10939c0",
+      "enunciado": "Dentro del callback de ratón se quiere saber si la tecla Ctrl estaba pulsada al hacer clic. ¿Dónde se consulta?",
+      "correcta": "En el argumento flags, con cv2.EVENT_FLAG_CTRLKEY",
+      "distractores": [
+        "En el argumento event, con cv2.EVENT_FLAG_CTRLKEY",
+        "En el argumento param, con cv2.EVENT_FLAG_CTRLKEY",
+        "En el argumento event, con cv2.EVENT_CTRLKEY",
+        "Llamando a cv2.waitKey dentro del callback"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "event indica la acción (mover, pulsar, soltar...) y flags es una combinación de estados como EVENT_FLAG_CTRLKEY, SHIFTKEY o ALTKEY.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 27
+      }
+    },
+    {
+      "id": "18f6c9712b67",
+      "enunciado": "¿Qué efecto tiene pasar thickness = -1 a cv2.circle?",
+      "correcta": "Rellena el círculo con el color indicado",
+      "distractores": [
+        "Dibuja el borde con el grosor mínimo",
+        "No dibuja nada sobre la imagen",
+        "Dibuja el borde con línea discontinua",
+        "Dibuja el círculo con antialiasing"
+      ],
+      "dificultad": "media",
+      "explicacion": "thickness es el grosor del borde en píxeles; un grosor de -1 rellena toda la forma del círculo con el color especificado.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 28
+      }
+    },
+    {
+      "id": "d46423b3715f",
+      "enunciado": "Sobre una imagen BGR se ejecuta cv2.circle(img, (50, 50), 10, (0, 0, 255), 2). ¿Cómo es el círculo dibujado?",
+      "correcta": "Rojo, sin relleno y con borde de 2 px",
+      "distractores": [
+        "Azul, sin relleno y con borde de 2 px",
+        "Rojo, relleno y de 10 px de radio",
+        "Azul, relleno y de 10 px de radio",
+        "Rojo, sin relleno y de 2 px de radio"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En BGR, (0, 0, 255) es rojo; el radio es 10 y el último argumento (2) es el grosor del borde, así que no se rellena.",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 28
+      }
+    },
+    {
+      "id": "eaa41bc2ec4e",
+      "enunciado": "¿Qué argumentos definen la posición de la línea en cv2.line?",
+      "correcta": "start_point y end_point, como tuplas (x, y)",
+      "distractores": [
+        "center_coordinates y radius, como tupla y entero",
+        "start_point y length, como tupla y entero",
+        "start_point y angle, como tupla y grados",
+        "thickness y color, como entero y tupla"
+      ],
+      "dificultad": "media",
+      "explicacion": "cv2.line(image, start_point, end_point, color, thickness) dibuja una línea entre dos puntos dados como tuplas (x, y).",
+      "fuente": {
+        "fichero": "3-Manejo de archivos, cámaras e imágenes.pdf",
+        "pagina": 29
+      }
+    }
+  ],
+  "hash": "60192b92edeae823854e8101ad0ad921702369d84f224c70d73c1b8dddbe0a2f",
+  "actualizado": "2026-12-07T17:47:08+00:00"
+}

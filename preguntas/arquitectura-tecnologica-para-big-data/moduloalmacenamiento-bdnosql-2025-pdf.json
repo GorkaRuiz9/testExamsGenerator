@@ -1,0 +1,603 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+  "preguntas": [
+    {
+      "id": "30e7becd8eba",
+      "enunciado": "¿Cuál de estas características es habitual en las bases de datos NoSQL?",
+      "correcta": "No garantizan completamente las propiedades ACID",
+      "distractores": [
+        "Exigen definir un esquema fijo antes de cargar datos",
+        "Usan SQL como principal lenguaje de consultas",
+        "Escalan principalmente de forma vertical",
+        "Soportan operaciones JOIN de forma nativa"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las NoSQL habitualmente escalan bien horizontalmente, no usan SQL como lenguaje principal, no requieren estructuras fijas, normalmente no soportan JOIN y no garantizan completamente ACID.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "f770890e35a7",
+      "enunciado": "¿Qué técnica consiste en una partición horizontal de una base de datos en la que las filas de una tabla se mantienen de modo separado?",
+      "correcta": "Sharding",
+      "distractores": [
+        "Replicación maestro-esclavo",
+        "Replicación maestro-maestro",
+        "Consistencia eventual",
+        "Desnormalización"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El sharding es una partición horizontal en una base de datos donde las filas de una tabla se mantienen de modo separado, normalmente en distintos nodos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "a287c5296746",
+      "enunciado": "¿Qué garantiza la consistencia eventual?",
+      "correcta": "Si no hay nuevas actualizaciones, todos los accesos acabarán devolviendo el último valor",
+      "distractores": [
+        "Todos los nodos ven la misma información en el mismo instante",
+        "Cada escritura se confirma en todas las réplicas antes de responder",
+        "Solo un nodo maestro puede modificar los datos del almacén",
+        "Las transacciones cumplen siempre las propiedades ACID"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con consistencia eventual, si no se realizan nuevas actualizaciones a un elemento, todos los accesos acabarán devolviendo el último valor actualizado; no se garantiza que todos los nodos lo vean al mismo tiempo.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "72752c88a1c8",
+      "enunciado": "¿En qué se diferencia la replicación maestro-maestro de la maestro-esclavo?",
+      "correcta": "En maestro-maestro cualquier nodo del grupo puede actualizar los datos",
+      "distractores": [
+        "En maestro-maestro solo un nodo designado puede modificar datos",
+        "En maestro-maestro los datos no se replican entre nodos",
+        "En maestro-maestro cada fila se guarda en un único nodo",
+        "En maestro-maestro las lecturas solo se sirven desde el maestro"
+      ],
+      "dificultad": "media",
+      "explicacion": "La replicación maestro-maestro almacena datos en un grupo de nodos y permite su actualización por cualquier miembro. En maestro-esclavo, un solo nodo es el maestro y es el único que puede modificar datos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 9
+      }
+    },
+    {
+      "id": "7bc4e3e6f058",
+      "enunciado": "Según el teorema CAP, ¿qué pareja de propiedades priorizan sistemas como Cassandra, CouchDB o DynamoDB?",
+      "correcta": "Disponibilidad y tolerancia al particionado (AP)",
+      "distractores": [
+        "Consistencia y tolerancia al particionado (CP)",
+        "Consistencia y disponibilidad (CA)",
+        "Consistencia, disponibilidad y particionado",
+        "Solo consistencia, sin tolerancia al particionado"
+      ],
+      "dificultad": "media",
+      "explicacion": "El teorema CAP dice que un sistema distribuido solo garantiza dos de tres propiedades. Cassandra, CouchDB, DynamoDB y Riak se sitúan en AP; MongoDB, HBase y Redis en CP; y los RDBMS en CA.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "4c016b4cd2de",
+      "enunciado": "¿Por qué los sistemas NoSQL suelen evitar las operaciones JOIN con volúmenes de datos muy grandes?",
+      "correcta": "Porque cuando no se busca por clave la sobrecarga es muy costosa",
+      "distractores": [
+        "Porque el lenguaje SQL no permite expresar JOIN sobre datos distribuidos",
+        "Porque las tablas hash distribuidas eliminan la necesidad de relacionar datos",
+        "Porque los JOIN solo funcionan con consistencia eventual",
+        "Porque los JOIN obligan a usar replicación maestro-maestro"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con volúmenes extremadamente grandes, un JOIN que no es una búsqueda por clave genera una sobrecarga muy costosa. Las soluciones habituales son desnormalizar los datos o hacer el JOIN por software en la capa de aplicación.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "9708b52b73ce",
+      "enunciado": "¿Qué significa la \"S\" de \"Soft state\" en el modelo BASE?",
+      "correcta": "Que el almacén y sus réplicas no tienen por qué ser consistentes en todo momento",
+      "distractores": [
+        "Que cada transacción se ejecuta aislada de las demás",
+        "Que los datos confirmados no se pierden aunque falle el sistema",
+        "Que el almacén funciona la mayor parte del tiempo pese a fallos",
+        "Que todas las réplicas se actualizan a la vez en cada escritura"
+      ],
+      "dificultad": "media",
+      "explicacion": "BASE significa Basic availability, Soft state y Eventual consistency. Soft state indica que los almacenes y sus réplicas no tienen por qué ser consistentes en todo momento; el sistema cambia con el tiempo según las entradas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "d422ed4e6ba7",
+      "enunciado": "¿Qué idea defiende la persistencia políglota?",
+      "correcta": "Usar distintas tecnologías de almacenamiento según el tipo de dato y su uso",
+      "distractores": [
+        "Sustituir todas las bases relacionales por una única NoSQL",
+        "Guardar todos los datos en varios idiomas para su internacionalización",
+        "Usar una única base de datos para todos los tipos de datos",
+        "Replicar cada dato en todas las tecnologías disponibles"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La persistencia políglota asume que toda empresa acabará teniendo varias tecnologías de almacenamiento para distintos tipos de datos: hay que preguntarse cómo se usarán los datos y elegir la herramienta adecuada, aunque se complique la lógica y el despliegue.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "cb6079d9e6d4",
+      "enunciado": "Un sistema necesita una carga de datos muy alta, buen rendimiento en escritura, escalabilidad horizontal y un modelo simple sin joins. ¿Qué opción recomienda la tabla de decisión?",
+      "correcta": "Una base de datos NoSQL",
+      "distractores": [
+        "Una base de datos relacional",
+        "Un Data Warehouse con ETL",
+        "Una base de objetos en memoria",
+        "Un sistema de ficheros local"
+      ],
+      "dificultad": "media",
+      "explicacion": "La tabla de decisión recomienda NoSQL ante carga de datos alta, rendimiento en escritura, escalabilidad horizontal y modelos simples sin joins; y RDBMS cuando predominan las lecturas, las estructuras sofisticadas y la necesidad de consultas SQL complejas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 28
+      }
+    },
+    {
+      "id": "6f77e91063ad",
+      "enunciado": "¿Qué representa cada vector almacenado en una base de datos vectorial?",
+      "correcta": "Un objeto, como una palabra, imagen o documento, en un espacio de muchas dimensiones",
+      "distractores": [
+        "Una fila de una tabla relacional normalizada",
+        "Un par clave-valor con una clave de texto",
+        "Una relación entre dos nodos de un grafo",
+        "Una familia de columnas con versiones"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Cada vector de una base de datos vectorial corresponde a un objeto (palabra, imagen, vídeo, documento...) y expresa su ubicación a lo largo de docenas o cientos de dimensiones; la representación numérica se llama embedding.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 29
+      }
+    },
+    {
+      "id": "2556e6ef1fe3",
+      "enunciado": "Una aplicación quiere recomendar películas parecidas a las que ha visto un usuario a partir de su género, duración y año. ¿Qué tipo de base de datos encaja mejor?",
+      "correcta": "Vectorial, con búsqueda por similitud",
+      "distractores": [
+        "Clave-valor, con búsqueda exacta por clave",
+        "Relacional, con joins entre tablas normalizadas",
+        "Columnar, con familias de columnas por película",
+        "Series temporales, con agregados por ventana"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Una base de datos vectorial ubica cada película según dimensiones como duración, género o año; si los vectores están bien construidos, las películas similares quedan agrupadas y se pueden recuperar con búsquedas de similitud.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 31
+      }
+    },
+    {
+      "id": "8232e44dd8aa",
+      "enunciado": "¿Qué limitación tienen las bases de datos clave-valor?",
+      "correcta": "No ofrecen integridad intrínseca, claves foráneas ni triggers",
+      "distractores": [
+        "No soportan volúmenes de datos muy grandes",
+        "Tienen un rendimiento bajo en lecturas y escrituras",
+        "Exigen un esquema relacional fijo antes de insertar",
+        "Solo pueden ejecutarse en un único servidor"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las bases clave-valor son excelentes para volúmenes muy grandes y tienen buen rendimiento de lectura y escritura, pero son simples y carecen de verificación intrínseca de integridad, claves foráneas o triggers.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 32
+      }
+    },
+    {
+      "id": "14b12e72ccca",
+      "enunciado": "¿Sobre qué sistema se construye HBase y qué tipo de acceso aporta?",
+      "correcta": "Sobre HDFS, aportando acceso aleatorio de lectura y escritura en tiempo real",
+      "distractores": [
+        "Sobre HDFS, aportando solo acceso secuencial por lotes",
+        "Sobre Cassandra, aportando consultas SQL con joins",
+        "Sobre MongoDB, aportando almacenamiento de documentos",
+        "Sobre Amazon S3, aportando almacenamiento de objetos"
+      ],
+      "dificultad": "facil",
+      "explicacion": "HBase es una base de datos distribuida orientada a columnas construida sobre HDFS, similar a BigTable de Google, que proporciona acceso aleatorio de lectura y escritura en tiempo real a datos almacenados en HDFS.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 34
+      }
+    },
+    {
+      "id": "53db771cb1ef",
+      "enunciado": "En la arquitectura de HBase, ¿qué función cumple el WAL (Write Ahead Log)?",
+      "correcta": "Registrar las escrituras en disco para poder recuperarlas tras un fallo",
+      "distractores": [
+        "Servir como caché de lectura con política LRU",
+        "Mantener en memoria un mapa ordenado de las escrituras",
+        "Asignar regiones a los Region Servers del clúster",
+        "Almacenar en disco los KeyValues ordenados de cada región"
+      ],
+      "dificultad": "media",
+      "explicacion": "En cada Region Server, el WAL es un log de escritura en disco usado para la recuperación. La BlockCache es la caché de lectura, el MemStore la caché de escritura en memoria y los HFiles guardan los KeyValues ordenados en disco.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 35
+      }
+    },
+    {
+      "id": "d0052c4f2d86",
+      "enunciado": "Se necesita consultar con baja latencia filas individuales entre miles de millones de registros almacenados en Hadoop. ¿Por qué es preferible HBase a acceder directamente a HDFS?",
+      "correcta": "Porque HDFS solo ofrece acceso secuencial y no búsquedas rápidas por registro",
+      "distractores": [
+        "Porque HDFS no puede almacenar ficheros de gran tamaño",
+        "Porque HBase no depende de HDFS para guardar los datos",
+        "Porque HDFS ofrece acceso aleatorio pero sin tolerancia a fallos",
+        "Porque HBase procesa por lotes con mayor throughput que HDFS"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "HDFS es un sistema de ficheros distribuido para ficheros grandes, con acceso secuencial y procesamiento batch de alta latencia, sin búsquedas rápidas de registros. HBase, sobre HDFS, usa tablas hash e índices para dar acceso aleatorio de baja latencia a filas individuales.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 36
+      }
+    },
+    {
+      "id": "d6518903f138",
+      "enunciado": "¿Para qué tipo de carga son más adecuadas las bases de datos orientadas a columnas?",
+      "correcta": "Procesamiento analítico (OLAP) sobre tablas enormes",
+      "distractores": [
+        "Procesamiento transaccional (OLTP) sobre tablas pequeñas",
+        "Transacciones con joins complejos entre muchas tablas",
+        "Almacenamiento de relaciones entre nodos de un grafo",
+        "Caché en memoria de sesiones de usuario web"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las bases orientadas a filas son adecuadas para OLTP y tablas con pocas filas y columnas, mientras que las orientadas a columnas son adecuadas para OLAP y están diseñadas para tablas enormes.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 37
+      }
+    },
+    {
+      "id": "f4da8c0bec5e",
+      "enunciado": "En el modelo de datos de HBase, ¿qué define el esquema de una tabla?",
+      "correcta": "Solo las familias de columnas",
+      "distractores": [
+        "Todas las columnas y sus tipos de datos",
+        "Las claves foráneas entre tablas",
+        "Las columnas de cada familia y sus versiones",
+        "Los índices secundarios de cada columna"
+      ],
+      "dificultad": "media",
+      "explicacion": "En HBase el esquema de la tabla solo define las familias de columnas; cada familia puede tener cualquier número de columnas, que se añaden sobre la marcha, y cada celda tiene un timestamp que permite versiones.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 38
+      }
+    },
+    {
+      "id": "0d1f2df8b4e4",
+      "enunciado": "¿Cómo se recomienda resolver en HBase las consultas que en un modelo relacional requerirían un JOIN?",
+      "correcta": "Preparar los datos para que la tabla ya contenga la información cruzada",
+      "distractores": [
+        "Definir claves foráneas entre las familias de columnas",
+        "Usar un filtro de prefijo de columna sobre ambas tablas",
+        "Crear un índice secundario sobre la columna de unión",
+        "Activar el modo transaccional de los Region Servers"
+      ],
+      "dificultad": "media",
+      "explicacion": "El JOIN es un problema recurrente en HBase: en las consultas se deben eliminar los joins o preparar los datos para que la tabla ya contenga la información cruzada. El coste es el espacio, y para el procesamiento se recurre a MapReduce, Spark o Hive.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 42
+      }
+    },
+    {
+      "id": "0347725fdd2a",
+      "enunciado": "¿En qué sistemas se inspiran el diseño de distribución y el modelo de datos de Apache Cassandra?",
+      "correcta": "Distribución basada en Amazon Dynamo y modelo de datos en Google Bigtable",
+      "distractores": [
+        "Distribución basada en Google Bigtable y modelo de datos en Amazon Dynamo",
+        "Distribución basada en HDFS y modelo de datos en MongoDB",
+        "Distribución basada en ZooKeeper y modelo de datos en HBase",
+        "Distribución basada en Amazon S3 y modelo de datos en Redis"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Cassandra, creada en Facebook, basa su diseño de distribución en Amazon Dynamo (replicación sin punto único de fallo) y su modelo de datos en Google Bigtable, añadiendo el modelo de familias de columnas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 48
+      }
+    },
+    {
+      "id": "9bc8faddc931",
+      "enunciado": "¿Por qué se dice que Cassandra es descentralizada?",
+      "correcta": "Porque todos los nodos tienen el mismo rol y no hay nodo maestro",
+      "distractores": [
+        "Porque cada nodo guarda una copia completa de todos los datos",
+        "Porque un nodo maestro reparte las regiones entre los esclavos",
+        "Porque ZooKeeper coordina las escrituras entre los nodos",
+        "Porque las lecturas se sirven solo desde el nodo coordinador fijo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En Cassandra todos los nodos del clúster tienen el mismo rol: no hay un único punto de fallo ni nodo maestro, los datos se distribuyen (cada nodo contiene datos diferentes) y cualquier nodo puede dar servicio a cualquier solicitud.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 49
+      }
+    },
+    {
+      "id": "30a03c677e09",
+      "enunciado": "¿Qué limitación tiene CQL (Cassandra Query Language) respecto a SQL?",
+      "correcta": "Carece de JOIN, GROUP BY y ORDER BY",
+      "distractores": [
+        "Carece de INSERT, UPDATE y DELETE",
+        "Carece de CREATE TABLE y CREATE KEYSPACE",
+        "Carece de SELECT con cláusula WHERE",
+        "Carece de la cláusula LIMIT en consultas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "CQL se parece a SQL pero está mucho más limitado: no tiene JOINS, GROUP BY ni ORDER BY, aunque sí permite crear keyspaces y tablas, insertar, actualizar y seleccionar con LIMIT.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 50
+      }
+    },
+    {
+      "id": "17fa427d9ccf",
+      "enunciado": "En la arquitectura de Cassandra, ¿qué es una SSTable?",
+      "correcta": "El fichero en disco al que se vuelca la mem-table al alcanzar un umbral",
+      "distractores": [
+        "La estructura en memoria donde se escribe tras el commit log",
+        "El mecanismo de recuperación donde se registra cada escritura",
+        "El algoritmo probabilístico que comprueba si un elemento existe",
+        "La colección de nodos relacionados dentro de un clúster"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada escritura va primero al commit log (recuperación ante caídas) y luego a la mem-table en memoria; cuando la mem-table alcanza un umbral, sus datos se vuelcan a un fichero en disco llamado SSTable. Los Bloom filters comprueban rápidamente la pertenencia a un conjunto.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 52
+      }
+    },
+    {
+      "id": "e583311bccf1",
+      "enunciado": "Durante una escritura en Cassandra, uno de los nodos réplica está caído. ¿Qué mecanismo completa la escritura cuando el nodo vuelve a estar disponible?",
+      "correcta": "Hinted handoff",
+      "distractores": [
+        "Bloom filter",
+        "Compactación de SSTables",
+        "Partición con preservación del orden",
+        "Elección de un nuevo HMaster"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En el flujo de escritura, el nodo coordinador replica a los nodos y zonas; si un nodo está caído, el hinted handoff completa la escritura cuando el nodo vuelve. Las escrituras en SSTables y las compactaciones ocurren de forma asíncrona.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 53
+      }
+    },
+    {
+      "id": "c75396716c1b",
+      "enunciado": "Un clúster de Cassandra debe servir con frecuencia rangos de claves consecutivas accediendo al menor número posible de nodos, aunque la carga quede desequilibrada. ¿Qué tipo de partición conviene?",
+      "correcta": "Partición con preservación del orden (OPP)",
+      "distractores": [
+        "Partición aleatoria (RP)",
+        "Partición por hash consistente uniforme",
+        "Partición por réplica en cada data center",
+        "Partición por familia de columnas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La partición con preservación del orden distribuye las claves de forma natural, sin separar demasiado las similares, por lo que se accede a pocos nodos, a costa de una distribución irregular. La partición aleatoria equilibra la carga pero obliga a acceder a más nodos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 56
+      }
+    },
+    {
+      "id": "e29e9913aa0c",
+      "enunciado": "En Cassandra, ¿qué nivel de consistencia de lectura evita el retardo de comunicación entre data centers?",
+      "correcta": "LOCAL_QUORUM",
+      "distractores": [
+        "EACH_QUORUM",
+        "ALL",
+        "QUORUM",
+        "ANY"
+      ],
+      "dificultad": "media",
+      "explicacion": "LOCAL_QUORUM devuelve la grabación más reciente del quórum de réplicas que están en el mismo data center que el nodo coordinador, evitando el retardo entre data centers. EACH_QUORUM, en cambio, exige quórum en cada data center.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 57
+      }
+    },
+    {
+      "id": "fe2bb9c2c47b",
+      "enunciado": "¿Qué diferencia una familia de columnas de Cassandra de una tabla relacional?",
+      "correcta": "Distintas filas pueden tener columnas diferentes y añadirse en cualquier momento",
+      "distractores": [
+        "Todas las filas deben rellenar las mismas columnas, aunque sea con null",
+        "Las columnas se definen al crear la tabla y no pueden cambiarse",
+        "Cada fila solo puede almacenar un único par clave-valor",
+        "Las filas se relacionan entre sí mediante claves foráneas"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Cassandra, a diferencia de un RDBMS con esquema fijo, filas de una misma familia de columnas no tienen por qué compartir las mismas columnas, y se puede añadir una columna a una o varias filas en cualquier momento. Cada columna tiene nombre, valor y timestamp.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 58
+      }
+    },
+    {
+      "id": "266bfbb35bc1",
+      "enunciado": "¿A qué concepto del modelo relacional equivale un keyspace de Cassandra?",
+      "correcta": "A la base de datos",
+      "distractores": [
+        "A la tabla",
+        "A la clave primaria",
+        "Al nombre de columna",
+        "Al valor de columna"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En la equivalencia entre modelos, la base de datos corresponde al keyspace, la tabla a la familia de columnas, la clave primaria a la row key, y el nombre y valor de columna a column name/key y column value.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 60
+      }
+    },
+    {
+      "id": "66d21e6e5d7c",
+      "enunciado": "¿Qué prioriza MongoDB en el compromiso entre consistencia y disponibilidad?",
+      "correcta": "La consistencia frente a la disponibilidad",
+      "distractores": [
+        "La disponibilidad frente a la consistencia",
+        "La latencia frente a la durabilidad",
+        "La disponibilidad frente a la tolerancia a particiones",
+        "La velocidad de escritura frente a la consistencia"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MongoDB es una base de datos orientada a documentos que da prioridad a la consistencia frente a la disponibilidad, usa replicación maestro/esclavo y escala horizontalmente gracias al sharding.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 69
+      }
+    },
+    {
+      "id": "bf7aa7d9ee24",
+      "enunciado": "En un Replica Set de MongoDB configurado para permitir lecturas en los nodos secundarios, ¿qué riesgo se asume?",
+      "correcta": "Leer un dato que todavía no esté actualizado",
+      "distractores": [
+        "Perder escrituras ya confirmadas por el primario",
+        "Que los secundarios acepten escrituras en conflicto",
+        "Que el primario deje de aceptar escrituras",
+        "Que no pueda elegirse un nuevo primario tras una caída"
+      ],
+      "dificultad": "media",
+      "explicacion": "Todas las escrituras van al nodo primario, pero se puede leer de los secundarios para repartir la carga. Cuando se lee de un secundario no hay garantía de que el dato esté actualizado; solo leyendo y escribiendo en el primario se garantiza la consistencia.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 76
+      }
+    },
+    {
+      "id": "52df075ed318",
+      "enunciado": "Se quiere añadir a un Replica Set de MongoDB un nodo que vote en las elecciones pero que no almacene datos ni pueda ser primario, para tener un número suficiente de votantes con pocos servidores. ¿Qué tipo de nodo se usa?",
+      "correcta": "Arbiter",
+      "distractores": [
+        "Delayed",
+        "Hidden",
+        "Regular",
+        "Mongos"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Los nodos Arbiter solo están para votar: aseguran un número de nodos en el replica set aunque no haya tantos servidores físicos. Los Delayed votan pero guardan datos con horas de retraso para recuperación ante desastres, y los Hidden no votan y se usan para analítica.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 77
+      }
+    },
+    {
+      "id": "38132a310cc2",
+      "enunciado": "En una colección de MongoDB con sharding, una consulta de lectura NO incluye el shard-key. ¿Qué ocurre?",
+      "correcta": "La petición llega a todos los shards",
+      "distractores": [
+        "La petición se rechaza por falta de clave",
+        "La petición se envía solo al shard primario",
+        "Mongos elige un shard al azar para responder",
+        "La petición se resuelve en los config servers"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La instancia mongos usa el shard-key para determinar el chunk y el nodo que debe atender la petición. Si una operación de lectura no usa el shard-key, la petición llega a todos los shards.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 79
+      }
+    },
+    {
+      "id": "befbfab11472",
+      "enunciado": "¿Qué función cumple mongos en un despliegue de MongoDB con sharding?",
+      "correcta": "Actuar como router que dirige cada operación al shard que corresponde",
+      "distractores": [
+        "Actuar como nodo primario que recibe todas las escrituras",
+        "Almacenar los ficheros grandes divididos en fragmentos",
+        "Votar en la elección de un nuevo nodo primario",
+        "Guardar una copia retrasada de los datos para recuperación"
+      ],
+      "dificultad": "media",
+      "explicacion": "El sharding divide una colección en varios nodos y se accede a sus contenidos a través de un nodo especial que actúa como router (mongos), que usa el shard-key para decidir el chunk y el nodo.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 79
+      }
+    },
+    {
+      "id": "00ca377c6d62",
+      "enunciado": "¿En qué formato guarda MongoDB sus documentos?",
+      "correcta": "BSON, un formato tipo JSON con esquema dinámico",
+      "distractores": [
+        "Parquet, un formato columnar con esquema fijo",
+        "Avro, un formato binario con esquema obligatorio",
+        "XML, un formato jerárquico validado con XSD",
+        "CSV, un formato tabular delimitado por comas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MongoDB guarda los datos en documentos tipo JSON con un esquema dinámico llamado BSON, por lo que no existe un esquema predefinido y cada documento de una colección puede tener campos diferentes.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 80
+      }
+    },
+    {
+      "id": "f6aebfc7525b",
+      "enunciado": "¿Por qué una base de datos en grafo como Neo4j es adecuada para detectar fraude o generar recomendaciones en tiempo real?",
+      "correcta": "Porque navega las relaciones entre entidades de forma más eficiente que un modelo relacional",
+      "distractores": [
+        "Porque almacena las entidades en familias de columnas muy dispersas",
+        "Porque agrega mediciones tomadas a intervalos regulares de tiempo",
+        "Porque recupera valores por clave exacta con una latencia mínima",
+        "Porque guarda documentos JSON con un esquema totalmente dinámico"
+      ],
+      "dificultad": "media",
+      "explicacion": "En las bases de datos en grafo la información se representa como nodos y sus relaciones como aristas, lo que permite recorrerla con teoría de grafos y ofrece una navegación entre relaciones más eficiente que el modelo relacional; por eso son óptimas para buscar relaciones, como en redes sociales, fraude o recomendaciones.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 101
+      }
+    },
+    {
+      "id": "6aa00259d860",
+      "enunciado": "En el modelo de datos de InfluxDB, ¿qué diferencia a los tags de los fields?",
+      "correcta": "Los tags están indexados y los fields no",
+      "distractores": [
+        "Los fields están indexados y los tags no",
+        "Los tags son obligatorios y los fields opcionales",
+        "Los tags guardan los valores medidos y los fields los metadatos",
+        "Los tags definen la tabla y los fields el registro"
+      ],
+      "dificultad": "media",
+      "explicacion": "En InfluxDB un measurement equivale a una tabla SQL y un point a un registro. Los fields contienen los valores medidos y no están indexados; los tags registran metadatos, están indexados y son opcionales.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 117
+      }
+    }
+  ],
+  "hash": "f191cc7e72eeef8f30519a82539c8d76659da25e7633238a7df93a795024fefd",
+  "actualizado": "2026-12-08T14:36:38+00:00"
+}

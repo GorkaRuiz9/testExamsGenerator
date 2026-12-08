@@ -1,0 +1,382 @@
+{
+  "asignatura": "arquitectura-tecnologica-para-big-data",
+  "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+  "preguntas": [
+    {
+      "id": "605de21f51e5",
+      "enunciado": "¿Qué V del Big Data hace referencia a que los datos pueden ser poco fiables o contener errores?",
+      "correcta": "Veracidad",
+      "distractores": [
+        "Variedad",
+        "Valor",
+        "Volumen",
+        "Velocidad"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La veracidad se refiere a que, con tantas fuentes, algunas no estructuradas, los datos pueden ser poco fiables o tener errores, como reseñas falsas o un sensor que marca 85 °C en enero.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "bad951c1ecdb",
+      "enunciado": "Una fábrica registra 1.000 sensores cada milisegundo, pero solo le interesan las anomalías. ¿Qué V del Big Data domina en este caso?",
+      "correcta": "Valor",
+      "distractores": [
+        "Veracidad",
+        "Variedad",
+        "Volumen",
+        "Velocidad"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Aunque hay mucho volumen y velocidad, la clave del caso es separar el dato útil del ruido: no todos los datos tienen valor y hay que saber cuáles merece la pena guardar y procesar.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6f3df63ef300",
+      "enunciado": "¿Cuál es la idea clave del Big Data para resolver el problema de almacenar datos que no caben en un disco?",
+      "correcta": "Usar muchos discos baratos de hardware básico que cooperen como uno solo",
+      "distractores": [
+        "Comprar un único disco de gran capacidad y alto rendimiento",
+        "Comprimir los datos hasta que quepan en un solo servidor",
+        "Guardar solo una muestra representativa de los datos",
+        "Mover los datos antiguos a cintas magnéticas fuera de línea"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los discos enormes son carísimos, así que la idea es usar muchos discos baratos (commodity hardware) que cooperen como si fueran uno solo; por ejemplo, 64 SSD de 1 TB salen unas 5 veces más baratos por TB que un disco de 64 TB.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ec657f5656d4",
+      "enunciado": "En un sistema de ficheros distribuido, ¿qué garantiza la transparencia de localización?",
+      "correcta": "Que la ruta de un fichero no indica en qué máquina está físicamente",
+      "distractores": [
+        "Que el cliente accede a los ficheros como si fueran locales",
+        "Que los cambios de un proceso se ven de forma coherente en los demás",
+        "Que el sistema sigue funcionando aunque fallen algunos nodos",
+        "Que cada fichero se replica en varios racks distintos"
+      ],
+      "dificultad": "media",
+      "explicacion": "La transparencia de localización implica que la ruta (por ejemplo /ventas/2026/enero.csv) no dice en qué máquina está el fichero. La de acceso permite usarlo como si fuera local, la de concurrencia da coherencia entre procesos y la tolerancia a fallos mantiene el servicio.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "fb23d06f08f9",
+      "enunciado": "¿Qué componente de Apache Hadoop se encarga de decidir qué tarea se ejecuta en qué nodo?",
+      "correcta": "YARN",
+      "distractores": [
+        "HDFS",
+        "MapReduce",
+        "NameNode",
+        "DataNode"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Hadoop tiene tres piezas: HDFS para almacenar, MapReduce como modelo de programación para procesar, y YARN como gestor de recursos que decide qué tarea corre en qué nodo.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "480e8029ec5e",
+      "enunciado": "¿Qué información guarda el NameNode de HDFS?",
+      "correcta": "Los metadatos: espacio de nombres y ubicación de los bloques de cada fichero",
+      "distractores": [
+        "Los bloques de datos de los ficheros más consultados",
+        "Una réplica completa de todos los bloques del clúster",
+        "Solo los registros de latidos de los DataNodes",
+        "Los resultados intermedios de los trabajos MapReduce"
+      ],
+      "dificultad": "media",
+      "explicacion": "El NameNode gestiona el espacio de nombres (directorios, ficheros, permisos) y sabe qué bloques forman cada fichero y en qué DataNodes están, pero no guarda los datos, solo los metadatos. Los bloques los almacenan los DataNodes.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2b65fea421e5",
+      "enunciado": "¿Cuál es el tamaño de bloque por defecto en HDFS?",
+      "correcta": "128 MB",
+      "distractores": [
+        "64 MB",
+        "256 MB",
+        "32 MB",
+        "512 MB"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El bloque es la unidad mínima de almacenamiento de HDFS y en Hadoop mide 128 MB por defecto.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "983e9535ef62",
+      "enunciado": "En HDFS con tamaño de bloque de 128 MB, ¿cuántos bloques ocupa un fichero de 300 MB?",
+      "correcta": "3 bloques",
+      "distractores": [
+        "2 bloques",
+        "4 bloques",
+        "9 bloques",
+        "1 bloque"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un fichero de 300 MB se divide en 128 + 128 + 44 MB, es decir, 3 bloques; el último bloque no rellena el hueco restante.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ce1c1475cf6e",
+      "enunciado": "Con el factor de replicación 3 por defecto, ¿cómo coloca HDFS las réplicas de un bloque?",
+      "correcta": "La 1.ª en un nodo, la 2.ª en otro rack y la 3.ª en el rack de la 2.ª pero en otro nodo",
+      "distractores": [
+        "Las tres réplicas en nodos distintos de un mismo rack",
+        "Cada réplica en un rack distinto y en el nodo menos cargado",
+        "La 1.ª y la 2.ª en el mismo nodo y la 3.ª en otro rack",
+        "Las tres en el NameNode y sus nodos secundarios"
+      ],
+      "dificultad": "media",
+      "explicacion": "HDFS reparte las copias entre racks: la primera en un nodo, la segunda en otro rack y la tercera en el mismo rack que la segunda pero en otro nodo. Así sobrevive incluso a la caída de un rack entero.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a8ad58cf1573",
+      "enunciado": "Un clúster HDFS usa factor de replicación 2 y se apagan a la vez dos DataNodes. ¿Qué puede ocurrir?",
+      "correcta": "Que algunos bloques se queden sin ninguna copia viva y no puedan leerse",
+      "distractores": [
+        "Que todos los bloques sigan disponibles gracias al NameNode",
+        "Que HDFS reconstruya los bloques a partir de los metadatos",
+        "Que el NameNode pase a servir los bloques directamente",
+        "Que solo se pierda el rendimiento pero no los datos"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Con replicación 2, apagar dos DataNodes a la vez puede dejar bloques cuyas dos réplicas estaban en esos nodos: fsck mostrará bloques MISSING y la lectura fallará. El NameNode no guarda datos, así que no puede reconstruirlos.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "53cc59a9585d",
+      "enunciado": "¿Qué diferencia hay entre los comandos hdfs dfs y hadoop fs?",
+      "correcta": "hdfs dfs solo trabaja con HDFS y hadoop fs con cualquier sistema compatible con Hadoop",
+      "distractores": [
+        "hdfs dfs trabaja con cualquier sistema compatible y hadoop fs solo con HDFS",
+        "hdfs dfs administra el clúster y hadoop fs solo lee ficheros",
+        "hdfs dfs se ejecuta en el NameNode y hadoop fs en los DataNodes",
+        "hdfs dfs es la versión antigua y obsoleta de hadoop fs"
+      ],
+      "dificultad": "media",
+      "explicacion": "hdfs dfs solo habla con HDFS, mientras que hadoop fs habla con cualquier HCFS (Hadoop Compatible File System): HDFS, disco local (file://), S3 (s3a://), Azure Blob Storage, etc.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "47d746b0599c",
+      "enunciado": "¿Qué servicio de AWS ofrece Hadoop y Spark gestionados?",
+      "correcta": "Amazon EMR",
+      "distractores": [
+        "Amazon Athena",
+        "Amazon EBS",
+        "Amazon S3",
+        "Amazon EC2"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En AWS, EC2 + EBS equivale a montar Hadoop uno mismo, Amazon EMR es Hadoop/Spark gestionado y Amazon S3 es almacenamiento de objetos que Hadoop puede usar a través de s3a://.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d7ca58f9de97",
+      "enunciado": "Un fichero JSON contiene un único campo \"texto\" con el cuerpo completo de un email. ¿Cómo se clasifican en la práctica esos datos?",
+      "correcta": "Como no estructurados, porque la clasificación depende también del contenido",
+      "distractores": [
+        "Como semiestructurados, porque todo JSON lo es por definición",
+        "Como estructurados, porque JSON tiene un esquema estándar",
+        "Como semiestructurados, porque el campo tiene una etiqueta",
+        "Como estructurados, porque se puede consultar con JSONPath"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La clasificación no depende solo del formato sino también del contenido: un JSON con un único campo que contiene un email entero es, en la práctica, no estructurado.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "c2b27aa21cc7",
+      "enunciado": "¿Qué causa la sobrecarga de espacio característica del formato JSON frente a CSV?",
+      "correcta": "Que el nombre de cada campo se repite en cada objeto",
+      "distractores": [
+        "Que los números se guardan en binario de tamaño fijo",
+        "Que el esquema se incluye en la cabecera del fichero",
+        "Que cada valor se comprime de forma independiente",
+        "Que los datos se organizan por columnas en el disco"
+      ],
+      "dificultad": "media",
+      "explicacion": "JSON se serializa en texto y la misma etiqueta se repite en cada objeto; en un millón de tickets, los siete nombres de campo aparecen un millón de veces. Por eso JSON ocupó unas 2,4 veces más que CSV en el ejemplo.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6868baa3e085",
+      "enunciado": "¿Por qué los formatos columnares son más adecuados para consultas analíticas (OLAP)?",
+      "correcta": "Porque leen solo las columnas necesarias y comprimen mejor los valores parecidos",
+      "distractores": [
+        "Porque guardan cada registro completo en un solo trozo del disco",
+        "Porque permiten escribir y actualizar registros individuales más rápido",
+        "Porque almacenan los datos como texto legible por personas",
+        "Porque incluyen el esquema repetido en cada registro"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las consultas analíticas recorren millones de registros pero solo 2-3 columnas. En formato columnar se lee solo lo necesario y, como los valores parecidos van juntos, se comprimen mucho mejor. Para OLTP, que lee o escribe registros enteros, conviene almacenar por filas.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5659e1b512be",
+      "enunciado": "¿Qué formato de Big Data almacena por filas en binario, incluye el esquema en el propio fichero y es ideal para streaming con Kafka?",
+      "correcta": "Apache Avro",
+      "distractores": [
+        "Apache Parquet",
+        "Apache ORC",
+        "CSV",
+        "JSON"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Avro es un formato binario orientado a filas para serialización e intercambio, autodescriptivo (datos + esquema), con evolución de esquema y especialmente adecuado para streaming y tiempo real con Kafka. Parquet y ORC son columnares.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2c79dccc3e42",
+      "enunciado": "¿Qué formato columnar, creado en el ecosistema Hadoop para Hive, incluye índices con filtros de Bloom y min-max?",
+      "correcta": "Apache ORC",
+      "distractores": [
+        "Apache Parquet",
+        "Apache Avro",
+        "JSON Lines",
+        "SequenceFile"
+      ],
+      "dificultad": "facil",
+      "explicacion": "ORC (Optimized Row Columnar) fue creado por el equipo de Hadoop (Hive); ofrece alta compresión, predicate pushdown, codificación RLE y diccionario, e índices con filtros de Bloom y min-max.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d2eff2049a67",
+      "enunciado": "La columna «tienda» contiene: Getxo, Getxo, Getxo, Getxo, Leioa, Leioa, Bilbao, Bilbao, Bilbao. ¿Qué técnica la representaría como «Getxo ×4, Leioa ×2, Bilbao ×3»?",
+      "correcta": "Run Length Encoding (RLE)",
+      "distractores": [
+        "Dictionary encoding",
+        "Predicate pushdown",
+        "Filtro de Bloom",
+        "Compresión Snappy"
+      ],
+      "dificultad": "media",
+      "explicacion": "RLE codifica la longitud de cada racha de valores repetidos consecutivos. El dictionary encoding, en cambio, asigna un número a cada valor distinto y guarda la lista de equivalencias una sola vez.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "698b13a7adc0",
+      "enunciado": "¿Por qué técnicas como RLE y la codificación por diccionario funcionan bien en formatos columnares y mal en formatos por filas?",
+      "correcta": "Porque necesitan valores iguales juntos, y en una fila se mezclan valores de tipos distintos",
+      "distractores": [
+        "Porque solo pueden aplicarse a valores numéricos de tamaño fijo",
+        "Porque requieren que el esquema se repita en cada registro",
+        "Porque solo funcionan con ficheros de texto plano",
+        "Porque necesitan que los datos estén ordenados por fecha"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los dos trucos necesitan valores iguales juntos. En una columna todo es del mismo tipo y se repite mucho (pocas tiendas, pocas formas de pago); en una fila se mezclan valores distintos y nunca hay dos iguales seguidos.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "86a9e3e903d9",
+      "enunciado": "Una consulta busca tickets con precio > 50 en un fichero Parquet cuyo bloque indica un máximo de 12 en esa columna. ¿Qué hace el motor gracias al predicate pushdown?",
+      "correcta": "Se salta el bloque entero sin leer sus datos",
+      "distractores": [
+        "Lee el bloque completo y descarta las filas después",
+        "Descomprime solo la mitad del bloque para comprobarlo",
+        "Reordena el bloque por precio antes de filtrar",
+        "Convierte el bloque a CSV para aplicar el filtro"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Parquet guarda el mínimo y el máximo de cada columna en cada bloque; si el filtro cae fuera de ese rango, el motor puede saltarse bloques enteros sin abrirlos (predicate pushdown).",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "dea0d6252be4",
+      "enunciado": "¿Por qué elegir bien el formato de los datos reduce directamente el coste en Amazon Athena?",
+      "correcta": "Porque Athena cobra por la cantidad de datos analizados en cada consulta",
+      "distractores": [
+        "Porque Athena cobra por el número de ficheros almacenados en S3",
+        "Porque Athena cobra por las horas de servidor que usa cada consulta",
+        "Porque Athena cobra por el número de filas devueltas",
+        "Porque Athena cobra por cada tabla externa creada"
+      ],
+      "dificultad": "media",
+      "explicacion": "Athena ejecuta SQL sobre ficheros en S3 sin servidores y se paga por datos analizados (unos 5 $ por TB). La misma consulta sobre Parquet analizó unas 20 veces menos datos que sobre CSV.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "632e3fd7ada3",
+      "enunciado": "En Athena, una consulta SELECT * sobre una tabla Parquet filtrada por un único ticket_id, ¿por qué apenas aprovecha la ventaja columnar?",
+      "correcta": "Porque al pedir todas las columnas hay que leerlas todas",
+      "distractores": [
+        "Porque Parquet no admite filtros con la cláusula WHERE",
+        "Porque Athena convierte el Parquet a CSV antes de consultarlo",
+        "Porque las columnas de Parquet no están comprimidas",
+        "Porque el ticket_id no se guarda dentro del fichero Parquet"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con SELECT * Parquet tiene que leer todas las columnas, así que la ventaja columnar se reduce (aunque sigue leyendo menos que el CSV gracias a la compresión). La moraleja es pedir solo las columnas necesarias.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    }
+  ],
+  "hash": "9ba42a3c7fbc8519312b148c273b214c234d6386b8b714f506f58e2b510736b5",
+  "actualizado": "2026-12-08T14:37:47+00:00"
+}

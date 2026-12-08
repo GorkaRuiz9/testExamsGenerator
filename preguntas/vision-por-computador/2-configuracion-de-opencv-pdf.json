@@ -1,0 +1,144 @@
+{
+  "asignatura": "vision-por-computador",
+  "fichero": "2-Configuración de OpenCV.pdf",
+  "preguntas": [
+    {
+      "id": "1808c95813a7",
+      "enunciado": "¿Qué es OpenCV?",
+      "correcta": "Una biblioteca gratuita de visión por ordenador para manipular imágenes y vídeos",
+      "distractores": [
+        "Un programa comercial de edición de fotografías y retoque",
+        "Un lenguaje de programación diseñado para la visión artificial",
+        "Un sistema operativo para cámaras y dispositivos embebidos",
+        "Un formato de archivo para almacenar imágenes sin pérdidas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "OpenCV es una biblioteca de visión por ordenador gratuita que permite manipular imágenes y vídeos para tareas que van desde mostrar fotogramas de una webcam hasta enseñar a un robot a reconocer objetos.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 2
+      }
+    },
+    {
+      "id": "22e2d4f05cd4",
+      "enunciado": "¿Qué herramienta se utiliza para instalar OpenCV en Python?",
+      "correcta": "pip",
+      "distractores": [
+        "apt",
+        "npm",
+        "brew",
+        "cargo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "OpenCV se instala con pip, el gestor de paquetes de Python (por ejemplo, pip install opencv-contrib-python).",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "0002619c792a",
+      "enunciado": "¿Qué librerías adicionales de Python hay que instalar junto a OpenCV?",
+      "correcta": "NumPy y SciPy",
+      "distractores": [
+        "Pandas y Matplotlib",
+        "TensorFlow y Keras",
+        "Pillow y scikit-image",
+        "PyTorch y torchvision"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Además de OpenCV hay que instalar NumPy y SciPy con pip install numpy scipy. OpenCV representa las imágenes como arrays de NumPy.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "a628d7d99fa8",
+      "enunciado": "¿Qué comando instala OpenCV junto con sus módulos contrib?",
+      "correcta": "pip install opencv-contrib-python",
+      "distractores": [
+        "pip install opencv-python-contrib",
+        "pip install cv2-contrib",
+        "pip install opencv --contrib",
+        "pip install contrib-opencv"
+      ],
+      "dificultad": "media",
+      "explicacion": "El paquete se llama opencv-contrib-python. El resto de nombres no corresponden a paquetes de OpenCV en pip.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "4b0ca13eba60",
+      "enunciado": "Tras ejecutar pip install opencv-contrib-python, un alumno abre el intérprete de Python, escribe import cv2 y no aparece ningún mensaje. ¿Qué se concluye?",
+      "correcta": "OpenCV está instalado correctamente",
+      "distractores": [
+        "La importación ha fallado sin mostrar el error",
+        "Falta ejecutar cv2.__version__ para cargarlo",
+        "Hay que instalar también el paquete cv2",
+        "OpenCV solo funciona dentro de un script"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Si import cv2 no devuelve ningún error, la biblioteca está instalada. cv2.__version__ sirve solo para consultar la versión, no para cargarla.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "ffc17f8e90e8",
+      "enunciado": "Un alumno intenta instalar OpenCV escribiendo pip install cv2 porque es el nombre que usa en import. ¿Cuál es el error?",
+      "correcta": "El paquete de pip se llama distinto del módulo que se importa",
+      "distractores": [
+        "OpenCV no puede instalarse mediante pip",
+        "Hay que instalar NumPy después de OpenCV",
+        "El módulo que se importa se llama opencv",
+        "pip solo instala paquetes desde un script"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Se instala con pip install opencv-contrib-python, pero se importa con import cv2: el nombre del paquete y el del módulo no coinciden.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "2980e1c25cc3",
+      "enunciado": "¿Con qué instrucción se importa OpenCV en un programa de Python?",
+      "correcta": "import cv2",
+      "distractores": [
+        "import opencv",
+        "import cv",
+        "import opencv_contrib",
+        "import cvlib"
+      ],
+      "dificultad": "media",
+      "explicacion": "Aunque el paquete de pip se llama opencv-contrib-python, el módulo que se importa es cv2.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "7ea300080710",
+      "enunciado": "¿Cómo se consulta la versión de OpenCV instalada desde el intérprete de Python?",
+      "correcta": "cv2.__version__",
+      "distractores": [
+        "cv2.getVersion()",
+        "cv2.__name__",
+        "cv2.info()",
+        "cv2.__release__"
+      ],
+      "dificultad": "media",
+      "explicacion": "La versión se obtiene con el atributo cv2.__version__, siguiendo la convención de Python para la versión de un módulo.",
+      "fuente": {
+        "fichero": "2-Configuración de OpenCV.pdf",
+        "pagina": 5
+      }
+    }
+  ],
+  "hash": "4e04e9eae2864cfeb444eab0d4a480288ebdbba4ee83dce2b7fa69b1ab460535",
+  "actualizado": "2026-12-07T17:44:39+00:00"
+}
