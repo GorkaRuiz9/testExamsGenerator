@@ -375,8 +375,348 @@
         "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
         "pagina": null
       }
+    },
+    {
+      "id": "6097f42edaf2",
+      "enunciado": "En un sistema de ficheros distribuido, ¿qué objetivo de diseño garantiza que, si un proceso modifica un fichero, los demás vean el cambio de forma coherente?",
+      "correcta": "Transparencia de concurrencia",
+      "distractores": [
+        "Transparencia de acceso",
+        "Transparencia de localización",
+        "Tolerancia a fallos",
+        "Factor de replicación"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La transparencia de concurrencia asegura que los cambios de un proceso se ven de forma coherente desde los demás. La de acceso hace que los ficheros remotos parezcan locales, y la de localización oculta en qué máquina está cada fichero.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "74da5f2fbae2",
+      "enunciado": "¿Qué pieza de Apache Hadoop es el modelo de programación paralelo y distribuido que se encarga de procesar los datos?",
+      "correcta": "MapReduce",
+      "distractores": [
+        "HDFS",
+        "YARN",
+        "NameNode",
+        "Avro"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Hadoop tiene tres piezas: HDFS almacena, MapReduce procesa y YARN coordina los recursos, decidiendo qué tarea corre en cada nodo.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "54ddf2c92d9b",
+      "enunciado": "¿En qué sistema de ficheros se basa el diseño de HDFS?",
+      "correcta": "Google File System",
+      "distractores": [
+        "Amazon S3",
+        "Network File System",
+        "Ceph File System",
+        "GlusterFS"
+      ],
+      "dificultad": "facil",
+      "explicacion": "HDFS se basa en el Google File System. Funciona sobre hardware básico, es muy tolerante a fallos y sigue un patrón maestro-trabajador (NameNode y DataNodes).",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "21fe741a2eff",
+      "enunciado": "Según la clasificación de datos del tema, ¿cómo se clasifica un fichero CSV exportado del banco con los movimientos de una cuenta?",
+      "correcta": "Semiestructurado",
+      "distractores": [
+        "Estructurado",
+        "No estructurado",
+        "Binario",
+        "Columnar"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En la clasificación del tema, el CSV es semiestructurado: tiene marcas (los separadores), pero no un esquema definido ni tipos de datos.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "eef457086b26",
+      "enunciado": "¿Qué esquema de URI usa Hadoop para tratar un bucket de Amazon S3 como un Hadoop Compatible File System?",
+      "correcta": "s3a://",
+      "distractores": [
+        "hdfs://",
+        "file://",
+        "s3fs://",
+        "aws://"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Hadoop accede a S3 con el conector s3a, por ejemplo con hadoop fs -ls s3a://mi-bucket/raw/. hdfs:// apunta a HDFS y file:// al disco local.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "32130bf6180e",
+      "enunciado": "Un hospital combina en un mismo análisis analíticas en tablas, informes médicos en texto libre y radiografías. ¿Qué V del Big Data domina?",
+      "correcta": "Variedad",
+      "distractores": [
+        "Volumen",
+        "Velocidad",
+        "Veracidad",
+        "Valor"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La Variedad aparece cuando hay tipos de datos muy diferentes y de fuentes distintas: tablas, texto libre e imágenes en el mismo análisis.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3c94e56a9d83",
+      "enunciado": "En HDFS, ¿cuál de estas tareas corresponde a un DataNode?",
+      "correcta": "Crear, borrar y replicar bloques cuando el NameNode lo ordena",
+      "distractores": [
+        "Gestionar el espacio de nombres de directorios y permisos",
+        "Decidir en qué DataNodes se colocan las réplicas de cada bloque",
+        "Ejecutar las operaciones de abrir, cerrar y renombrar ficheros",
+        "Guardar la relación entre cada fichero y sus bloques"
+      ],
+      "dificultad": "media",
+      "explicacion": "El DataNode gestiona los discos de su máquina, guarda los bloques, atiende las lecturas y escrituras de los clientes y crea, borra o replica bloques por orden del NameNode. El espacio de nombres y los metadatos de ubicación son cosa del NameNode.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "72cd342e81ed",
+      "enunciado": "¿Cuál de las siguientes es una limitación del formato CSV para Big Data?",
+      "correcta": "Todos los valores son texto y no admite objetos anidados ni colecciones",
+      "distractores": [
+        "Repite el nombre de cada campo en todas las filas del fichero",
+        "Necesita un esquema externo en Avro para poder leerse",
+        "Solo puede leerse en orden columnar y no por filas",
+        "Obliga a comprimir cada fichero con Snappy o Gzip"
+      ],
+      "dificultad": "media",
+      "explicacion": "El CSV no tiene tipos (todo es texto), no admite anidamiento, no tiene índices ni esquema estándar, se corrompe fácilmente y no se comprime de forma eficiente. Repetir el nombre de cada campo es un problema del JSON, no del CSV.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "05e52d3fe0a0",
+      "enunciado": "Respecto al esquema, ¿qué limitación presenta el formato JSON?",
+      "correcta": "Existe JSON Schema, pero el esquema no viaja dentro del documento",
+      "distractores": [
+        "No existe ningún estándar para describir su esquema",
+        "El esquema va embebido y obliga a reescribir el fichero al cambiar",
+        "Solo admite esquemas planos sin objetos anidados",
+        "El esquema se define con un fichero CSV de cabecera"
+      ],
+      "dificultad": "media",
+      "explicacion": "Existe JSON Schema (IETF), pero no va dentro del documento JSON. Avro, en cambio, sí lleva el esquema embebido en el propio fichero.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "afb70a1bf6d6",
+      "enunciado": "Una caja registradora guarda cada ticket nuevo y a veces consulta un ticket completo por su identificador. ¿Qué tipo de almacenamiento encaja mejor con esta carga?",
+      "correcta": "Por filas, porque cada ticket queda junto en un solo trozo del disco",
+      "distractores": [
+        "Por columnas, porque solo se leen dos o tres columnas a la vez",
+        "Por columnas, porque RLE comprime mejor cada ticket individual",
+        "Por filas, porque permite saltar bloques con estadísticas min-max",
+        "Por columnas, porque el predicate pushdown evita leer el ticket"
+      ],
+      "dificultad": "media",
+      "explicacion": "Es una carga operacional (OLTP): se lee o escribe un registro entero cada vez, y el almacenamiento por filas lo guarda contiguo. El columnar conviene en analítica (OLAP), donde se recorren millones de filas pero pocas columnas.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7054a385a784",
+      "enunciado": "En la medición con 1 millón de tickets de supermercado, ¿qué formato ocupó menos espacio en disco?",
+      "correcta": "ORC con compresión zlib",
+      "distractores": [
+        "Parquet con compresión snappy",
+        "Avro con compresión deflate",
+        "CSV sin comprimir",
+        "JSON en líneas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los tamaños medidos fueron: JSON 138,9 MB, CSV 57,9 MB, Avro 15,6 MB, Parquet 14,3 MB y ORC 10,4 MB. ORC ocupó el 18 % del CSV.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ac9942d8ebdf",
+      "enunciado": "En un data lake sobre S3, ¿qué indica la convención de separar los prefijos raw/ y curated/?",
+      "correcta": "raw/ guarda los datos tal cual llegan y curated/ los datos ya optimizados",
+      "distractores": [
+        "raw/ guarda los datos comprimidos y curated/ los datos sin comprimir",
+        "raw/ guarda los resultados de Athena y curated/ los datos de origen",
+        "raw/ guarda los datos privados y curated/ los datos públicos",
+        "raw/ guarda los datos en Parquet y curated/ los datos en CSV"
+      ],
+      "dificultad": "media",
+      "explicacion": "Es habitual tener una zona raw/ con los datos tal como llegan (CSV, JSON) y una zona curated/ con los datos optimizados para consultar (Parquet, ORC).",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ab1354cfbe3c",
+      "enunciado": "Al crear una tabla externa en Amazon Athena, ¿a qué apunta su cláusula LOCATION?",
+      "correcta": "A una carpeta (prefijo) de S3 que contiene los ficheros",
+      "distractores": [
+        "A un único fichero concreto dentro del bucket",
+        "A una base de datos relacional en Amazon RDS",
+        "A un directorio de HDFS dentro de la instancia EC2",
+        "A la carpeta donde Athena guarda los resultados"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada tabla de Athena apunta a una carpeta de S3, no a un fichero: lee todos los ficheros que haya bajo ese prefijo. Por eso cada formato se sube a su propia carpeta.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "213557cc4f90",
+      "enunciado": "Tras crear en Athena una tabla PARTITIONED BY (mes string) sobre carpetas mes=2026-01/, mes=2026-02/…, ¿para qué se ejecuta MSCK REPAIR TABLE?",
+      "correcta": "Para descubrir las carpetas de partición en S3 y registrarlas",
+      "distractores": [
+        "Para convertir los ficheros CSV de cada carpeta a Parquet",
+        "Para borrar las particiones vacías y compactar los ficheros",
+        "Para reparar los bloques corruptos de los ficheros Parquet",
+        "Para recalcular las estadísticas min-max de cada columna"
+      ],
+      "dificultad": "media",
+      "explicacion": "MSCK REPAIR TABLE recorre la ubicación de la tabla, descubre las carpetas de partición que hay en S3 y las registra en el catálogo, para que las consultas las tengan en cuenta.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "558b6f13960a",
+      "enunciado": "¿Para qué se asigna el perfil de instancia LabInstanceProfile a la EC2 del Learner Lab?",
+      "correcta": "Para obtener credenciales temporales del rol LabRole y usar S3 sin copiar claves",
+      "distractores": [
+        "Para poder conectarse por SSH con la clave labsuser.pem",
+        "Para abrir en el security group los puertos de las interfaces web",
+        "Para que el script de user data se ejecute en cada arranque",
+        "Para ampliar la memoria de la instancia hasta 8 GiB"
+      ],
+      "dificultad": "media",
+      "explicacion": "El perfil de instancia da a la máquina credenciales temporales del rol LabRole, así que la CLI de AWS y el conector s3a pueden acceder a S3 sin guardar claves. aws sts get-caller-identity mostrará assumed-role/LabRole.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3998f3b618f8",
+      "enunciado": "¿Por qué se accede a la interfaz web del NameNode (puerto 9870) mediante un túnel SSH en lugar de abrir el puerto en el security group?",
+      "correcta": "Para no exponer el puerto a Internet y que el tráfico viaje cifrado por SSH",
+      "distractores": [
+        "Porque el NameNode solo acepta conexiones procedentes de S3",
+        "Porque el Learner Lab no permite crear security groups",
+        "Porque el túnel SSH acelera la replicación de los bloques",
+        "Porque la interfaz web solo funciona con EC2 Instance Connect"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con ssh -N -L 9870:localhost:9870 se lleva el puerto de la EC2 al ordenador local. Así no se abre el puerto a Internet y el tráfico va cifrado; la misma técnica se usa para NiFi y Elasticsearch.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2aa9318abf70",
+      "enunciado": "Se guarda en HDFS un fichero de 700 MB con bloques de 128 MB y factor de replicación 3. ¿Cuántos bloques tiene y cuánto espacio de disco ocupa en total?",
+      "correcta": "6 bloques y 2.100 MB",
+      "distractores": [
+        "6 bloques y 2.304 MB",
+        "5 bloques y 2.100 MB",
+        "6 bloques y 700 MB",
+        "18 bloques y 2.304 MB"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "700/128 da 5 bloques llenos de 128 MB y un último de 60 MB: 6 bloques. El último bloque no se rellena hasta 128 MB, así que el espacio real es 700 MB × 3 réplicas = 2.100 MB.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "bea29a936d0d",
+      "enunciado": "Una tabla de Athena está particionada por mes en carpetas mes=AAAA-MM/. ¿Qué ocurre al ejecutar SELECT sum(precio) ... WHERE mes = '2026-03'?",
+      "correcta": "Athena solo abre la carpeta mes=2026-03 y analiza menos datos",
+      "distractores": [
+        "Athena lee todas las carpetas y luego descarta los otros meses",
+        "Athena usa los filtros de Bloom de ORC para saltarse filas",
+        "Athena convierte la carpeta de marzo a CSV antes de sumar",
+        "Athena lee solo la columna mes de todas las particiones"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Es el partition pruning: como el filtro coincide con la columna de partición, Athena ni siquiera abre las carpetas de los otros meses, así que analiza (y cobra) muchos menos datos que filtrando por fecha sobre una tabla sin particionar.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7d8b3c331db8",
+      "enunciado": "En un clúster HDFS con replicación 2 y tres DataNodes, se apaga un DataNode y se espera a que el NameNode deje de recibir sus latidos. ¿Qué hace entonces el NameNode?",
+      "correcta": "Lo marca como muerto y copia los bloques infra-replicados a otro DataNode vivo",
+      "distractores": [
+        "Bloquea las lecturas hasta que el DataNode vuelva a arrancar",
+        "Marca como perdidos todos los bloques que tenía ese DataNode",
+        "Reduce el factor de replicación a 1 para todo el clúster",
+        "Copia él mismo los bloques del nodo caído en su disco local"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Sin latidos, el NameNode da el DataNode por muerto. Los bloques que tenían réplica en él quedan infra-replicados, y el NameNode ordena copiarlos a otro DataNode vivo hasta volver a 2 réplicas. El fichero sigue legible y en estado HEALTHY.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "739a41a955ef",
+      "enunciado": "Una tabla de 5 filas tiene las columnas id, tienda, precio y pago (20 celdas). ¿Cuántas celdas lee la consulta SELECT tienda, SUM(precio) ... GROUP BY tienda en un formato por filas y en uno columnar?",
+      "correcta": "20 por filas y 10 por columnas",
+      "distractores": [
+        "20 por filas y 5 por columnas",
+        "10 por filas y 10 por columnas",
+        "10 por filas y 20 por columnas",
+        "20 por filas y 20 por columnas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Por filas hay que leer cada fila entera: las 20 celdas. En columnar solo se leen las columnas tienda y precio: 2 × 5 = 10 celdas. Con millones de filas y decenas de columnas, la diferencia es enorme.",
+      "fuente": {
+        "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
+        "pagina": null
+      }
     }
   ],
   "hash": "9ba42a3c7fbc8519312b148c273b214c234d6386b8b714f506f58e2b510736b5",
-  "actualizado": "2026-12-08T14:37:47+00:00"
+  "actualizado": "2026-12-12T13:49:08+00:00"
 }

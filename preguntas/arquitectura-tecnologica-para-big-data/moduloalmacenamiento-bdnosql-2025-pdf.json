@@ -596,8 +596,348 @@
         "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
         "pagina": 117
       }
+    },
+    {
+      "id": "e3ef6574f69f",
+      "enunciado": "¿Cuál es el tamaño máximo de un documento (incluidos sus subdocumentos) en MongoDB?",
+      "correcta": "16 MB",
+      "distractores": [
+        "4 MB",
+        "64 MB",
+        "128 MB",
+        "1 GB"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MongoDB limita cada documento BSON, con sus subdocumentos, a 16 MB. Este límite condiciona el diseño: por ejemplo, decidir si se empotra una lista grande dentro de un documento.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 83
+      }
+    },
+    {
+      "id": "2f10f11a7992",
+      "enunciado": "¿Cómo se llama el lenguaje de consulta propio de Neo4j para explorar las conexiones entre la información?",
+      "correcta": "Cypher",
+      "distractores": [
+        "CQL",
+        "Flux",
+        "GQL",
+        "InfluxQL"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Neo4j usa Cypher, un lenguaje propio pensado para recorrer nodos y relaciones. CQL es de Cassandra, GQL de BigTable, y Flux e InfluxQL de InfluxDB.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 103
+      }
+    },
+    {
+      "id": "996e2b86f823",
+      "enunciado": "¿En qué lenguaje de programación está escrita la base de datos de series temporales InfluxDB?",
+      "correcta": "Go",
+      "distractores": [
+        "Java",
+        "C++",
+        "Scala",
+        "Erlang"
+      ],
+      "dificultad": "facil",
+      "explicacion": "InfluxDB está escrita en Go, no tiene dependencias externas y es distribuida. Cassandra, HBase y Neo4j, en cambio, están implementadas en Java.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 113
+      }
+    },
+    {
+      "id": "510eb51d7102",
+      "enunciado": "Dentro del TICK Stack, ¿qué componente se encarga de visualizar y representar gráficamente las series temporales almacenadas en InfluxDB?",
+      "correcta": "Chronograf",
+      "distractores": [
+        "Telegraf",
+        "Kapacitor",
+        "Flux",
+        "Enterprise Manager"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En el TICK Stack, Telegraf recoge los datos, InfluxDB los almacena, Chronograf los visualiza y Kapacitor se ocupa de las alertas, el ETL y la detección de anomalías.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 115
+      }
+    },
+    {
+      "id": "aac864a59cb8",
+      "enunciado": "¿Cuántos bytes ocupa un ObjectId generado automáticamente por MongoDB para el campo _id?",
+      "correcta": "12 bytes",
+      "distractores": [
+        "8 bytes",
+        "16 bytes",
+        "24 bytes",
+        "32 bytes"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El ObjectId ocupa 12 bytes: 4 de timestamp, 3 de identificador de máquina, 2 de identificador de proceso y 3 de contador.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 86
+      }
+    },
+    {
+      "id": "35ca9759cade",
+      "enunciado": "¿Cómo se llama la retention policy que InfluxDB crea por defecto, con duración infinita y factor de replicación 1?",
+      "correcta": "autogen",
+      "distractores": [
+        "default",
+        "infinite",
+        "one_day_only",
+        "standard"
+      ],
+      "dificultad": "facil",
+      "explicacion": "autogen es la retention policy por defecto de InfluxDB: DURATION = INF, REPLICATION = 1 y SHARD DURATION = 7d.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 121
+      }
+    },
+    {
+      "id": "a210dfa5af69",
+      "enunciado": "En la arquitectura de HBase, ¿qué función cumple el HMaster?",
+      "correcta": "Asignar las regiones a los Region Servers y gestionar la creación y el borrado de tablas",
+      "distractores": [
+        "Guardar en disco el Write Ahead Log de cada región para la recuperación",
+        "Almacenar en memoria las escrituras recientes ordenadas por clave",
+        "Servir directamente las lecturas de los clientes desde su caché",
+        "Mantener los ficheros HFile ordenados dentro de los DataNodes"
+      ],
+      "dificultad": "media",
+      "explicacion": "El HMaster asigna las regiones a los Region Servers y atiende operaciones como crear o borrar tablas. ZooKeeper monitoriza los Region Servers, y el WAL, la MemStore y los HFiles pertenecen a cada Region Server.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 34
+      }
+    },
+    {
+      "id": "667fe3f6e152",
+      "enunciado": "En un Region Server de HBase, ¿qué componente actúa como caché de lectura con política de expulsión LRU?",
+      "correcta": "BlockCache",
+      "distractores": [
+        "MemStore",
+        "HFile",
+        "WAL",
+        "HMaster"
+      ],
+      "dificultad": "media",
+      "explicacion": "La BlockCache es la caché de lectura del Region Server y expulsa por LRU. La MemStore es la caché de escritura, ordenada en memoria; los HFiles guardan los KeyValues ordenados en disco, y el WAL sirve para la recuperación.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 34
+      }
+    },
+    {
+      "id": "505e865a9139",
+      "enunciado": "En un ReplicaSet de MongoDB, ¿qué tipo de nodo NO vota, nunca puede ser primario y se usa a menudo para analítica?",
+      "correcta": "Hidden",
+      "distractores": [
+        "Arbiter",
+        "Delayed",
+        "Regular",
+        "Secondary"
+      ],
+      "dificultad": "media",
+      "explicacion": "El nodo hidden no vota ni puede ser primario, y suele dedicarse a la analítica. El arbiter y el delayed sí votan, aunque tampoco pueden ser primarios. El regular puede ser primario o secundario.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 78
+      }
+    },
+    {
+      "id": "d74794403915",
+      "enunciado": "Al configurar el modo de escritura de un ReplicaSet de MongoDB, ¿qué indica el parámetro w?",
+      "correcta": "El número de nodos que deben reconocer la escritura",
+      "distractores": [
+        "Si los datos se escriben en el journal del nodo maestro",
+        "La prioridad del nodo en la elección de un nuevo primario",
+        "El número de shards entre los que se reparte la colección",
+        "El tiempo máximo de espera antes de reintentar la escritura"
+      ],
+      "dificultad": "media",
+      "explicacion": "w fija cuántos nodos deben confirmar la escritura. Con tres nodos, w=2 o w='majority' son valores razonables. El journal se controla con el parámetro j.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 77
+      }
+    },
+    {
+      "id": "dba9fb4176ba",
+      "enunciado": "En el modelo de datos de InfluxDB, ¿qué combinación define una serie (series)?",
+      "correcta": "Retention policy, measurement y tag set",
+      "distractores": [
+        "Timestamp, field set y measurement",
+        "Measurement, field set y tag set",
+        "Retention policy, shard group y timestamp",
+        "Database, measurement y field set"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una serie es la colección de datos que comparten retention policy, measurement y tag set. Un point añade a la serie un timestamp y un field set.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 123
+      }
+    },
+    {
+      "id": "b929476c05b1",
+      "enunciado": "¿Qué garantía transaccional ofrece MongoDB de forma nativa, según su modelo clásico?",
+      "correcta": "Atomicidad de las operaciones a nivel de un único documento",
+      "distractores": [
+        "Transacciones ACID completas entre varias colecciones",
+        "Atomicidad a nivel de colección mediante bloqueo global",
+        "Commit en dos fases automático entre varios documentos",
+        "Aislamiento serializable entre todos los shards"
+      ],
+      "dificultad": "media",
+      "explicacion": "MongoDB garantiza que los cambios sobre un documento se ven todos o ninguno. Para operaciones sobre varios documentos hay que implementar un two-phase commit en la aplicación o tolerar algo de inconsistencia.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 95
+      }
+    },
+    {
+      "id": "3aaab5b7c739",
+      "enunciado": "¿Cuáles son los dos objetivos de alto nivel que debe perseguir el diseño de un modelo de datos en Cassandra?",
+      "correcta": "Distribuir los datos uniformemente por el clúster y minimizar las particiones leídas",
+      "distractores": [
+        "Normalizar las tablas y minimizar el número de keyspaces creados",
+        "Concentrar los datos en pocos nodos y maximizar las réplicas locales",
+        "Evitar las super-columns y usar siempre consistencia ALL",
+        "Replicar cada tabla en todos los nodos y usar índices secundarios"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las reglas básicas de modelado en Cassandra son repartir los datos de manera uniforme por el clúster y que cada consulta lea el menor número posible de particiones.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 62
+      }
+    },
+    {
+      "id": "019e3e4e7aef",
+      "enunciado": "En Cassandra, ¿qué nivel de consistencia de escritura solo exige que la escritura se realice en al menos un nodo cualquiera?",
+      "correcta": "ANY",
+      "distractores": [
+        "ONE",
+        "QUORUM",
+        "LOCAL_QUORUM",
+        "ALL"
+      ],
+      "dificultad": "media",
+      "explicacion": "ANY solo exige que la escritura llegue a algún nodo. ONE exige que quede en el Commit Log y la MemTable de al menos un nodo de réplica, y QUORUM, LOCAL_QUORUM y ALL piden más réplicas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 57
+      }
+    },
+    {
+      "id": "2d53226c346b",
+      "enunciado": "¿Por qué InfluxDB organiza los datos en shards que cubren bloques contiguos de tiempo?",
+      "correcta": "Porque así es muy eficiente eliminar los datos antiguos",
+      "distractores": [
+        "Porque así se evitan las retention policies",
+        "Porque así cada shard guarda un único measurement",
+        "Porque así los tags dejan de necesitar índice",
+        "Porque así se permiten las JOIN entre measurements"
+      ],
+      "dificultad": "media",
+      "explicacion": "Cada shard contiene un conjunto de series durante un intervalo de tiempo y se guarda como fichero en disco. Por eso, borrar los datos viejos consiste en eliminar los shards caducados.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 127
+      }
+    },
+    {
+      "id": "022e69c86695",
+      "enunciado": "¿Cuál de los siguientes es un inconveniente de InfluxDB?",
+      "correcta": "Escribir datos con marcas de tiempo desordenadas es lento",
+      "distractores": [
+        "Hay que declarar el esquema antes de insertar datos",
+        "Los tags no se indexan y las búsquedas por ellos son lentas",
+        "No admite borrar automáticamente los datos antiguos",
+        "Escribir en orden temporal ascendente es especialmente lento"
+      ],
+      "dificultad": "media",
+      "explicacion": "InfluxDB está optimizada para escrituras en orden temporal ascendente, que son muy rápidas; las escrituras con tiempos aleatorios son lentas. Además, no tiene JOIN y limita las actualizaciones y los borrados.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 130
+      }
+    },
+    {
+      "id": "d70e485906dd",
+      "enunciado": "Una aplicación sobre InfluxDB guarda la temperatura medida por sensores de varias ciudades y suele agrupar las consultas por ciudad y calcular medias de temperatura. ¿Qué diseño sigue las buenas prácticas?",
+      "correcta": "Ciudad como tag y temperatura como field",
+      "distractores": [
+        "Ciudad como field y temperatura como tag",
+        "Ciudad y temperatura, ambas como tags",
+        "Ciudad y temperatura, ambas como fields",
+        "Un measurement distinto para cada ciudad"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Lo que se consulta a menudo o se usa en GROUP BY debe ir en tags, que se indexan. Los datos numéricos sobre los que se aplican funciones como la media van en fields. Poner la temperatura como tag dispararía la cardinalidad de series.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 126
+      }
+    },
+    {
+      "id": "afef6f23f4dd",
+      "enunciado": "En MongoDB, cada nave tiene como mucho tres instructores, que se consultan siempre junto a la nave. ¿Qué modelado se recomienda?",
+      "correcta": "Un array dentro del documento de la nave",
+      "distractores": [
+        "Una colección de instructores que referencie a la nave",
+        "Una colección intermedia con pares nave-instructor",
+        "Un documento por instructor con la nave duplicada",
+        "Una colección de naves por cada instructor"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Hay que distinguir una relación 1-N de una 1-pocos. En una 1-pocos que se lee junta conviene un array en el propio documento: es más rápido y no hay riesgo de llegar a 16 MB. En una 1-N grande se enlaza desde la colección del lado «muchos».",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 92
+      }
+    },
+    {
+      "id": "6ba96c8a4689",
+      "enunciado": "Un equipo quiere usar en MongoDB como shard-key un campo de estado de pedido que cambia varias veces a lo largo de la vida del documento. ¿Por qué incumple las condiciones de un shard-key?",
+      "correcta": "Porque el valor del shard-key no puede modificarse",
+      "distractores": [
+        "Porque el shard-key debe ser siempre el campo _id",
+        "Porque el shard-key no puede formar parte de ningún índice",
+        "Porque el shard-key solo admite valores numéricos",
+        "Porque el shard-key debe tener una cardinalidad muy baja"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Las condiciones del shard-key son: todo documento lo tiene, su valor no puede modificarse, debe ser parte de un índice (el primer campo si es compuesto) y debe tener cardinalidad suficiente para usar todos los shards. Un campo que cambia incumple la segunda.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 79
+      }
+    },
+    {
+      "id": "32eeddafc824",
+      "enunciado": "En un conjunto de datos, cada registro único se identifica por una marca de tiempo más el identificador de un cliente. ¿Qué tipo de datos son probablemente?",
+      "correcta": "Datos de panel",
+      "distractores": [
+        "Series temporales puras",
+        "Datos transversales",
+        "Eventos irregulares",
+        "Métricas regulares"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Si basta la marca de tiempo para identificar un registro, son series temporales; si hace falta algo distinto del tiempo, son transversales; si hace falta la marca de tiempo más un identificador, son datos de panel.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+        "pagina": 112
+      }
     }
   ],
   "hash": "f191cc7e72eeef8f30519a82539c8d76659da25e7633238a7df93a795024fefd",
-  "actualizado": "2026-12-08T14:36:38+00:00"
+  "actualizado": "2026-12-12T13:47:49+00:00"
 }

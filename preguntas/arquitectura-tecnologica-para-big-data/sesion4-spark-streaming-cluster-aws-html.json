@@ -562,8 +562,348 @@
         "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
         "pagina": null
       }
+    },
+    {
+      "id": "cf51f7402a8c",
+      "enunciado": "En una aplicación Spark, ¿qué información recoge el objeto SparkConf?",
+      "correcta": "El nombre de la aplicación y el clúster (master) al que se conecta",
+      "distractores": [
+        "Las particiones en que se divide cada RDD",
+        "El esquema de columnas de cada DataFrame",
+        "La lista de transformaciones pendientes",
+        "Las variables broadcast de la aplicación"
+      ],
+      "dificultad": "facil",
+      "explicacion": "SparkConf es la «ficha» de la aplicación: con setAppName y setMaster se indican su nombre y el clúster al que se conecta. Con ella se crea el SparkContext.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "079b26ef7af9",
+      "enunciado": "¿Qué método de un DataFrame de Spark muestra cada columna con su tipo de dato?",
+      "correcta": "printSchema()",
+      "distractores": [
+        "describe()",
+        "show()",
+        "columns",
+        "collect()"
+      ],
+      "dificultad": "facil",
+      "explicacion": "df.printSchema() dibuja el esquema, con cada columna y su tipo. columns da solo los nombres, show() enseña filas, describe() da estadísticas básicas y collect() trae todas las filas al driver.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9992a4b68de2",
+      "enunciado": "¿En qué lenguajes existe la API Dataset de Spark?",
+      "correcta": "Solo en Scala y Java",
+      "distractores": [
+        "Solo en Python y R",
+        "En Scala, Java, Python y R",
+        "Solo en Python",
+        "Solo en SQL"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El Dataset existe en Scala y Java. Python no lo tiene, aunque, por ser un lenguaje dinámico, ya disfruta de casi todas sus ventajas. El DataFrame sí existe en Scala, Java, Python y R.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d9c9fa4d4251",
+      "enunciado": "En Apache Flink, ¿qué componente coordina la ejecución de los trabajos?",
+      "correcta": "JobManager",
+      "distractores": [
+        "TaskManager",
+        "SparkContext",
+        "NodeManager",
+        "Executor"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En Flink, el JobManager coordina la ejecución (dentro tiene un ResourceManager, un Dispatcher y un JobMaster por trabajo). Los TaskManagers son los trabajadores que ejecutan las tareas.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "af135593e06c",
+      "enunciado": "¿Qué sumidero de Structured Streaming ejecuta el código que quiera el programador con cada fila del resultado?",
+      "correcta": "Foreach",
+      "distractores": [
+        "Consola",
+        "Memoria",
+        "Kafka",
+        "Rate"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El sumidero Foreach ejecuta código propio con cada fila. Consola y memoria sirven para depurar, Kafka publica en topics y rate es una fuente de pruebas, no un sumidero.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "52df839de923",
+      "enunciado": "¿Qué significa ejecutar Spark con master local[*]?",
+      "correcta": "Que Spark corre en una sola máquina, sin clúster",
+      "distractores": [
+        "Que Spark se reparte por todos los nodos de YARN",
+        "Que Spark usa el clúster standalone por defecto",
+        "Que el driver corre dentro del clúster de Kubernetes",
+        "Que Spark lee los datos solo del disco local de cada nodo"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Con local[*] Spark corre en una sola máquina, sin gestor de clúster. En un clúster, el SparkContext se conecta a un gestor (standalone, YARN, Kubernetes o Mesos) que le consigue ejecutores.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "42c733ee350a",
+      "enunciado": "¿Cuándo resulta cómodo usar Spark standalone como gestor de clúster?",
+      "correcta": "Cuando en el clúster solo se van a lanzar trabajos Spark",
+      "distractores": [
+        "Cuando el clúster se comparte con MapReduce y Hive",
+        "Cuando se necesitan colas y seguridad entre departamentos",
+        "Cuando los trabajos deben ejecutarse sobre Kubernetes",
+        "Cuando el driver tiene que ejecutarse dentro de YARN"
+      ],
+      "dificultad": "media",
+      "explicacion": "Spark standalone es la forma más sencilla de tener un clúster Spark y es cómoda si solo se lanzan trabajos Spark, pero no tiene seguridad ni colas. Para compartir el clúster con MapReduce o Hive conviene YARN.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ecab82554dea",
+      "enunciado": "¿Por qué hay que tener cuidado al llamar a df.collect() sobre un DataFrame de Spark muy grande?",
+      "correcta": "Porque trae todas las filas al driver y puede agotar su memoria",
+      "distractores": [
+        "Porque borra el DataFrame de la memoria de los ejecutores",
+        "Porque obliga a reescribir el DataFrame en formato Parquet",
+        "Porque solo devuelve las 20 primeras filas de la tabla",
+        "Porque convierte el DataFrame en un RDD sin esquema"
+      ],
+      "dificultad": "media",
+      "explicacion": "collect() trae todas las filas, que estaban repartidas por el clúster, a una sola máquina, el driver. Con tablas grandes puede saturarla. Para echar un vistazo son mejores show(n) o take(n).",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "797072af65c0",
+      "enunciado": "¿Para qué se llama a df.createOrReplaceTempView(\"tickets\") en Spark?",
+      "correcta": "Para registrar el DataFrame como tabla y lanzarle consultas con spark.sql",
+      "distractores": [
+        "Para guardar el DataFrame en disco como tabla de Hive",
+        "Para crear una copia en caché del DataFrame en memoria",
+        "Para convertir el DataFrame en un DataFrame de pandas",
+        "Para repartir el DataFrame entre los ejecutores del clúster"
+      ],
+      "dificultad": "media",
+      "explicacion": "createOrReplaceTempView registra el DataFrame como tabla temporal, y después se le puede lanzar SQL con spark.sql(\"SELECT … FROM tickets\"). Usa el mismo motor que la API de DataFrame.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "681469053c42",
+      "enunciado": "Dentro del JobManager de Apache Flink, ¿qué componente recibe los trabajos por una interfaz REST y sirve la web de Flink?",
+      "correcta": "Dispatcher",
+      "distractores": [
+        "JobMaster",
+        "ResourceManager",
+        "TaskManager",
+        "Scheduler"
+      ],
+      "dificultad": "media",
+      "explicacion": "El JobManager de Flink tiene un ResourceManager (reparte recursos), un Dispatcher (recibe trabajos por REST y sirve la web) y un JobMaster por cada trabajo. Los TaskManagers son los trabajadores.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "b057b4c82868",
+      "enunciado": "En la arquitectura Lambda, ¿cómo corrige la capa batch un error en los resultados?",
+      "correcta": "Volviendo a calcular desde el conjunto completo de datos",
+      "distractores": [
+        "Sumando a su vista las correcciones que llegan en streaming",
+        "Pidiendo a la capa de servicio que descarte la vista errónea",
+        "Reprocesando solo el último micro-lote que llegó",
+        "Copiando la vista provisional de la capa de velocidad"
+      ],
+      "dificultad": "media",
+      "explicacion": "La capa batch recalcula los resultados con todos los datos disponibles y busca la precisión perfecta; si hubo un error, lo corrige recalculando desde el conjunto completo. Sus vistas sustituyen después a las provisionales de la capa de velocidad.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "61cb4dfa6f62",
+      "enunciado": "Recuperarse de un fallo con el linaje puede ser más complejo en Spark que en MapReduce. ¿Por qué compensa en general?",
+      "correcta": "Porque Spark termina antes y es menos probable que falle una máquina mientras corre",
+      "distractores": [
+        "Porque Spark guarda en disco cada paso igual que MapReduce",
+        "Porque el linaje replica cada partición en tres nodos distintos",
+        "Porque Spark nunca necesita recalcular ninguna partición",
+        "Porque el linaje reinicia la aplicación entera desde el principio"
+      ],
+      "dificultad": "media",
+      "explicacion": "Con el linaje, Spark recalcula solo la partición perdida siguiendo la receta (el DAG). Puede ser más complejo que en MapReduce, que tenía todo en disco, pero Spark va mucho más rápido y, cuanto antes termina, menos probable es un fallo.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3e08f6bf9dee",
+      "enunciado": "¿Qué hace la opción inferSchema=True en spark.read.csv(\"tickets.csv\", header=True, inferSchema=True)?",
+      "correcta": "Deduce el tipo de cada columna a partir de los datos",
+      "distractores": [
+        "Usa la primera fila como nombres de las columnas",
+        "Convierte el fichero CSV a Parquet antes de leerlo",
+        "Lee el esquema guardado dentro del propio fichero",
+        "Crea una vista temporal con el nombre del fichero"
+      ],
+      "dificultad": "media",
+      "explicacion": "inferSchema=True hace que Spark deduzca el tipo de cada columna (número, texto, fecha…) leyendo los datos. header=True es la opción que toma la primera fila como nombres de columna.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "16533efdf051",
+      "enunciado": "Al convertir una consulta batch de Spark en una de Structured Streaming, ¿qué cambia en el código?",
+      "correcta": "Se usa readStream en lugar de read y writeStream con start() en lugar de write",
+      "distractores": [
+        "Se reescribe la consulta con RDDs en lugar de DataFrames",
+        "Se cambia groupBy por una ventana de tiempo obligatoria",
+        "Se sustituye SparkSession por un StreamingContext de Flink",
+        "Se cambia el formato de los datos de CSV a Avro"
+      ],
+      "dificultad": "media",
+      "explicacion": "Batch y streaming se escriben casi igual: spark.read pasa a spark.readStream, y write/save pasa a writeStream con outputMode y start(). La consulta (groupBy, filter…) se mantiene.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "6fda63a7103d",
+      "enunciado": "En pandas API on Spark, ¿qué implica llamar a to_pandas() sobre un DataFrame?",
+      "correcta": "Que los datos pasan a un DataFrame de pandas normal, en una sola máquina",
+      "distractores": [
+        "Que los datos se reparten por el clúster como DataFrame de Spark",
+        "Que los datos se guardan en HDFS en formato pandas",
+        "Que los datos se convierten en un RDD de pares clave-valor",
+        "Que los datos se registran como tabla temporal de Spark SQL"
+      ],
+      "dificultad": "media",
+      "explicacion": "to_pandas() convierte el DataFrame pandas-on-Spark en un pandas normal, que vive en una sola máquina. ps.from_pandas() hace el camino de vuelta a Spark.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1fe4d808aab3",
+      "enunciado": "¿Cuál de los siguientes NO es un gestor de clúster al que pueda conectarse el SparkContext?",
+      "correcta": "HDFS",
+      "distractores": [
+        "Spark standalone",
+        "YARN",
+        "Kubernetes",
+        "Mesos"
+      ],
+      "dificultad": "media",
+      "explicacion": "El SparkContext puede conectarse a Spark standalone, YARN, Kubernetes o Mesos para conseguir ejecutores. HDFS es un sistema de ficheros distribuido, no un gestor de recursos.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "0c4cb004c4d8",
+      "enunciado": "Una agregación usa window(df.timestamp, \"1 hour\", \"15 minutes\"). ¿En cuántas ventanas distintas se cuenta un mismo pedido?",
+      "correcta": "En 4 ventanas",
+      "distractores": [
+        "En 1 ventana",
+        "En 2 ventanas",
+        "En 15 ventanas",
+        "En 60 ventanas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Las ventanas miden 1 hora y empieza una nueva cada 15 minutos, así que se solapan (sliding). Cada instante queda cubierto por 60/15 = 4 ventanas, y el pedido se cuenta en las 4.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9b3770266cb6",
+      "enunciado": "Una consulta de Structured Streaming agrega pedidos por ventanas en modo complete y NO define marca de agua (watermark). ¿Qué problema aparece con el tiempo?",
+      "correcta": "Spark guarda todas las ventanas para siempre y el estado no deja de crecer",
+      "distractores": [
+        "Spark descarta todos los pedidos que llegan con retraso",
+        "Spark cierra cada ventana en cuanto termina su intervalo",
+        "Spark pasa automáticamente al modo de salida append",
+        "Spark deja de admitir ventanas que se solapan"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La marca de agua indica cuánto esperar a los datos rezagados antes de cerrar una ventana. Sin ella, en modo complete Spark no puede dar ninguna ventana por cerrada y las guarda todas para siempre.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a26f6998c632",
+      "enunciado": "Una consulta de Structured Streaming solo filtra los pedidos de más de 50 € y los escribe en una carpeta, sin agregaciones. ¿Qué modo de salida encaja?",
+      "correcta": "Append, porque las filas ya enviadas no cambian nunca",
+      "distractores": [
+        "Complete, porque hay que reenviar toda la tabla cada vez",
+        "Update, porque cada pedido modifica filas anteriores",
+        "Complete, porque el filtro es una agregación",
+        "Update, porque append solo admite consultas con groupBy"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Append envía solo las filas nuevas y vale cuando las filas ya enviadas no cambian, como ocurre con select, where o filter. Complete y update son para agregaciones cuyas filas se modifican.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "1d579bfb3dd1",
+      "enunciado": "Se lanza una aplicación larga con spark-submit --deploy-mode client desde un portátil, y a mitad del trabajo el portátil se desconecta. ¿Qué pasa?",
+      "correcta": "La aplicación se interrumpe, porque el driver corría en el portátil",
+      "distractores": [
+        "La aplicación sigue, porque el driver corre dentro del clúster",
+        "La aplicación sigue, porque los ejecutores relanzan el driver",
+        "La aplicación se reinicia sola desde el principio en el clúster",
+        "La aplicación sigue, porque el linaje recupera el driver"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En modo client, el driver corre en la máquina que lanza spark-submit, así que si esa máquina se desconecta la aplicación pierde su coordinador. En modo cluster, el driver corre dentro del clúster y el portátil puede desconectarse.",
+      "fuente": {
+        "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
+        "pagina": null
+      }
     }
   ],
   "hash": "6f90fa465d829f8ebc81ed621d2f583676c2738d9d2daa0ddcc77bea8a4d10f9",
-  "actualizado": "2026-12-08T14:42:35+00:00"
+  "actualizado": "2026-12-12T13:52:52+00:00"
 }

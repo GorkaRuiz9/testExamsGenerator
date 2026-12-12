@@ -256,8 +256,348 @@
         "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
         "pagina": 19
       }
+    },
+    {
+      "id": "ab940c4761fc",
+      "enunciado": "En un dataset, ¿qué es una observación?",
+      "correcta": "La recogida de datos al observar comportamientos, eventos o características",
+      "distractores": [
+        "Una propiedad que puede adoptar diferentes valores medibles",
+        "La entidad que se analiza en un estudio con rasgos similares",
+        "Cada una de las celdas individuales de la tabla",
+        "El conjunto de tablas que componen un estudio"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una observación es la recogida de datos al observar comportamientos, eventos o características físicas; en una tabla tidy ocupa una fila. La propiedad que varía es la variable y la entidad estudiada es la unidad de análisis.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 12
+      }
+    },
+    {
+      "id": "b14cbc8ee849",
+      "enunciado": "¿Qué representa la unidad de análisis en un dataset?",
+      "correcta": "La entidad que se analiza en un estudio, con características similares",
+      "distractores": [
+        "La recogida de datos al observar un evento concreto",
+        "Una propiedad que fluctúa y adopta distintos valores",
+        "El valor concreto almacenado en una celda",
+        "La columna que identifica cada registro"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La unidad de análisis representa la entidad que se está analizando en un estudio y que contiene características similares. En un dataset tidy, cada unidad de análisis va en su propia tabla.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 11
+      }
+    },
+    {
+      "id": "f773be8e4be0",
+      "enunciado": "¿Qué tipo de datos ofrece principalmente la Stanford Large Network Dataset Collection (SNAP)?",
+      "correcta": "Redes y grafos, como redes sociales o de citas",
+      "distractores": [
+        "Imágenes etiquetadas para visión artificial",
+        "Series temporales de mercados financieros",
+        "Información nutricional de alimentos",
+        "Estadísticas oficiales de administraciones"
+      ],
+      "dificultad": "facil",
+      "explicacion": "SNAP, de Jure Leskovec en Stanford, recopila datasets de redes: sociales, de comunicación, de citas, de colaboración, grafos web, de carreteras, etc., donde los nodos y aristas representan entidades y sus relaciones.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 19
+      }
+    },
+    {
+      "id": "d148f7476946",
+      "enunciado": "¿Qué plataforma permite descubrir datasets abiertos, explorarlos ejecutando código en el navegador (Kernels) y publicar datasets propios?",
+      "correcta": "Kaggle",
+      "distractores": [
+        "Awesome Public Datasets",
+        "AWS Public Datasets",
+        "Stanford SNAP",
+        "RDataMining"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Kaggle Datasets organiza su propuesta en Discover (buscar datasets), Explore (ejecutar y compartir código con Kaggle Kernels) y Create a Dataset (publicar datasets propios). Las demás son listas o repositorios de datos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "92824dfb60dc",
+      "enunciado": "En el Big Data Technology Stack, ¿qué columna se asocia al conocimiento del dominio y a \"hacer la pregunta adecuada\"?",
+      "correcta": "Big Data Utilization",
+      "distractores": [
+        "Big Data Management",
+        "Big Data Platforms",
+        "Big Data Analytics",
+        "Security & Governance"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El stack va de Data a Value: Management (almacenamiento escalable), Platforms (ingesta y procesamiento), Analytics (transformar la pregunta en algoritmo) y Utilization, basada en el conocimiento del dominio para formular la pregunta adecuada.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "f8f680eae7df",
+      "enunciado": "En la analogía que compara un Data Lake con un lago de agua, ¿qué representa el agua que sale del lago?",
+      "correcta": "Los datos ya analizados",
+      "distractores": [
+        "Los datos en bruto que entran",
+        "El dataset sobre el que se analiza",
+        "Los metadatos del catálogo",
+        "Los datos descartados por mala calidad"
+      ],
+      "dificultad": "facil",
+      "explicacion": "En la analogía, el flujo de entrada son los datos en bruto (emails, hojas de cálculo, redes sociales), el depósito es el dataset donde se ejecuta la analítica y el flujo de salida son los datos analizados, que permiten obtener insights de negocio.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "d895897e627e",
+      "enunciado": "En el Big Data Technology Stack, ¿qué función principal tiene la columna Big Data Platforms, basada en el ecosistema Hadoop?",
+      "correcta": "La ingesta y el procesamiento de datos",
+      "distractores": [
+        "El almacenamiento escalable de datos",
+        "Transformar la pregunta en un algoritmo",
+        "Formular la pregunta de negocio adecuada",
+        "La seguridad y la privacidad transversales"
+      ],
+      "dificultad": "media",
+      "explicacion": "Big Data Platforms se apoya en el ecosistema Hadoop (eficiencia, workload, programación paralela) y su resultado es Data Ingestion and Processing. El almacenamiento escalable corresponde a Management y la conversión de preguntas en algoritmos a Analytics.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "07e8df05b69d",
+      "enunciado": "¿Cómo aparecen la seguridad, el gobierno, la gestión y la privacidad en el Big Data Technology Stack?",
+      "correcta": "Como una capa transversal a todas las columnas",
+      "distractores": [
+        "Dentro de la columna Big Data Management",
+        "Como paso final tras Big Data Utilization",
+        "Solo dentro de la columna Big Data Analytics",
+        "Como parte del ecosistema Hadoop"
+      ],
+      "dificultad": "media",
+      "explicacion": "En el stack, Security, Governance, Management y Privacy forman una franja vertical que acompaña a todas las columnas (Management, Platforms, Analytics y Utilization), porque afectan a todo el recorrido del dato hasta el valor.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "9045f790a603",
+      "enunciado": "En una arquitectura Data Mesh, ¿qué función cumple el Enabling Team?",
+      "correcta": "Apoyar a los dominios con consultoría, ejemplos y buenas prácticas",
+      "distractores": [
+        "Definir políticas de interoperabilidad, seguridad y privacidad",
+        "Operar la plataforma de datos autoservicio común",
+        "Publicar los data contracts de cada dominio",
+        "Ingestar los datos operacionales de los dominios"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Data Mesh, el Enabling Team ayuda a los dominios mediante consultoría, ejemplos y buenas prácticas. Las políticas comunes son del grupo de gobierno federado, la plataforma autoservicio del Data Platform Team y los data products y contratos de cada dominio.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "bb3195975226",
+      "enunciado": "En Data Mesh, ¿a partir de qué construye un equipo de dominio su data product?",
+      "correcta": "Ingiriendo los datos operacionales de su propio dominio",
+      "distractores": [
+        "Copiando datos del data warehouse corporativo",
+        "Descargando datos del catálogo de la plataforma",
+        "Aplicando las políticas del grupo de gobierno",
+        "Recibiendo los datos del Enabling Team"
+      ],
+      "dificultad": "media",
+      "explicacion": "El equipo de dominio ingiere sus datos operacionales para construir el data product, apoyándose en su analítica, y lo publica mediante un data contract que otros dominios usan. No depende de un warehouse central.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "992c47fd69b6",
+      "enunciado": "¿Qué secuencia de almacenes muestra el esquema \"Data Storages\" del material?",
+      "correcta": "Data Lake → Data Warehouse → Data Marts por dominio",
+      "distractores": [
+        "Data Warehouse → Data Lake → Data Marts por dominio",
+        "Data Marts por dominio → Data Warehouse → Data Lake",
+        "Data Lake → Data Marts por dominio → Data Warehouse",
+        "Data Warehouse → Data Marts por dominio → Data Lake"
+      ],
+      "dificultad": "media",
+      "explicacion": "El esquema recoge en el Data Lake datos de muchas fuentes; al estructurarlos se cargan en el Data Warehouse (por áreas como ventas, marketing o RRHH) y de ahí salen los Data Marts con datos específicos de cada dominio.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "59ce137333ac",
+      "enunciado": "En una arquitectura con Data Lake y Data Warehouse en dos niveles, ¿cómo acceden la ciencia de datos y el machine learning a los datos?",
+      "correcta": "Directamente desde el lago; BI e informes pasan por ETL y warehouse",
+      "distractores": [
+        "Solo desde el warehouse; BI e informes leen directamente del lago",
+        "Solo a través de los Data Marts generados por ETL",
+        "Desde el warehouse, igual que BI e informes",
+        "Desde una copia en tiempo real de las fuentes"
+      ],
+      "dificultad": "media",
+      "explicacion": "En la arquitectura Data Lake, el lago recibe datos estructurados, semiestructurados y no estructurados; ciencia de datos y ML consumen del lago, mientras BI y reports usan el warehouse alimentado por ETL. El Lakehouse unifica ambos caminos.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "96067a990842",
+      "enunciado": "Según las conclusiones del material, ¿qué tipo de arquitectura exige el aumento en tamaño y diversidad de los repositorios de datos?",
+      "correcta": "Una arquitectura basada en jerarquías de almacenamiento",
+      "distractores": [
+        "Un único almacenamiento relacional centralizado",
+        "Una arquitectura basada solo en memoria",
+        "Un único data warehouse corporativo",
+        "Una arquitectura de ficheros locales por equipo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los datos se convertirán en pilares de las organizaciones y los repositorios crecerán en tamaño y diversidad, lo que lleva a arquitecturas basadas en jerarquías de almacenamiento y sistemas mixtos e integrados.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "cae09886df68",
+      "enunciado": "¿Qué idea transmite la frase de Hadley Wickham \"Tidy datasets are all alike, but every messy dataset is messy in its own way\"?",
+      "correcta": "Los datos limpios comparten estructura; cada dataset sucio falla a su manera",
+      "distractores": [
+        "Todos los datasets sucios se limpian con el mismo procedimiento",
+        "Un dataset limpio siempre ocupa menos que uno sucio",
+        "Los datasets sucios son más fáciles de visualizar",
+        "Solo los datasets sucios contienen información útil"
+      ],
+      "dificultad": "media",
+      "explicacion": "Parafraseando a Tolstói, Wickham subraya que los datasets tidy siguen una estructura común (fácil de analizar, modelizar o visualizar), mientras que cada dataset sucio presenta problemas particulares.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "473dee937775",
+      "enunciado": "¿Qué recomienda el material a la hora de escoger una base de datos NoSQL?",
+      "correcta": "Elegir la adecuada para cada situación y problema",
+      "distractores": [
+        "Usar siempre la NoSQL más extendida",
+        "Sustituir con ella todas las bases relacionales",
+        "Usar un único tipo NoSQL en toda la organización",
+        "Elegir la que admita más formatos de datos"
+      ],
+      "dificultad": "media",
+      "explicacion": "Las conclusiones indican que cada BD NoSQL responde a una situación y un problema concretos, por lo que hay que saber elegir la adecuada; además son el complemento, no el sustituto, de las bases relacionales.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "a219912f886b",
+      "enunciado": "Un dataset tiene las columnas country, population_1999, population_2000, cases_1999 y cases_2000. ¿Cuál es su problema desde el punto de vista tidy?",
+      "correcta": "Los nombres de columna mezclan variables con valores del año",
+      "distractores": [
+        "Combina dos valores distintos dentro de una misma celda",
+        "Repite cada país en varias filas de la tabla",
+        "Mezcla varias unidades de análisis en una tabla",
+        "Guarda los valores numéricos con formato de texto"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Aquí el año, que es una variable, aparece codificado en los nombres de las columnas junto con population y cases. En una tabla tidy, year, cases y population serían columnas propias y cada país-año una fila.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "043a316198ae",
+      "enunciado": "Para estudiar la relación entre casos y población por país y año, ¿qué estructura de tabla cumple los principios tidy?",
+      "correcta": "Una fila por país y año, con columnas country, year, cases y population",
+      "distractores": [
+        "Una fila por país, con una columna para cada año",
+        "Una fila por país y año, con una columna rate \"casos/población\"",
+        "Una fila por país, año y medida, con columnas type y count",
+        "Una fila por país, con columnas cases_1999 y cases_2000"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "En formato tidy cada variable (country, year, cases, population) tiene su columna, cada observación (país-año) su fila y cada valor su celda. La columna rate junta dos valores, y el formato type/count reparte una observación en varias filas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 14
+      }
+    },
+    {
+      "id": "d68204b3a507",
+      "enunciado": "En una organización con Data Mesh, un dominio necesita un motor de consulta y un catálogo para publicar su data product, pero no quiere operar esa infraestructura. ¿Quién debe proporcionársela?",
+      "correcta": "El equipo de la plataforma de datos autoservicio",
+      "distractores": [
+        "El grupo de gobierno federado",
+        "El Enabling Team de consultoría",
+        "El equipo de otro dominio consumidor",
+        "Un equipo central que gestione el lago"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La Self-serve Data Platform, a cargo del Data Platform Team, ofrece almacenamiento y motor de consulta, catálogo de data products, gestión de contratos, monitorización y automatización de políticas. El gobierno federado define políticas y el Enabling Team asesora.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "cb4db356b487",
+      "enunciado": "Una empresa mantiene un Data Lake para ciencia de datos y, además, copia por ETL parte de esos datos a un warehouse para BI, duplicando almacenamiento y procesos. ¿Qué paradigma propone servir BI, informes, ciencia de datos y ML sobre el mismo lago?",
+      "correcta": "Data Lakehouse",
+      "distractores": [
+        "Data Warehouse",
+        "Data Mart",
+        "Data Mesh",
+        "Data Hub"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El Data Lakehouse añade sobre el lago una capa de metadatos y gobierno que permite atender desde el mismo almacenamiento BI, informes, ciencia de datos y machine learning, evitando el doble camino lago + warehouse.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 7
+      }
+    },
+    {
+      "id": "476533c53fda",
+      "enunciado": "¿Qué advierte la lista Awesome Public Datasets de GitHub sobre las fuentes de datos que recopila?",
+      "correcta": "Que la mayoría son gratuitas, pero algunas no",
+      "distractores": [
+        "Que todas son gratuitas y de dominio público",
+        "Que todas requieren una licencia comercial",
+        "Que todas están alojadas en la nube de AWS",
+        "Que todas están ya en formato tidy"
+      ],
+      "dificultad": "media",
+      "explicacion": "Awesome Public Datasets es una lista de fuentes recopiladas de blogs, respuestas y usuarios, organizada por temas (agricultura, biología, clima, economía...). Advierte que la mayoría de los datasets son gratuitos, aunque algunos no lo son.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+        "pagina": 16
+      }
     }
   ],
   "hash": "75b5c2a3177640aba0a7c6b407ec634027ee33a77e91cfef19299f554185d623",
-  "actualizado": "2026-12-08T14:33:53+00:00"
+  "actualizado": "2026-12-12T13:46:02+00:00"
 }

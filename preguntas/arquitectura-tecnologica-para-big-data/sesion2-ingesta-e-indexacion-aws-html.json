@@ -664,8 +664,348 @@
         "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
         "pagina": null
       }
+    },
+    {
+      "id": "fd294fc013a9",
+      "enunciado": "En Docker, ¿qué diferencia hay entre una imagen y un contenedor?",
+      "correcta": "El contenedor es una imagen puesta en marcha; de una imagen salen muchos contenedores",
+      "distractores": [
+        "La imagen es una carpeta de la EC2 compartida con el contenedor en marcha",
+        "El contenedor es la plantilla y la imagen es cada copia en ejecución",
+        "La imagen es el puerto por el que escucha el programa del contenedor",
+        "El contenedor guarda los datos y la imagen guarda solo los registros"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una imagen es la «caja de comida preparada» con el programa y todo lo que necesita. Un contenedor es esa caja abierta y funcionando, y con una imagen se pueden abrir muchos contenedores iguales. La carpeta compartida es un volumen (-v).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9606e8332c86",
+      "enunciado": "¿Qué empresa creó Apache Kafka para mover la actividad de sus usuarios?",
+      "correcta": "LinkedIn",
+      "distractores": [
+        "Facebook",
+        "Google",
+        "Netflix",
+        "Twitter"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Kafka nació en LinkedIn para mover la actividad de sus usuarios: es una cola de mensajes pensada para cantidades enormes de eventos.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "fecdbe21b5e6",
+      "enunciado": "En Apache Kafka, ¿qué es un broker?",
+      "correcta": "Cada servidor de Kafka que guarda los mensajes",
+      "distractores": [
+        "Cada carril en que se divide un topic",
+        "El programa que publica mensajes en un topic",
+        "El número de posición de un mensaje en su partición",
+        "El grupo de consumidores que se reparte un topic"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Un broker es un servidor de Kafka que guarda los mensajes, y varios brokers forman un clúster. Los carriles son particiones, quien publica es el productor y la posición es el offset.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "c1e8d7fe05c0",
+      "enunciado": "En Apache Flume, ¿qué hace el interceptor timestamp?",
+      "correcta": "Añade a cada evento la hora en que llegó",
+      "distractores": [
+        "Descarta los eventos que cumplen un patrón",
+        "Envía una copia del evento a cada canal",
+        "Ordena los eventos del channel por su hora",
+        "Borra los eventos del channel que han caducado"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El interceptor timestamp pega a cada evento la hora de llegada, como el sello de «recibido». El regex_filter es el que descarta eventos según un patrón, y la copia a cada canal la hace el selector replicating.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d42315bc8283",
+      "enunciado": "¿Qué herramienta acompaña a Elasticsearch para crear gráficas y paneles?",
+      "correcta": "Kibana",
+      "distractores": [
+        "Logstash",
+        "Lucene",
+        "Solr",
+        "NiFi"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Elasticsearch suele usarse con Logstash, que recoge los datos, y Kibana, que hace gráficas y paneles. Lucene es la librería sobre la que se construye, y Solr es otro servidor basado en Lucene.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "8d291d417dfa",
+      "enunciado": "Cuando el analizador de un buscador corta un texto en palabras, ¿cómo se llama cada trozo resultante?",
+      "correcta": "Token",
+      "distractores": [
+        "Shard",
+        "Offset",
+        "Stem",
+        "Mapping"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El primer paso del analizador corta el texto en palabras, y cada trozo se llama token. Después se pasa a minúsculas, se quitan las palabras vacías y se reduce a la raíz (stemming).",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "dd45742f4f94",
+      "enunciado": "¿Qué tres elementos tiene un mensaje publicado en Kafka?",
+      "correcta": "Clave, valor y hora",
+      "distractores": [
+        "Cuerpo, cabeceras y canal",
+        "Topic, partición y offset",
+        "Atributos, contenido y provenance",
+        "Índice, documento y mapping"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un mensaje de Kafka tiene clave (de quién es, por ejemplo el restaurante), valor (el contenido) y hora. Cuerpo y cabeceras son las partes de un evento de Flume, y atributos y contenido las de un FlowFile de NiFi.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "26c9c4a52780",
+      "enunciado": "Un source de Flume debe enviar una copia de cada evento a dos canales, uno hacia HDFS y otro hacia la pantalla. ¿Qué selector de canales se usa?",
+      "correcta": "replicating",
+      "distractores": [
+        "multiplexing",
+        "regex_filter",
+        "timestamp",
+        "spooldir"
+      ],
+      "dificultad": "media",
+      "explicacion": "El selector replicating manda una copia a cada canal, como hacer fotocopias para todos. El multiplexing envía cada evento a un solo canal según su etiqueta. timestamp y regex_filter son interceptores, y spooldir es un tipo de source.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "caa387a86606",
+      "enunciado": "En Kafka, ¿qué significa que un consumidor haga commit?",
+      "correcta": "Que apunta el offset hasta el que ha leído en la partición",
+      "distractores": [
+        "Que borra del topic los mensajes que ya ha leído",
+        "Que confirma al productor que el mensaje se ha escrito",
+        "Que replica la partición en otro broker del clúster",
+        "Que cambia la clave del mensaje para elegir otro carril"
+      ],
+      "dificultad": "media",
+      "explicacion": "El consumidor lee mensajes y apunta por qué offset va: eso es el commit, «marcar la página». Los mensajes no se borran al leerse; se conservan días o semanas.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "cdee7fd4e244",
+      "enunciado": "En cuanto a la conservación de los datos, ¿qué diferencia hay entre Flume y Kafka?",
+      "correcta": "Flume solo los guarda mientras viajan; Kafka los conserva días y permite releerlos",
+      "distractores": [
+        "Flume los conserva semanas en el channel; Kafka los borra al leerlos",
+        "Ambos los borran en cuanto el destino confirma la recepción",
+        "Flume los guarda en HDFS siempre; Kafka solo los guarda en memoria",
+        "Ambos los conservan para siempre y permiten releerlos desde el inicio"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Flume, el channel solo retiene los datos mientras viajan de A a B, como una tubería. Kafka funciona como una hemeroteca: guarda los mensajes días o semanas y varios grupos de consumidores pueden volver a leerlos.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5adc7391bdf9",
+      "enunciado": "En Amazon Kinesis Data Streams, la alternativa propia de AWS a Kafka, ¿a qué concepto de Kafka equivale un shard?",
+      "correcta": "A una partición",
+      "distractores": [
+        "A un broker",
+        "A un topic",
+        "A un offset",
+        "A un grupo de consumidores"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Kinesis Data Streams el shard es el equivalente aproximado de la partición de Kafka: el carril en que se divide el flujo para trabajar en paralelo.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "86c4d6754109",
+      "enunciado": "En Apache NiFi, ¿qué función cumple el Flow Controller?",
+      "correcta": "Decide cuándo trabaja cada processor y le asigna hilos",
+      "distractores": [
+        "Guarda el historial de cada FlowFile para auditorías",
+        "Une dos processors y hace de cola entre ellos",
+        "Lee un campo del JSON y lo guarda como atributo",
+        "Define las salidas con nombre de cada processor"
+      ],
+      "dificultad": "media",
+      "explicacion": "El Flow Controller es el «jefe de la oficina»: la parte interna de NiFi que reparte el trabajo, decide cuándo actúa cada processor y le asigna hilos. El historial es la provenance, la cola es la connection y las salidas son las relationships.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "2a359549a218",
+      "enunciado": "En un flujo de NiFi, ¿qué processor decide por qué salida va cada FlowFile según el valor de sus atributos?",
+      "correcta": "RouteOnAttribute",
+      "distractores": [
+        "EvaluateJsonPath",
+        "GetFile",
+        "PutFile",
+        "UpdateAttribute"
+      ],
+      "dificultad": "media",
+      "explicacion": "RouteOnAttribute decide el camino según los atributos. EvaluateJsonPath lee campos del JSON, GetFile coge ficheros de una carpeta y PutFile los guarda.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "ddf8b202546a",
+      "enunciado": "En Elasticsearch, ¿a qué concepto de una base de datos relacional equivale un índice como «resenas»?",
+      "correcta": "A una tabla",
+      "distractores": [
+        "A una fila",
+        "A una columna",
+        "A un esquema",
+        "A una clave primaria"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Elasticsearch, el índice equivale a la tabla, el documento a la fila, el campo a la columna y el mapping al esquema.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5236ae9e2847",
+      "enunciado": "¿Qué significa que el estado de salud de un clúster de Elasticsearch sea red?",
+      "correcta": "Falta algún shard primario y parte de los datos no se puede consultar",
+      "distractores": [
+        "Están todos los primarios, pero falta alguna réplica",
+        "Están todos los shards primarios y todas sus réplicas",
+        "El clúster tiene un único nodo y no admite réplicas",
+        "Hay más réplicas configuradas que nodos disponibles"
+      ],
+      "dificultad": "media",
+      "explicacion": "Green: están todos los primarios y todas las réplicas. Yellow: están todos los primarios, pero falta alguna réplica. Red: falta algún primario, así que parte de los datos no se puede consultar.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "981bf606a4f4",
+      "enunciado": "Un agente Flume debe recoger los ficheros que van cayendo en una carpeta y escribirlos en HDFS sin perder eventos aunque la máquina se apague de golpe. ¿Qué combinación de piezas encaja?",
+      "correcta": "Source spooldir, channel file y sink hdfs",
+      "distractores": [
+        "Source netcat, channel memory y sink hdfs",
+        "Source spooldir, channel memory y sink logger",
+        "Source exec, channel file y sink file_roll",
+        "Source http, channel memory y sink hdfs"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "spooldir vigila una carpeta donde caen ficheros. El channel file guarda los eventos en disco y sobrevive a los apagones; el memory se pierde. Para escribir en HDFS hace falta el sink hdfs.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "416482205374",
+      "enunciado": "Un sistema exige procesar TODOS los mensajes de un topic de Kafka en el orden exacto en que se publicaron, sea cual sea su clave. ¿Qué configuración lo garantiza?",
+      "correcta": "Usar un topic con una sola partición",
+      "distractores": [
+        "Usar tantas particiones como consumidores",
+        "Usar más consumidores que particiones",
+        "Usar dos grupos de consumidores distintos",
+        "Usar varias réplicas de cada partición"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Kafka solo respeta el orden dentro de una partición. Con varias particiones, mensajes de claves distintas van a carriles distintos y no hay orden global. Con una sola partición todo queda en un carril, a costa de no poder repartir la lectura en paralelo.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d6a77caabd07",
+      "enunciado": "Un clúster de Elasticsearch con 3 nodos, 3 shards primarios y 1 réplica por shard pierde uno de sus nodos. ¿Qué color de salud mostrará justo después?",
+      "correcta": "Yellow, porque cada shard sigue teniendo una copia pero faltan réplicas",
+      "distractores": [
+        "Red, porque se han perdido los primarios del nodo caído",
+        "Green, porque las réplicas sustituyen a los primarios",
+        "Red, porque el clúster necesita al menos tres nodos",
+        "Yellow, porque falta algún primario pero quedan réplicas"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La réplica nunca está en el mismo nodo que su primario, así que al caer un nodo cada shard conserva una copia en otro nodo. Se pueden consultar todos los datos, pero faltan réplicas: es el estado yellow. Sería red si faltara algún primario sin copia.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9b2d951255b8",
+      "enunciado": "Se indexa la reseña «Los Pintxos de bacalao» SIN analizador y se busca «pintxo». ¿Qué ocurre?",
+      "correcta": "No la encuentra, porque el término indexado es «Pintxos» tal cual",
+      "distractores": [
+        "La encuentra, porque el índice invertido ignora las mayúsculas",
+        "La encuentra, porque Lucene aplica stemming en la búsqueda",
+        "No la encuentra, porque «pintxo» es una palabra vacía",
+        "La encuentra, pero con puntuación cero por ser palabra rara"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Sin analizador, el índice guarda «Pintxos» con mayúscula y en plural, y no coincide con «pintxo». El analizador pasa el texto a minúsculas y reduce las palabras a su raíz (pintx), y entonces sí coinciden.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "be48efb28488",
+      "enunciado": "En un flujo de NiFi, ¿qué lee la expresión JsonPath $.tienda?",
+      "correcta": "El campo tienda dentro del contenido JSON del FlowFile",
+      "distractores": [
+        "El atributo tienda de la etiqueta del FlowFile",
+        "La carpeta de destino asociada a la tienda",
+        "El nombre del processor que trató la tienda",
+        "La entrada de provenance con la tienda de origen"
+      ],
+      "dificultad": "media",
+      "explicacion": "JsonPath sirve para leer campos de dentro del JSON: $.tienda es «el campo tienda del JSON». Para leer el atributo tienda del FlowFile se usa el Expression Language: ${tienda}.",
+      "fuente": {
+        "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
+        "pagina": null
+      }
     }
   ],
   "hash": "6ad8040a9dacefa6ad89f27a0d884677fccdc2b93e5a156cd9b99c2609a7dd73",
-  "actualizado": "2026-12-08T14:39:35+00:00"
+  "actualizado": "2026-12-12T13:50:32+00:00"
 }

@@ -1,14 +1,40 @@
 {
-  "generado": "2026-12-08T14:42:51+00:00",
+  "generado": "2026-12-12T13:53:07+00:00",
   "asignaturas": [
+    {
+      "id": "aprendizaje-por-refuerzo",
+      "nombre": "Aprendizaje por refuerzo",
+      "total": 0,
+      "ficheros": []
+    },
     {
       "id": "arquitectura-tecnologica-para-big-data",
       "nombre": "Arquitectura tecnológica para Big Data",
-      "total": 227,
+      "total": 387,
       "ficheros": [
         {
           "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
           "archivo": "arquitectura-tecnologica-para-big-data/arquitectura-tecnologica-bigdata-intro-2026-v2-pptx.json",
+          "total": 55,
+          "por_dificultad": {
+            "facil": 16,
+            "media": 28,
+            "dificil": 11
+          }
+        },
+        {
+          "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-bdnosql-2025-pdf.json",
+          "total": 55,
+          "por_dificultad": {
+            "facil": 17,
+            "media": 27,
+            "dificil": 11
+          }
+        },
+        {
+          "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-catalogo-2025-pdf.json",
           "total": 35,
           "por_dificultad": {
             "facil": 10,
@@ -17,8 +43,8 @@
           }
         },
         {
-          "fichero": "ModuloAlmacenamiento_bdNoSQL_2025.pdf",
-          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-bdnosql-2025-pdf.json",
+          "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
+          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-datasets-2025-pdf.json",
           "total": 35,
           "por_dificultad": {
             "facil": 11,
@@ -27,63 +53,43 @@
           }
         },
         {
-          "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
-          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-catalogo-2025-pdf.json",
-          "total": 15,
-          "por_dificultad": {
-            "facil": 4,
-            "media": 8,
-            "dificil": 3
-          }
-        },
-        {
-          "fichero": "ModuloAlmacenamiento_Datasets_2025.pdf",
-          "archivo": "arquitectura-tecnologica-para-big-data/moduloalmacenamiento-datasets-2025-pdf.json",
-          "total": 15,
-          "por_dificultad": {
-            "facil": 5,
-            "media": 7,
-            "dificil": 3
-          }
-        },
-        {
           "fichero": "Sesion1_Almacenamiento_y_Formatos_AWS.html",
           "archivo": "arquitectura-tecnologica-para-big-data/sesion1-almacenamiento-y-formatos-aws-html.json",
-          "total": 22,
+          "total": 42,
           "por_dificultad": {
-            "facil": 7,
-            "media": 11,
-            "dificil": 4
+            "facil": 13,
+            "media": 21,
+            "dificil": 8
           }
         },
         {
           "fichero": "Sesion2_Ingesta_e_Indexacion_AWS.html",
           "archivo": "arquitectura-tecnologica-para-big-data/sesion2-ingesta-e-indexacion-aws-html.json",
-          "total": 39,
+          "total": 59,
           "por_dificultad": {
-            "facil": 14,
-            "media": 18,
-            "dificil": 7
+            "facil": 20,
+            "media": 28,
+            "dificil": 11
           }
         },
         {
           "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
           "archivo": "arquitectura-tecnologica-para-big-data/sesion3-mapreduce-yarn-spark-aws-html.json",
-          "total": 33,
+          "total": 53,
           "por_dificultad": {
-            "facil": 11,
-            "media": 16,
-            "dificil": 6
+            "facil": 17,
+            "media": 26,
+            "dificil": 10
           }
         },
         {
           "fichero": "Sesion4_Spark_Streaming_Cluster_AWS.html",
           "archivo": "arquitectura-tecnologica-para-big-data/sesion4-spark-streaming-cluster-aws-html.json",
-          "total": 33,
+          "total": 53,
           "por_dificultad": {
-            "facil": 10,
-            "media": 16,
-            "dificil": 7
+            "facil": 16,
+            "media": 26,
+            "dificil": 11
           }
         }
       ]

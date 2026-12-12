@@ -596,8 +596,348 @@
         "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
         "pagina": 127
       }
+    },
+    {
+      "id": "d9536b9813b6",
+      "enunciado": "¿Qué V del Big Data se refiere a la rapidez con la que se generan y procesan los datos, pudiendo exigir tiempo real o casi real?",
+      "correcta": "Velocidad",
+      "distractores": [
+        "Volumen",
+        "Variedad",
+        "Veracidad",
+        "Valor"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La velocidad describe la rapidez de generación y procesamiento de los datos, que puede requerir análisis en tiempo real o casi real. El volumen es la cantidad, la variedad los formatos, la veracidad la calidad y el valor la utilidad para decidir.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "7721ca37b6f6",
+      "enunciado": "¿Qué nivel de analítica responde a la pregunta \"¿por qué ha ocurrido?\"?",
+      "correcta": "Analítica diagnóstica",
+      "distractores": [
+        "Analítica descriptiva",
+        "Analítica predictiva",
+        "Analítica prescriptiva",
+        "Analítica exploratoria"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Los cuatro niveles del aprendizaje analítico son descriptiva (qué ha ocurrido), diagnóstica (por qué ha ocurrido), predictiva (qué podría ocurrir) y prescriptiva (qué hacer para provocarlo o evitarlo).",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 25
+      }
+    },
+    {
+      "id": "b88c00d1ed85",
+      "enunciado": "¿Qué capa de una arquitectura Big Data proporciona herramientas para conocer el estado de salud de la infraestructura y de los procesos?",
+      "correcta": "Monitorización",
+      "distractores": [
+        "Orquestación",
+        "Explotación",
+        "Ingesta",
+        "Procesamiento"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La capa de monitorización vigila infraestructura, pipelines y procesos mediante métricas, logs y señales de error, para detectar degradaciones antes de que el usuario perciba una incidencia grave. Herramientas citadas: Datadog, CloudWatch, Elastic Stack o Sentry.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 73
+      }
+    },
+    {
+      "id": "ec97b80c67c9",
+      "enunciado": "¿Qué paradigma de almacenamiento describió Inmon como una colección de datos orientada a un tema, integrada, variante en el tiempo y no volátil, que soporta la toma de decisiones?",
+      "correcta": "Data Warehouse",
+      "distractores": [
+        "Data Lake",
+        "Data Hub",
+        "Data Mesh",
+        "Base de datos transaccional"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Es la definición clásica de Data Warehouse de William H. Inmon, a partir del concepto originado en IBM en 1988. Está asociado históricamente a BI y reporting.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 79
+      }
+    },
+    {
+      "id": "8ef0462b0253",
+      "enunciado": "Kafka, NiFi, Flume y Amazon Kinesis son ejemplos de herramientas de la capa de...",
+      "correcta": "Ingesta",
+      "distractores": [
+        "Almacenamiento",
+        "Procesamiento",
+        "Explotación",
+        "Monitorización"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La capa de ingesta da a la arquitectura la capacidad de capturar datos de varias fuentes, en batch o en streaming. El material cita Kafka, NiFi, Flume y Kinesis como componentes de captura.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 60
+      }
+    },
+    {
+      "id": "b46a5d04175e",
+      "enunciado": "¿Qué patrón de arquitectura software empaqueta las aplicaciones y sus dependencias en unidades portables y aisladas?",
+      "correcta": "Contenedores",
+      "distractores": [
+        "Microservicios",
+        "Arquitectura monolítica",
+        "Arquitectura por capas",
+        "Arquitectura MVC"
+      ],
+      "dificultad": "facil",
+      "explicacion": "La arquitectura basada en contenedores empaqueta aplicaciones y dependencias en unidades portables y aisladas, lo que garantiza consistencia entre entornos y facilita despliegue y escalado. Los microservicios dividen la aplicación en servicios independientes, pero no definen ese empaquetado.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 41
+      }
+    },
+    {
+      "id": "c7c9507539d9",
+      "enunciado": "¿Qué paradigma busca conectar áreas como ERP, finanzas, logística o RRHH en un punto central de intercambio y acceso, sin imponer necesariamente un único modelo físico?",
+      "correcta": "Data Hub",
+      "distractores": [
+        "Data Warehouse",
+        "Data Lake",
+        "Data Mesh",
+        "Data Mart"
+      ],
+      "dificultad": "media",
+      "explicacion": "El Data Hub integra los datos en un punto central desde el que pueden moverse, ordenarse y analizarse en otros sistemas. Su idea es centralizar el intercambio y el acceso, no imponer un modelo físico único como el Data Warehouse.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 83
+      }
+    },
+    {
+      "id": "d8163a42980f",
+      "enunciado": "¿Qué significa que un Data Lake soporte \"esquema en lectura\" (schema on read)?",
+      "correcta": "Que la estructura se aplica al consultar los datos, no al almacenarlos",
+      "distractores": [
+        "Que la estructura se define antes de cargar los datos",
+        "Que los datos se validan contra un modelo al escribirlos",
+        "Que el esquema se fija durante el proceso ETL",
+        "Que solo admite un esquema corporativo común"
+      ],
+      "dificultad": "media",
+      "explicacion": "El Data Lake guarda los datos sin procesar o ligeramente procesados y aplica la estructura cuando se leen. El Data Warehouse, en cambio, usa esquema en escritura: los datos se estructuran mediante ETL antes de cargarse.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 84
+      }
+    },
+    {
+      "id": "3bc7b8541e61",
+      "enunciado": "En la arquitectura Lambda, ¿qué capa presenta al consumidor el resultado de combinar los datos históricos con los datos en vivo?",
+      "correcta": "Serving layer",
+      "distractores": [
+        "Speed layer",
+        "Batch layer",
+        "Capa de ingesta",
+        "Capa de almacenamiento histórico"
+      ],
+      "dificultad": "media",
+      "explicacion": "En Lambda, la capa batch procesa el histórico y la de velocidad los datos en vivo; la serving layer combina ambos resultados y los sirve a las consultas, según Query = λ(live streaming data) * λ(stored data).",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 93
+      }
+    },
+    {
+      "id": "cb338fcf515b",
+      "enunciado": "¿Qué consecuencia de diseño se extrae de que el valor del dato disminuya con el tiempo?",
+      "correcta": "El SLA temporal debe fijarse como requisito arquitectónico",
+      "distractores": [
+        "Todos los datos deben procesarse siempre en streaming",
+        "Los datos antiguos deben descartarse a diario",
+        "La latencia se deriva de la tecnología elegida",
+        "Basta con ampliar la capacidad de almacenamiento"
+      ],
+      "dificultad": "media",
+      "explicacion": "Unos casos exigen analizar los datos mientras llegan y otros admiten segundos, horas o días. Por eso el SLA temporal debe ser un requisito explícito de la arquitectura y no una consecuencia accidental de la tecnología.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 26
+      }
+    },
+    {
+      "id": "0f4246b4560f",
+      "enunciado": "¿Qué caracteriza a la Business Intelligence frente a la analítica avanzada?",
+      "correcta": "Mira al pasado y responde qué pasó, cuándo y cuánto",
+      "distractores": [
+        "Predice qué ocurrirá si cambia una variable",
+        "Genera conocimiento de forma automática",
+        "Se apoya sobre todo en datos no estructurados",
+        "Se dirige sobre todo a científicos de datos"
+      ],
+      "dificultad": "media",
+      "explicacion": "La BI tiene una orientación retrospectiva (qué pasó, cuándo, cuántos), con informes, KPIs, cuadros de mando y OLAP, y genera conocimiento de forma manual. La analítica avanzada mira al futuro con modelado predictivo, minería de datos y generación automática de conocimiento.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 24
+      }
+    },
+    {
+      "id": "5308bf29552c",
+      "enunciado": "¿Qué estrategia frente a los fallos de hardware aporta más fiabilidad sistémica en una arquitectura de datos?",
+      "correcta": "Redundancia y tolerancia a fallos implementada por software",
+      "distractores": [
+        "Servidores de gama alta con menor tasa de fallos",
+        "Concentrar el servicio en una máquina muy robusta",
+        "Reiniciar periódicamente los procesos fuera de control",
+        "Ampliar las pruebas unitarias y de integración"
+      ],
+      "dificultad": "media",
+      "explicacion": "Ante roturas de disco, RAM o fuentes de alimentación, la redundancia, el backup, la elasticidad y la tolerancia a fallos por software aportan más fiabilidad que confiar en una sola máquina. Reiniciar procesos y el testing son respuestas a errores de software y humanos.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 111
+      }
+    },
+    {
+      "id": "f485d3841db7",
+      "enunciado": "¿Cuál es el principal inconveniente de la arquitectura Kappa?",
+      "correcta": "Sin capa batch se complican las excepciones y la reconciliación",
+      "distractores": [
+        "Obliga a mantener dos bases de código separadas",
+        "Reprocesa cada ciclo de lote aunque no aporte",
+        "No permite escalar el sistema horizontalmente",
+        "Duplica los recursos al procesar dos veces"
+      ],
+      "dificultad": "media",
+      "explicacion": "Kappa elimina la capa batch y deja un único flujo de streaming, con menos código y recursos. Su contrapartida es que la ausencia de la capa de lote puede provocar errores que exigen un gestor de excepciones para reprocesar o reconciliar. Las otras desventajas son propias de Lambda.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 96
+      }
+    },
+    {
+      "id": "bf2a5230e728",
+      "enunciado": "¿Qué significa que la persistencia de una arquitectura Big Data sea \"poliglota\"?",
+      "correcta": "Que combina varios tipos de almacenamiento según cada necesidad",
+      "distractores": [
+        "Que replica cada dato en todos los nodos del cluster",
+        "Que usa un único motor relacional con varios esquemas",
+        "Que traduce los datos a un formato común al guardarlos",
+        "Que permite consultar los datos desde varios lenguajes"
+      ],
+      "dificultad": "media",
+      "explicacion": "La persistencia poliglota combina relacional, NoSQL, NewSQL, data grids, sistemas de ficheros, almacenamiento de objetos, etc., eligiendo para cada dato el tipo que mejor encaja con su acceso y requisitos.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 62
+      }
+    },
+    {
+      "id": "f4174095d0f1",
+      "enunciado": "¿Qué lección arquitectónica se extrae de la evolución del Big Data Landscape entre 2012 y 2024?",
+      "correcta": "Diseñar por capacidades y responsabilidades, no por productos",
+      "distractores": [
+        "Adoptar siempre la herramienta más reciente del mercado",
+        "Estandarizar toda la plataforma en un único proveedor",
+        "Memorizar las categorías de herramientas de cada año",
+        "Evitar el open source por su rápida evolución"
+      ],
+      "dificultad": "media",
+      "explicacion": "La explosión de herramientas hace imposible seguirlo todo. Lo estable son los problemas y las responsabilidades, mientras los productos cambian, así que la arquitectura debe desacoplar capacidades de productos concretos.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 105
+      }
+    },
+    {
+      "id": "935affdbadaa",
+      "enunciado": "¿Cómo se consigue capacidad de evolución en una arquitectura sin caer en la sobreingeniería?",
+      "correcta": "Definiendo puntos estables y cambiando implementaciones a su alrededor",
+      "distractores": [
+        "Anticipando en el diseño todas las funcionalidades futuras",
+        "Congelando las tecnologías elegidas durante toda la vida útil",
+        "Eliminando toda la deuda técnica antes de cada despliegue",
+        "Añadiendo una capa de abstracción a cada componente"
+      ],
+      "dificultad": "media",
+      "explicacion": "Una arquitectura útil debe adaptarse a nuevos casos de uso y plataformas, pero la evolución no significa sobreingeniería: se diseñan puntos estables y se permite cambiar las implementaciones alrededor de ellos, contando la deuda técnica como parte del coste.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 125
+      }
+    },
+    {
+      "id": "ab6706d00e6e",
+      "enunciado": "Un operador borra por error una tabla de resultados intermedios de un pipeline. ¿Qué medida habría reducido más el impacto de este error humano?",
+      "correcta": "Disponer de utilidades de recuperación para recalcular los datos",
+      "distractores": [
+        "Duplicar las fuentes de alimentación de los servidores",
+        "Escalar verticalmente la base de datos de resultados",
+        "Migrar el pipeline de batch a procesamiento streaming",
+        "Aumentar la tasa de aciertos de la memoria caché"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Frente a errores humanos, el material propone minimizar oportunidades de error, desacoplar zonas críticas, testing y, sobre todo, easy recovery con utilidades para recalcular. Duplicar fuentes de alimentación protege del hardware y escalar o cambiar a streaming no recupera lo borrado.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 112
+      }
+    },
+    {
+      "id": "4c8eef9fe025",
+      "enunciado": "Una plataforma de análisis recibe picos de carga impredecibles, debe lanzar nuevos casos de uso rápidamente y cuenta con un equipo de operaciones muy pequeño. ¿Qué opción de infraestructura encaja mejor?",
+      "correcta": "PaaS en cloud, que escala bajo demanda y delega la plataforma",
+      "distractores": [
+        "On-premise dimensionado para el pico máximo de carga",
+        "On-premise dimensionado para la carga media habitual",
+        "Cluster HPC propio dedicado al dominio del problema",
+        "IaaS, gestionando el equipo el SO y el middleware"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Los picos impredecibles favorecen la elasticidad del cloud frente a un on-premise sobredimensionado (infrautilizado) o infradimensionado. Con poco personal de operaciones, PaaS es preferible a IaaS porque el proveedor gestiona más capas de la plataforma.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 54
+      }
+    },
+    {
+      "id": "ef6c4c239244",
+      "enunciado": "En una empresa con dominios autónomos (ventas, logística, fabricación), un único equipo central de datos se ha convertido en cuello de botella para publicar datos analíticos. ¿Qué paradigma ataca directamente esta causa organizativa?",
+      "correcta": "Data Mesh",
+      "distractores": [
+        "Data Warehouse",
+        "Data Hub",
+        "Data Lake con catálogo",
+        "Arquitectura Lambda"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Data Mesh es un enfoque sociotécnico que descentraliza la gestión y el acceso a los datos analíticos, asigna la propiedad a los dominios y trata los datos como producto. Los demás paradigmas mantienen una gestión centralizada o son de procesamiento.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 86
+      }
+    },
+    {
+      "id": "1fb191e8cf0e",
+      "enunciado": "Un banco recibe una vez al día un volcado de un mainframe heredado que no puede emitir eventos, y necesita un informe de riesgo a primera hora del día siguiente. ¿Qué enfoque de procesamiento es el adecuado?",
+      "correcta": "Batch, porque la fuente solo entrega cargas periódicas",
+      "distractores": [
+        "Streaming, porque los datos financieros exigen tiempo real",
+        "Kappa, porque unifica todo en un único flujo de eventos",
+        "Lambda, para combinar histórico y datos en vivo",
+        "Streaming, porque reduce la complejidad operativa"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El batch se usa sobre todo con grandes volúmenes o con fuentes heredadas que no entregan secuencias. Aquí la fuente solo da cargas periódicas y el SLA es de horas, así que streaming, Kappa o Lambda añadirían complejidad sin necesidad.",
+      "fuente": {
+        "fichero": "Arquitectura_Tecnologica_BigData_Intro_2026_v2.pptx",
+        "pagina": 91
+      }
     }
   ],
   "hash": "b87de1e284681b689eaf6b61257bbca7caa86e2fde2337d3063ce1fb37fb2405",
-  "actualizado": "2026-12-08T14:32:30+00:00"
+  "actualizado": "2026-12-12T13:42:21+00:00"
 }

@@ -562,8 +562,348 @@
         "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
         "pagina": null
       }
+    },
+    {
+      "id": "2937b88fee1c",
+      "enunciado": "¿Qué empresa inventó MapReduce a principios de los 2000 para indexar toda la web?",
+      "correcta": "Google",
+      "distractores": [
+        "Yahoo",
+        "Facebook",
+        "LinkedIn",
+        "Amazon"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MapReduce lo inventó Google para indexar la web (artículo de Dean y Ghemawat). Hadoop es la implementación libre de la fundación Apache que hizo realidad esa idea.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f0c9a9753722",
+      "enunciado": "¿Qué pieza de Apache Hadoop reúne las utilidades y librerías que usan todas las demás piezas?",
+      "correcta": "Hadoop Common",
+      "distractores": [
+        "HDFS",
+        "YARN",
+        "MapReduce",
+        "Hadoop Streaming"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Las piezas de Hadoop son HDFS (almacén), MapReduce (receta de procesamiento), YARN (encargado de turnos) y Hadoop Common (caja de herramientas común).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "713ec34fe51e",
+      "enunciado": "¿Qué devuelve map(doble, [1, 2, 3]), donde doble(x) = x · 2?",
+      "correcta": "[2, 4, 6]",
+      "distractores": [
+        "12",
+        "[1, 2, 3, 1, 2, 3]",
+        "[2]",
+        "[1, 4, 9]"
+      ],
+      "dificultad": "facil",
+      "explicacion": "map aplica la función a cada elemento y devuelve una lista del mismo tamaño: [1·2, 2·2, 3·2] = [2, 4, 6].",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "92b50c38aa66",
+      "enunciado": "¿Qué devuelve reduce(suma, [1, 2, 3, 4])?",
+      "correcta": "10",
+      "distractores": [
+        "[1, 3, 6, 10]",
+        "24",
+        "4",
+        "[2, 4, 6, 8]"
+      ],
+      "dificultad": "facil",
+      "explicacion": "reduce combina los elementos de dos en dos hasta que queda uno solo: ((1+2)+3)+4 = 10.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "f80f24cb8710",
+      "enunciado": "¿Qué librería de Apache Spark está dedicada al aprendizaje automático?",
+      "correcta": "MLlib",
+      "distractores": [
+        "GraphX",
+        "Spark SQL",
+        "Structured Streaming",
+        "pandas API on Spark"
+      ],
+      "dificultad": "facil",
+      "explicacion": "MLlib es la librería de aprendizaje automático de Spark. GraphX trabaja con grafos, Spark SQL con tablas y SQL, y Structured Streaming con datos en directo.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "41fe1ed9c67a",
+      "enunciado": "En programación funcional, ¿qué significa que las funciones sean «de primera clase»?",
+      "correcta": "Que una función puede pasarse a otra o devolverse como un dato más",
+      "distractores": [
+        "Que su resultado depende solo de los datos que recibe",
+        "Que no lee ni modifica variables globales del programa",
+        "Que no escribe en ficheros ni en pantalla al calcular",
+        "Que se ejecutan siempre antes que el resto del código"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Una función de primera clase se trata como un dato: se puede pasar a otra función o devolver como resultado, como el programa que se le da a la lavadora. Depender solo de la entrada y no tener efectos secundarios son rasgos de las funciones puras.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "29667883e24d",
+      "enunciado": "En el ResourceManager de YARN, ¿qué parte acepta los trabajos que llegan, los lanza y los reinicia si fallan?",
+      "correcta": "ApplicationsManager",
+      "distractores": [
+        "Scheduler",
+        "NodeManager",
+        "ApplicationMaster",
+        "CapacityScheduler"
+      ],
+      "dificultad": "media",
+      "explicacion": "El ResourceManager tiene dos partes: el Scheduler decide a quién le toca cada recurso, y el ApplicationsManager acepta los trabajos y vigila su vida, reiniciándolos si fallan. El ApplicationMaster, en cambio, es uno por trabajo.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "3196213286f0",
+      "enunciado": "En la fase de splitting de un MapReduce sobre HDFS, ¿qué suele corresponder a cada trozo que recibe un mapper?",
+      "correcta": "Un bloque de HDFS",
+      "distractores": [
+        "Una línea del fichero",
+        "Un fichero completo",
+        "Una palabra distinta",
+        "Un DataNode completo"
+      ],
+      "dificultad": "media",
+      "explicacion": "El fichero de entrada se corta en trozos, uno por mapper, y en HDFS normalmente cada trozo es un bloque. Así cada map puede ejecutarse en la máquina donde está su bloque (localidad de datos).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "76c6f1a6e062",
+      "enunciado": "En el WordCount de Hadoop en Java, ¿con qué frecuencia invoca Hadoop el método map del TokenizerMapper?",
+      "correcta": "Una vez por cada línea del texto de entrada",
+      "distractores": [
+        "Una vez por cada palabra distinta del texto",
+        "Una vez por cada bloque de HDFS de la entrada",
+        "Una sola vez con el fichero completo",
+        "Una vez por cada pareja (palabra, 1) emitida"
+      ],
+      "dificultad": "media",
+      "explicacion": "Hadoop llama a map una vez por cada línea: value es la línea, que se corta en palabras para emitir (palabra, 1). El reduce, en cambio, se invoca una vez por cada palabra distinta.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "aa0dc7603bf3",
+      "enunciado": "En la declaración Mapper<Object, Text, Text, IntWritable> del WordCount, ¿qué indican los dos últimos tipos?",
+      "correcta": "El tipo de la pareja de salida: palabra y número",
+      "distractores": [
+        "El tipo de la pareja de entrada: clave y línea",
+        "El tipo de la salida final del reducer en HDFS",
+        "El tipo del combiner y el tipo del reducer",
+        "El tipo de la carpeta de entrada y de salida"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los cuatro tipos del Mapper son entrada (clave cualquiera, línea de texto) y salida (Text para la palabra, IntWritable para el número). Por eso el mapper emite parejas (palabra, 1).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "a66be984370e",
+      "enunciado": "¿Cuál de estas operaciones puede usarse sin problema en un reduce repartido entre varias máquinas?",
+      "correcta": "Multiplicación",
+      "distractores": [
+        "Resta",
+        "División",
+        "Media aritmética",
+        "Potencia"
+      ],
+      "dificultad": "media",
+      "explicacion": "Para repartir un reduce, la operación debe ser asociativa y conmutativa: sumar, multiplicar, máximo y mínimo lo son. Restar, dividir o elevar a una potencia dependen del orden y del agrupamiento, y la media no se puede combinar directamente.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "d00485a2d49d",
+      "enunciado": "¿Por qué Hadoop MapReduce NO sirve para avisar de un pago fraudulento en el mismo segundo en que ocurre?",
+      "correcta": "Porque solo procesa por lotes datos que ya están todos guardados",
+      "distractores": [
+        "Porque no puede repartir el trabajo entre varias máquinas",
+        "Porque solo admite programas escritos en Python",
+        "Porque no puede leer datos almacenados en HDFS",
+        "Porque no tolera que falle ninguna máquina del clúster"
+      ],
+      "dificultad": "media",
+      "explicacion": "MapReduce trabaja por lotes (batch): procesa datos que ya están guardados y no sabe procesarlos según llegan (streaming). Sirve para el informe de ventas del mes, no para detectar un fraude al instante.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "9e19059b8aa7",
+      "enunciado": "¿Por qué Hadoop MapReduce guarda en disco todos los resultados intermedios, aunque eso lo haga lento?",
+      "correcta": "Para no perder nada si una máquina se rompe o es reclamada por otro trabajo",
+      "distractores": [
+        "Porque la memoria RAM no puede guardar parejas clave-valor",
+        "Porque YARN prohíbe usar memoria entre dos tareas",
+        "Porque así los resultados quedan indexados para buscarlos",
+        "Porque HDFS solo admite escrituras al terminar cada fase"
+      ],
+      "dificultad": "media",
+      "explicacion": "MapReduce escribe en disco la salida de cada map, de cada reduce y de cada trabajo de una cadena para no perder nada si una máquina es reclamada (preempted) o falla. El precio es la lentitud, porque el disco es muchísimo más lento que la memoria.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "7838ffe4470c",
+      "enunciado": "¿Cómo se llama el mecanismo que permite a Spark gestionar los fallos de forma más eficiente que MapReduce?",
+      "correcta": "Linaje",
+      "distractores": [
+        "Combiner",
+        "Shuffle",
+        "Provenance",
+        "Preemption"
+      ],
+      "dificultad": "media",
+      "explicacion": "Spark mantiene los datos intermedios en memoria y gestiona los fallos mediante el linaje, que le permite reconstruir lo perdido en vez de escribir cada paso en disco.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5ad04042217c",
+      "enunciado": "¿Qué es un grafo acíclico dirigido (DAG) en un sistema de workflow como Spark?",
+      "correcta": "Un encadenamiento de funciones con flechas que van hacia delante y nunca vuelven atrás",
+      "distractores": [
+        "Un par fijo de fases map y reduce que se repite en cada trabajo",
+        "Un árbol de directorios de HDFS donde se guardan los resultados",
+        "Un conjunto de nodos que se comunican todos con todos en bucle",
+        "Una cola de trabajos que YARN ejecuta en orden de llegada"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un DAG permite encadenar todas las funciones que se quiera (leer, filtrar, agrupar, ordenar…) con flechas que siempre avanzan. MapReduce, en cambio, siempre tiene la misma forma: Map → Reduce.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "5f7f40e5af07",
+      "enunciado": "¿Desde qué versión de Hadoop deja MapReduce de repartir las máquinas él solo y pasa a hacerlo YARN?",
+      "correcta": "Hadoop 2.0",
+      "distractores": [
+        "Hadoop 1.0",
+        "Hadoop 3.0",
+        "Hadoop 3.3",
+        "Hadoop 0.20"
+      ],
+      "dificultad": "media",
+      "explicacion": "Desde Hadoop 2.0, YARN se encarga de programar y ejecutar los trabajos y de asignarles memoria y CPU. Así el clúster puede compartirse con otros motores como Spark, Flink o Hive.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "52d23cfc069b",
+      "enunciado": "¿Cuál de estas funciones NO es pura y, por tanto, no es segura para repartir en MapReduce?",
+      "correcta": "Una que suma el valor recibido a un contador global compartido",
+      "distractores": [
+        "Una que devuelve el doble del número recibido",
+        "Una que devuelve la palabra recibida en minúsculas",
+        "Una que devuelve la pareja (palabra, 1) para cada palabra",
+        "Una que devuelve si el número recibido es par"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Una función pura depende solo de lo que recibe y no cambia nada fuera de ella. Modificar un contador global es un efecto secundario: varias máquinas a la vez se pisarían y repetir la tarea tras un fallo daría otro resultado.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "55ca50bf4c97",
+      "enunciado": "En un trabajo MapReduce, un reducer falla después de que todos los maps hayan terminado. ¿Por qué no hay que repetir los maps?",
+      "correcta": "Porque la salida de cada map sigue en el disco local de su máquina y se puede volver a pedir",
+      "distractores": [
+        "Porque la salida de cada map se guarda replicada tres veces en HDFS",
+        "Porque el ApplicationMaster guarda en memoria todas las parejas intermedias",
+        "Porque el combiner ya ha calculado el resultado final de cada clave",
+        "Porque el reducer guarda en el WAL las parejas que ha recibido"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "La salida de cada map se guarda en el disco local de su máquina (no en HDFS) hasta que la recogen los reducers. Si un reducer falla, el nuevo intento vuelve a pedir esos datos sin repetir el map.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "13e164bfc8ac",
+      "enunciado": "En el WordCount, un mapper procesa el trozo «Car Car River». ¿Cuántas parejas envía por la red en el shuffle sin combiner y con combiner?",
+      "correcta": "3 sin combiner y 2 con combiner",
+      "distractores": [
+        "3 sin combiner y 1 con combiner",
+        "2 sin combiner y 2 con combiner",
+        "3 sin combiner y 3 con combiner",
+        "2 sin combiner y 1 con combiner"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Sin combiner viajan (Car,1), (Car,1) y (River,1): 3 parejas. El combiner junta en la misma máquina las de la misma clave, así que viajan (Car,2) y (River,1): 2 parejas.",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
+    },
+    {
+      "id": "92f251023d7c",
+      "enunciado": "Un WordCount usa 3 mappers y 2 reducers, y la palabra «Car» aparece en los trozos de los tres mappers. ¿Cuántos reducers reciben parejas con la clave Car?",
+      "correcta": "Exactamente uno",
+      "distractores": [
+        "Los dos reducers, cada uno una parte",
+        "Tres, uno por cada mapper que la emitió",
+        "Ninguno, porque la suma la hace el combiner",
+        "Depende de qué mapper termine primero"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "El shuffle hace que todas las parejas de la misma clave lleguen al mismo reducer. Por eso un único reducer recibe Car → [1, 1, 1] y puede producir el total correcto (Car, 3).",
+      "fuente": {
+        "fichero": "Sesion3_MapReduce_YARN_Spark_AWS.html",
+        "pagina": null
+      }
     }
   ],
   "hash": "20448953e442c01c9053e9ca2397d6d3aeec84117bcd35579b604c9250029fad",
-  "actualizado": "2026-12-08T14:41:05+00:00"
+  "actualizado": "2026-12-12T13:51:41+00:00"
 }

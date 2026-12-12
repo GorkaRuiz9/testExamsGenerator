@@ -256,8 +256,348 @@
         "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
         "pagina": 24
       }
+    },
+    {
+      "id": "619a257f93bb",
+      "enunciado": "¿Qué se considera el primer paso en el camino hacia la inteligencia de datos de una organización?",
+      "correcta": "Implementar un catálogo de datos",
+      "distractores": [
+        "Construir un Data Lake corporativo",
+        "Desplegar cuadros de mando de BI",
+        "Entrenar modelos de machine learning",
+        "Migrar todos los datos a la nube"
+      ],
+      "dificultad": "facil",
+      "explicacion": "El material afirma que la implementación de un catálogo de datos es el primer paso hacia la inteligencia de datos, porque crea y mantiene un inventario organizado de los activos de datos de la empresa.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "f3e390be42ce",
+      "enunciado": "¿Qué son los metadatos?",
+      "correcta": "Datos que describen otros datos",
+      "distractores": [
+        "Datos obtenidos agregando otros datos",
+        "Copias de seguridad de los datos originales",
+        "Datos en bruto recién ingeridos",
+        "Índices que aceleran las consultas"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Metadatos viene de \"meta\" (griego, más allá de) y \"datos\" (latín, datum): son datos que describen otros datos. Los catálogos aprovechan los metadatos para que los activos sean fáciles de encontrar, usar y confiar.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "43f82bf46bbf",
+      "enunciado": "¿Qué tipo de interfaz proporciona Netflix Metacat para recopilar y administrar datos de diversas fuentes?",
+      "correcta": "Una interfaz REST",
+      "distractores": [
+        "Una interfaz SQL nativa",
+        "Una interfaz gráfica de escritorio",
+        "Una interfaz GraphQL",
+        "Una interfaz de línea de comandos"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Metacat es una herramienta de catalogación distribuida de código abierto que ofrece una interfaz REST para recopilar y administrar datos de diversas fuentes, presentándolas como una sola entidad.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 16
+      }
+    },
+    {
+      "id": "b95147a0e05c",
+      "enunciado": "¿Para qué sirve la interfaz web simple que incluye OpenMetadata?",
+      "correcta": "Para que usuarios no técnicos usen el sistema sin la API",
+      "distractores": [
+        "Para escribir consultas SQL sobre las fuentes",
+        "Para programar los pipelines de ingesta",
+        "Para editar el código de los conectores",
+        "Para administrar los servidores del clúster"
+      ],
+      "dificultad": "facil",
+      "explicacion": "OpenMetadata se basa en esquemas JSON y una API REST, pero incluye una interfaz web simple que permite a personas sin conocimientos técnicos interactuar con el sistema sin saber usar la API.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 20
+      }
+    },
+    {
+      "id": "52f77ef1d021",
+      "enunciado": "¿Qué modelo de control de acceso ofrece OpenMetadata entre sus puntos a favor?",
+      "correcta": "Control de acceso basado en roles",
+      "distractores": [
+        "Listas de control de acceso por fichero",
+        "Control de acceso por dirección IP",
+        "Control de acceso obligatorio por etiquetas",
+        "Control de acceso por propietario del dato"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Entre los puntos a favor de OpenMetadata figura el control de acceso basado en roles, que se gestiona mediante roles y políticas (por ejemplo, Data Steward o Data Consumer) en su módulo de gobierno.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "85acfe5ba2a8",
+      "enunciado": "¿Con qué herramientas de inteligencia comercial permite integrarse Netflix Metacat?",
+      "correcta": "Power BI, Tableau y Looker",
+      "distractores": [
+        "Kibana, Grafana y Superset",
+        "Jupyter, Colab y Zeppelin",
+        "Airflow, NiFi y Kafka",
+        "Spark, Flink y Dask"
+      ],
+      "dificultad": "facil",
+      "explicacion": "Entre los puntos a favor de Metacat se cita la integración con herramientas populares de inteligencia comercial como Power BI, Tableau y Looker.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 17
+      }
+    },
+    {
+      "id": "3149d9f1b87d",
+      "enunciado": "¿Qué función de Apache Atlas ayuda a comprender cómo se ha accedido, utilizado o modificado un activo de datos a lo largo del tiempo?",
+      "correcta": "El registro de auditoría",
+      "distractores": [
+        "El perfilado de columnas",
+        "El panel de navegación",
+        "La interfaz REST",
+        "La ingesta de modelos ML"
+      ],
+      "dificultad": "media",
+      "explicacion": "Entre los puntos a favor de Apache Atlas están las funciones de registro de auditoría, que muestran cómo se ha accedido, utilizado o modificado cada activo, además del control de versiones con seguimiento de cambios.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 13
+      }
+    },
+    {
+      "id": "439f6db8976f",
+      "enunciado": "¿Qué ventaja aporta que Lyft Amundsen use etiquetas de metadatos?",
+      "correcta": "Los desarrolladores no necesitan conocer a fondo la estructura de la BD",
+      "distractores": [
+        "Los datos sensibles quedan cifrados automáticamente",
+        "Las consultas sobre HDFS se ejecutan más rápido",
+        "Deja de ser necesario mantener un lago de datos",
+        "Sustituye a herramientas de BI como Tableau"
+      ],
+      "dificultad": "media",
+      "explicacion": "Amundsen usa etiquetas de metadatos, lo que evita que los desarrolladores necesiten comprender completamente la estructura de la base de datos subyacente. No cifra datos ni sustituye a Tableau, al que da acceso.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "0117b3d51314",
+      "enunciado": "¿De qué formas puede registrarse el linaje de datos en OpenMetadata?",
+      "correcta": "Generación automática, adición manual y edición del existente",
+      "distractores": [
+        "Solo generación automática desde los pipelines",
+        "Solo adición manual desde la interfaz web",
+        "Importación exclusiva desde Apache Atlas",
+        "Inferencia a partir de los logs de acceso"
+      ],
+      "dificultad": "media",
+      "explicacion": "El linaje rastrea el origen y el movimiento de los datos por tablas, pipelines y dashboards. OpenMetadata admite generarlo automáticamente, añadirlo manualmente (por ejemplo, con su SDK) y editar el linaje existente.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 28
+      }
+    },
+    {
+      "id": "ed8e723e9852",
+      "enunciado": "¿Por qué los metadatos deben gestionarse con cuidado?",
+      "correcta": "Pueden revelar información valiosa para unos y peligrosa para otros",
+      "distractores": [
+        "Ocupan más espacio que los propios datos",
+        "Solo pueden interpretarlos los administradores",
+        "Se pierden cada vez que se mueven los datos",
+        "No pueden modificarse una vez creados"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los metadatos acompañan a todos los archivos y sitios web y pueden revelar información valiosa para algunos y peligrosa para otros, por lo que forman parte de lo que el gobierno y la seguridad del dato deben proteger.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 8
+      }
+    },
+    {
+      "id": "947abf7c2eb9",
+      "enunciado": "Tres departamentos mantienen por separado, sin saberlo, copias de la misma información de clientes. ¿Qué beneficio de un catálogo de datos ataca este problema?",
+      "correcta": "Hacer detectables los activos y reducir esfuerzos redundantes",
+      "distractores": [
+        "Cifrar los datos de clientes en reposo",
+        "Acelerar las consultas mediante índices",
+        "Convertir los datos a un formato común",
+        "Borrar automáticamente las copias duplicadas"
+      ],
+      "dificultad": "media",
+      "explicacion": "Un catálogo permite usar eficientemente los activos al hacerlos detectables y reducir los esfuerzos redundantes en la gestión de múltiples fuentes de la misma información subyacente. No borra ni transforma los datos por sí mismo.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 6
+      }
+    },
+    {
+      "id": "35c184a9db4e",
+      "enunciado": "¿Qué aporta un catálogo de datos en materia de seguridad?",
+      "correcta": "Control sobre quién puede acceder a qué información",
+      "distractores": [
+        "Cifrado de extremo a extremo de los datos",
+        "Detección de intrusiones en la red",
+        "Copias de seguridad automáticas",
+        "Anonimización de los datos personales"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los catálogos son esenciales para el gobierno, la seguridad y el acceso a los datos; en seguridad, aportan control sobre quién puede acceder a qué información, además de acelerar la adquisición de datos confiables.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 5
+      }
+    },
+    {
+      "id": "ec54b9b8b1b6",
+      "enunciado": "Además de bases de datos, mensajería, dashboards y pipelines, ¿qué tipo de activo permite ingestar OpenMetadata junto con metadatos personalizados?",
+      "correcta": "Modelos de machine learning",
+      "distractores": [
+        "Imágenes de contenedores Docker",
+        "Clústeres de Kubernetes",
+        "Repositorios de código fuente",
+        "Máquinas virtuales en la nube"
+      ],
+      "dificultad": "media",
+      "explicacion": "OpenMetadata ofrece servicios para bases de datos, mensajería, dashboards, pipelines, almacenamiento y modelos de ML, y permite ingestar modelos ML junto con metadatos personalizados a través de su API.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 23
+      }
+    },
+    {
+      "id": "d901925aa759",
+      "enunciado": "¿Qué permite la funcionalidad de perfilado y calidad de datos de OpenMetadata?",
+      "correcta": "Analizar las columnas (nulos, únicos) y ejecutar pruebas de calidad",
+      "distractores": [
+        "Corregir automáticamente los valores erróneos",
+        "Generar el linaje entre tablas y dashboards",
+        "Definir políticas de acceso para cada rol",
+        "Convertir los esquemas de las tablas a JSON"
+      ],
+      "dificultad": "media",
+      "explicacion": "El perfilador de OpenMetadata muestra la estructura de las columnas (porcentaje de nulos, de únicos, etc.) y permite añadir pruebas de calidad con su resultado de éxito o fallo. No corrige los datos por sí mismo.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 29
+      }
+    },
+    {
+      "id": "27620317b588",
+      "enunciado": "¿De dónde proceden los activos que describe un catálogo de datos?",
+      "correcta": "De fuentes heterogéneas repartidas en distintas máquinas o compañías",
+      "distractores": [
+        "Únicamente del data warehouse corporativo",
+        "Únicamente de las bases de datos relacionales",
+        "De un único sistema de ficheros distribuido",
+        "De las herramientas de BI de la organización"
+      ],
+      "dificultad": "media",
+      "explicacion": "Los datos que cataloga provienen de fuentes localizadas en diferentes máquinas o compañías: bases de datos relacionales, almacenamiento cloud, data lakes, ficheros CSV, etc. El catálogo ofrece una vista unificada sobre todas ellas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 3
+      }
+    },
+    {
+      "id": "6a155cf42471",
+      "enunciado": "¿Qué tipo de organización está en mejor posición para aprovechar Lyft Amundsen?",
+      "correcta": "La que ya tiene experiencia gestionando capas de metadatos",
+      "distractores": [
+        "La que empieza desde cero con sus metadatos",
+        "La que no dispone de un lago de datos",
+        "La que necesita cifrado integrado en el catálogo",
+        "La que trabaja solo con hojas de cálculo"
+      ],
+      "dificultad": "media",
+      "explicacion": "Amundsen está orientado a empresas que ya tienen experiencia en crear y gestionar capas de metadatos integrales. El material lo cita a la vez como punto a favor y en contra, porque dificulta su adopción a quien empieza.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 15
+      }
+    },
+    {
+      "id": "d9aeb1d22274",
+      "enunciado": "Una organización quiere un catálogo que usuarios no técnicos puedan explorar desde una web, integrable por API con todo su ecosistema y con control de acceso por roles. ¿Qué herramienta encaja mejor?",
+      "correcta": "OpenMetadata",
+      "distractores": [
+        "Apache Atlas",
+        "Lyft Amundsen",
+        "Netflix Metacat",
+        "LinkedIn DataHub"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "OpenMetadata combina una interfaz web para no técnicos, una arquitectura basada en API que se integra con muchas herramientas y control de acceso basado en roles. Atlas exige conocimientos de Hadoop/HQL, Metacat tiene seguridad limitada, y Amundsen y DataHub presentan integración limitada y uso complejo.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 21
+      }
+    },
+    {
+      "id": "42fb847d9ea0",
+      "enunciado": "Un equipo afirma: \"como ya hemos implantado un catálogo de datos, nuestros datos están limpios y son correctos\". ¿Qué error comete?",
+      "correcta": "Confunde inventariar y describir los datos con corregirlos",
+      "distractores": [
+        "Confunde metadatos técnicos con metadatos operativos",
+        "Olvida que el catálogo solo admite datos relacionales",
+        "Olvida que el catálogo solo describe un Data Lake",
+        "Confunde el catálogo con una herramienta de visualización"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Un catálogo es un inventario organizado basado en metadatos que facilita encontrar, comprender y confiar en los datos, y puede medir su calidad, pero no los limpia por sí mismo. Además cataloga fuentes heterogéneas, no solo relacionales o un Data Lake.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 4
+      }
+    },
+    {
+      "id": "8e0d0902e2b4",
+      "enunciado": "Una empresa elige el catálogo de datos más popular entre ingenieros sin considerar que lo usarán sobre todo equipos de marketing, ventas y finanzas. ¿Qué criterio de selección ha ignorado?",
+      "correcta": "El perfil de los usuarios que utilizarán el catálogo",
+      "distractores": [
+        "El volumen de datos que almacena el Data Lake",
+        "El lenguaje en que está programado el catálogo",
+        "El número de conectores de ingesta disponibles",
+        "El formato de fichero de las fuentes originales"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "No todos los catálogos tienen las mismas capacidades y funcionalidades, y un aspecto importante es quién será su usuario: perfiles de TI, negocio, finanzas, marketing o ventas tienen necesidades muy distintas.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 10
+      }
+    },
+    {
+      "id": "f8f82cadac66",
+      "enunciado": "¿Qué comparación entre Apache Atlas y Netflix Metacat es correcta según sus puntos a favor y en contra?",
+      "correcta": "Atlas destaca en auditoría y gobierno; Metacat en flexibilidad, con seguridad limitada",
+      "distractores": [
+        "Atlas tiene seguridad limitada; Metacat destaca en auditoría y gobierno",
+        "Atlas no requiere Hadoop; Metacat exige conocimientos de HQL",
+        "Atlas es software propietario; Metacat es de código abierto",
+        "Atlas se centra en dashboards de BI; Metacat en control de versiones"
+      ],
+      "dificultad": "dificil",
+      "explicacion": "Atlas es un marco de metadatos y gobernanza con auditoría y control de versiones, pero requiere Java y conocimientos de Hadoop/HQL. Metacat es escalable y flexible (CSV, JSON, XML) e integra BI, pero su seguridad es limitada. Ambos son de código abierto.",
+      "fuente": {
+        "fichero": "ModuloAlmacenamiento_Catalogo_2025.pdf",
+        "pagina": 17
+      }
     }
   ],
   "hash": "707abbf904f50da440a37208d690760f051211d5b5a11ef68e89436eac0f67d3",
-  "actualizado": "2026-12-08T14:33:11+00:00"
+  "actualizado": "2026-12-12T13:44:10+00:00"
 }
